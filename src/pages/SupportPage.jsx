@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { ChevronDown, ChevronUp, Mail } from 'lucide-react'
 import PublicPageNav from '../components/PublicPageNav'
 import PublicFooter from '../components/PublicFooter'
@@ -49,19 +49,19 @@ const faqs = [
 function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className="border border-gray-200 dark:border-[#2a2a2a] rounded-xl overflow-hidden">
+    <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
       <div
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-between px-5 py-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors"
+        className="flex items-center justify-between px-5 py-4 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
       >
-        <span className="text-sm font-medium text-gray-900 dark:text-white">{q}</span>
+        <span className="text-sm font-medium text-zinc-900 dark:text-white">{q}</span>
         {open
-          ? <ChevronUp size={16} className="text-gray-400 shrink-0" />
-          : <ChevronDown size={16} className="text-gray-400 shrink-0" />
+          ? <ChevronUp size={16} className="text-zinc-400 shrink-0" />
+          : <ChevronDown size={16} className="text-zinc-400 shrink-0" />
         }
       </div>
       {open && (
-        <div className="px-5 pb-4 text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-[#2a2a2a] pt-3">
+        <div className="px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed border-t border-zinc-100 dark:border-zinc-800 pt-3">
           {a}
         </div>
       )}
@@ -71,18 +71,18 @@ function FAQItem({ q, a }) {
 
 export default function SupportPage() {
   return (
-    <div className="bg-white dark:bg-[#0f0f0f] min-h-screen">
+    <div className="bg-white dark:bg-zinc-950 min-h-screen">
       <PublicPageNav />
       <div className="max-w-4xl mx-auto px-6 pt-32 pb-24">
         <div className="text-center mb-14">
-          <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-3">Support</h1>
-          <p className="text-lg text-gray-500 dark:text-gray-400">
+          <h1 className="text-4xl font-extrabold text-zinc-900 dark:text-white mb-3">Support</h1>
+          <p className="text-lg text-zinc-500 dark:text-zinc-400">
             Find answers to common questions, or reach out to us directly.
           </p>
         </div>
 
         <div className="mb-16">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-white mb-6">Frequently Asked Questions</h2>
           <div className="space-y-3">
             {faqs.map(({ q, a }) => (
               <FAQItem key={q} q={q} a={a} />
@@ -90,12 +90,12 @@ export default function SupportPage() {
           </div>
         </div>
 
-        <div className="bg-green-50 dark:bg-[#052e16]/40 border border-green-100 dark:border-green-900/50 rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 bg-green-100 dark:bg-[#052e16] rounded-xl flex items-center justify-center mx-auto mb-4">
+        <div className="bg-green-50 dark:bg-green-950/30/40 border border-green-100 dark:border-green-900/50 rounded-2xl p-8 text-center">
+          <div className="w-12 h-12 bg-green-100 dark:bg-green-950/30 rounded-xl flex items-center justify-center mx-auto mb-4">
             <Mail size={22} className="text-green-600 dark:text-green-400" />
           </div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Still need help?</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-white mb-2">Still need help?</h2>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-5">
             Can&apos;t find what you&apos;re looking for? Our team is happy to help.
           </p>
           <a

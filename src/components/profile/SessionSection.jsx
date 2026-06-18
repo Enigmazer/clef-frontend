@@ -6,6 +6,7 @@ import { logout as logoutApi, logoutAll as logoutAllApi } from '../../api/auth'
 import { Card, SectionTitle, StatusBanner } from './ProfileUI'
 import { getErrorMessage } from './helpers'
 import { clearSubjectCache } from '../../hooks/useSubjects'
+import SettingRow from '../subject/SettingRow'
 
 export default function SessionSection() {
   const navigate = useNavigate()
@@ -52,30 +53,38 @@ export default function SessionSection() {
         </span>
       </SectionTitle>
 
-      <div className="space-y-3">
-        <StatusBanner type="error" message={error} onClose={() => setError('')} />
+      <StatusBanner type="error" message={error} onClose={() => setError('')} />
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            onClick={handleLogout}
-            disabled={loadingThis}
-            className="flex-1 flex items-center justify-center gap-2 border border-gray-300 dark:border-[#2a2a2a] text-gray-700 dark:text-gray-300 text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-[#1e1e1e] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            <LogOut size={14} />
-            {loadingThis ? 'Signing out…' : 'Sign out'}
-          </button>
-          <button
-            onClick={handleLogoutAll}
-            disabled={loadingAll}
-            className="flex-1 flex items-center justify-center gap-2 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            <Globe size={14} />
-            {loadingAll ? 'Signing out…' : 'Sign out of all devices'}
-          </button>
-        </div>
-        <p className="text-xs text-gray-400 dark:text-gray-500">
-          "Sign out of all devices" will end every active session immediately.
-        </p>
+      <div className="flex flex-col">
+        <SettingRow
+          title="Sign out"
+          description="Sign out of your account on this device."
+          action={
+            <button
+              onClick={handleLogout}
+              disabled={loadingThis}
+              className="text-sm font-medium px-4 py-2 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
+            >
+              <LogOut size={14} />
+              {loadingThis ? 'Signing out…' : 'Sign out'}
+            </button>
+          }
+        />
+        
+        <SettingRow
+          title="Sign out everywhere"
+          description="End every active session across all devices immediately."
+          action={
+            <button
+              onClick={handleLogoutAll}
+              disabled={loadingAll}
+              className="text-sm font-medium px-4 py-2 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
+            >
+              <Globe size={14} />
+              {loadingAll ? 'Signing out…' : 'Sign out all'}
+            </button>
+          }
+        />
       </div>
     </Card>
   )

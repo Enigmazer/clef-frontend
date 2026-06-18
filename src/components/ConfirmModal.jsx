@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import Modal from './Modal'
 import { AlertTriangle } from 'lucide-react'
 
@@ -11,8 +11,8 @@ export default function ConfirmModal({ isOpen, onClose, onConfirm, title, messag
         }`}>
           <AlertTriangle className={variant === 'danger' ? 'text-red-600 dark:text-red-500' : 'text-amber-600 dark:text-amber-500'} size={24} />
         </div>
-        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{title}</h3>
-        <p className="text-sm text-gray-600 dark:text-gray-300 mb-6 px-2">{message}</p>
+        <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-2">{title}</h3>
+        <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-6 px-2">{message}</p>
         <div className="w-full space-y-2.5 flex flex-col items-stretch">
           <button
             onClick={onConfirm}
@@ -27,7 +27,7 @@ export default function ConfirmModal({ isOpen, onClose, onConfirm, title, messag
           <button
             onClick={onClose}
             disabled={loading}
-            className="w-full bg-gray-100 dark:bg-[#2a2a2a] hover:bg-gray-200 dark:hover:bg-[#333] text-gray-700 dark:text-gray-300 text-sm font-medium py-3 rounded-xl transition-colors disabled:opacity-50"
+            className="w-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium py-3 rounded-xl transition-colors disabled:opacity-50"
           >
             Cancel
           </button>

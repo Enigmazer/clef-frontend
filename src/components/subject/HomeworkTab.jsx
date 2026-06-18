@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+﻿import { useState, useMemo } from 'react'
 import { Plus, Clock, FileText, ChevronLeft, ChevronRight, AlertCircle, Layers, Pencil, Trash2 } from 'lucide-react'
 import { useHomeworkPage, useCreateHomework, useUpdateHomework, useDeleteHomework } from '../../hooks/useSubjects'
 import Modal from '../Modal'
@@ -64,18 +64,18 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
   const isOverdue = dueMs < now && !isDueToday
 
   return (
-    <div className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
       {/* Header strip */}
       <div className="flex items-start justify-between gap-4 p-5">
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-gray-900 dark:text-white leading-snug">{hw.title}</h3>
+          <h3 className="font-semibold text-zinc-900 dark:text-white leading-snug">{hw.title}</h3>
           {hw.description && (
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1.5 whitespace-pre-wrap leading-relaxed">
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 whitespace-pre-wrap leading-relaxed">
               {hw.description}
             </p>
           )}
           {hw.createdAt && (
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-2.5 font-medium">
+            <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-2.5 font-medium">
               Assigned on {formatDate(hw.createdAt)}
             </p>
           )}
@@ -85,7 +85,7 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
         <div className="shrink-0 flex flex-col items-end">
           <div className={`flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border ${
             isOverdue
-              ? 'bg-gray-50 dark:bg-[#222] text-gray-500 dark:text-gray-400 border-gray-200 dark:border-[#333]'
+              ? 'bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 border-zinc-200 dark:border-[#333]'
               : isDueToday
               ? 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-500 border-amber-200 dark:border-amber-900/40'
               : 'bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-900/40'
@@ -99,7 +99,7 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
               {!isOverdue && (
                 <button
                   onClick={() => onEdit(hw)}
-                  className="p-1.5 text-gray-400 hover:text-green-600 dark:hover:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-md transition-colors"
+                  className="p-1.5 text-zinc-400 hover:text-green-600 dark:hover:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-md transition-colors"
                   title="Edit Homework"
                 >
                   <Pencil size={13} />
@@ -107,7 +107,7 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
               )}
               <button
                 onClick={() => onDelete(hw.id)}
-                className="p-1.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors"
+                className="p-1.5 text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors"
                 title="Delete Homework"
               >
                 <Trash2 size={13} />
@@ -119,8 +119,8 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
 
       {/* Topics grouped by unit */}
       {topicGroups.length > 0 && (
-        <div className="border-t border-gray-100 dark:border-[#222] px-5 py-4 bg-gray-50/60 dark:bg-[#111]/60">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
+        <div className="border-t border-zinc-100 dark:border-[#222] px-5 py-4 bg-zinc-50/60 dark:bg-zinc-950/60">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-3">
             Related Topics
           </p>
           <div className="space-y-3">
@@ -129,7 +129,7 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
                 {/* Unit label */}
                 <div className="flex items-center gap-2 mb-1.5">
                   <Layers size={11} className="text-green-500 shrink-0" />
-                  <span className="text-[11px] font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide">
+                  <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide">
                     {unit.title}
                   </span>
                 </div>
@@ -138,7 +138,7 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
                   {topics.map(t => (
                     <span
                       key={t.id}
-                      className="inline-flex items-center px-2.5 py-1 text-xs font-medium bg-white dark:bg-[#1a1a1a] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#2a2a2a] rounded-lg shadow-sm"
+                      className="inline-flex items-center px-2.5 py-1 text-xs font-medium bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-sm"
                     >
                       {t.title}
                     </span>
@@ -189,16 +189,16 @@ export default function HomeworkTab({ subjectId, isTeacher, units = [] }) {
     <div className="py-2 animate-fade-in">
       <div className="flex sm:items-center justify-between mb-4 flex-col sm:flex-row gap-3">
         <div className="flex items-center gap-4">
-          <h2 className="text-lg font-bold text-gray-900 dark:text-white hidden md:block">Homework</h2>
+          <h2 className="text-lg font-bold text-zinc-900 dark:text-white hidden md:block">Homework</h2>
           
           {/* Segmented Control for Filters */}
-          <div className="flex items-center bg-gray-100 dark:bg-[#1a1a1a] p-1 rounded-xl">
+          <div className="flex items-center bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl">
             <button
               onClick={() => { setFilter('upcoming'); setPage(0); }}
               className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all ${
                 filter === 'upcoming' 
-                  ? 'bg-white dark:bg-[#2a2a2a] text-gray-900 dark:text-white shadow-sm' 
-                  : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' 
+                  : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
               }`}
             >
               Upcoming
@@ -207,8 +207,8 @@ export default function HomeworkTab({ subjectId, isTeacher, units = [] }) {
               onClick={() => { setFilter('past'); setPage(0); }}
               className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-all ${
                 filter === 'past' 
-                  ? 'bg-white dark:bg-[#2a2a2a] text-gray-900 dark:text-white shadow-sm' 
-                  : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' 
+                  : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
               }`}
             >
               Past
@@ -228,16 +228,16 @@ export default function HomeworkTab({ subjectId, isTeacher, units = [] }) {
 
       {isLoading ? (
         <div className="space-y-3 animate-pulse">
-          <div className="h-24 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl" />
-          <div className="h-24 bg-gray-100 dark:bg-[#1a1a1a] rounded-xl" />
+          <div className="h-24 bg-zinc-100 dark:bg-zinc-900 rounded-xl" />
+          <div className="h-24 bg-zinc-100 dark:bg-zinc-900 rounded-xl" />
         </div>
       ) : homeworkPage?.content?.length === 0 ? (
-        <div className="bg-white dark:bg-[#1a1a1a] border border-dashed border-gray-300 dark:border-[#2a2a2a] rounded-xl px-6 py-10 text-center">
-          <div className="w-12 h-12 bg-gray-100 dark:bg-[#2a2a2a] rounded-2xl flex items-center justify-center mx-auto mb-3">
-            <FileText size={22} className="text-gray-400" />
+        <div className="bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl px-6 py-10 text-center">
+          <div className="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex items-center justify-center mx-auto mb-3">
+            <FileText size={22} className="text-zinc-400" />
           </div>
-          <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">No homework yet</p>
-          <p className="text-xs text-gray-400 dark:text-gray-500">
+          <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">No homework yet</p>
+          <p className="text-xs text-zinc-400 dark:text-zinc-500">
             {isTeacher
               ? 'Create the first homework assignment for your students.'
               : "Your teacher hasn't assigned any homework yet."}
@@ -255,17 +255,17 @@ export default function HomeworkTab({ subjectId, isTeacher, units = [] }) {
               <button
                 disabled={homeworkPage.page === 0}
                 onClick={() => setPage(p => p - 1)}
-                className="p-2 border border-gray-200 dark:border-[#2a2a2a] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#222] rounded-lg disabled:opacity-40 transition-colors"
+                className="p-2 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#222] rounded-lg disabled:opacity-40 transition-colors"
               >
                 <ChevronLeft size={16} />
               </button>
-              <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">
+              <span className="text-sm text-zinc-500 dark:text-zinc-400 font-medium">
                 Page {homeworkPage.page + 1} of {homeworkPage.totalPages}
               </span>
               <button
                 disabled={homeworkPage.last}
                 onClick={() => setPage(p => p + 1)}
-                className="p-2 border border-gray-200 dark:border-[#2a2a2a] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#222] rounded-lg disabled:opacity-40 transition-colors"
+                className="p-2 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#222] rounded-lg disabled:opacity-40 transition-colors"
               >
                 <ChevronRight size={16} />
               </button>
@@ -394,7 +394,7 @@ function HomeworkModal({ isOpen, onClose, subjectId, units, editData }) {
 
         {/* Title */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
             Title <span className="text-red-500">*</span>
           </label>
           <input
@@ -403,27 +403,27 @@ function HomeworkModal({ isOpen, onClose, subjectId, units, editData }) {
             value={title}
             onChange={e => setTitle(e.target.value)}
             placeholder="e.g., Read Chapter 4 and Answer Questions"
-            className="w-full bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-green-500 outline-none transition-shadow text-gray-900 dark:text-white placeholder-gray-400"
+            className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-green-500 outline-none transition-shadow text-zinc-900 dark:text-white placeholder-zinc-400"
           />
         </div>
 
         {/* Description */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-            Description <span className="text-gray-400 text-xs font-normal">(optional)</span>
+          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+            Description <span className="text-zinc-400 text-xs font-normal">(optional)</span>
           </label>
           <textarea
             rows={3}
             value={description}
             onChange={e => setDescription(e.target.value)}
             placeholder="Instructions or additional details…"
-            className="w-full bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-green-500 outline-none transition-shadow text-gray-900 dark:text-white placeholder-gray-400 resize-none"
+            className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-green-500 outline-none transition-shadow text-zinc-900 dark:text-white placeholder-zinc-400 resize-none"
           />
         </div>
 
         {/* Due date */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
             Due Date <span className="text-red-500">*</span>
           </label>
           <input
@@ -431,36 +431,36 @@ function HomeworkModal({ isOpen, onClose, subjectId, units, editData }) {
             required
             value={dueDate}
             onChange={e => setDueDate(e.target.value)}
-            className="w-full bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-green-500 outline-none transition-shadow text-gray-900 dark:text-white"
+            className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-green-500 outline-none transition-shadow text-zinc-900 dark:text-white"
           />
         </div>
 
         {/* Related topics — grouped by unit, with per-unit select-all */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-            Related Topics <span className="text-gray-400 text-xs font-normal">(optional)</span>
+          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+            Related Topics <span className="text-zinc-400 text-xs font-normal">(optional)</span>
           </label>
-          <div className="border border-gray-200 dark:border-[#2a2a2a] rounded-xl bg-gray-50 dark:bg-[#111] overflow-hidden">
+          <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50 dark:bg-zinc-950 overflow-hidden">
             {(!units || units.length === 0) ? (
-              <p className="text-xs text-gray-400 italic p-4">No topics available in this subject.</p>
+              <p className="text-xs text-zinc-400 italic p-4">No topics available in this subject.</p>
             ) : (
-              <div className="max-h-52 overflow-y-auto divide-y divide-gray-100 dark:divide-[#222]">
+              <div className="max-h-52 overflow-y-auto divide-y divide-zinc-100 dark:divide-[#222]">
                 {units.map(unit => {
                   const allSelected = unit.topics?.every(t => selectedTopics.has(t.id)) ?? false
                   const someSelected = unit.topics?.some(t => selectedTopics.has(t.id)) ?? false
                   return (
                     <div key={unit.id}>
                       {/* Unit header with select-all checkbox */}
-                      <label className="flex items-center gap-2.5 px-4 py-2.5 bg-white dark:bg-[#1a1a1a] cursor-pointer group hover:bg-gray-50 dark:hover:bg-[#1e1e1e] transition-colors">
+                      <label className="flex items-center gap-2.5 px-4 py-2.5 bg-white dark:bg-zinc-900 cursor-pointer group hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
                         <input
                           type="checkbox"
                           checked={allSelected}
                           ref={el => { if (el) el.indeterminate = someSelected && !allSelected }}
                           onChange={e => toggleUnit(unit, e.target.checked)}
-                          className="rounded border-gray-300 text-green-600 focus:ring-green-500"
+                          className="rounded border-zinc-300 text-green-600 focus:ring-green-500"
                         />
                         <Layers size={12} className="text-green-500 shrink-0" />
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
                           {unit.title}
                         </span>
                       </label>
@@ -468,15 +468,15 @@ function HomeworkModal({ isOpen, onClose, subjectId, units, editData }) {
                       {unit.topics?.map(topic => (
                         <label
                           key={topic.id}
-                          className="flex items-start gap-2.5 px-4 py-2 pl-10 cursor-pointer hover:bg-white dark:hover:bg-[#1a1a1a] transition-colors"
+                          className="flex items-start gap-2.5 px-4 py-2 pl-10 cursor-pointer hover:bg-white dark:hover:bg-zinc-900 transition-colors"
                         >
                           <input
                             type="checkbox"
                             checked={selectedTopics.has(topic.id)}
                             onChange={e => toggleTopic(topic.id, e.target.checked)}
-                            className="mt-0.5 rounded border-gray-300 text-green-600 focus:ring-green-500"
+                            className="mt-0.5 rounded border-zinc-300 text-green-600 focus:ring-green-500"
                           />
-                          <span className="text-sm text-gray-700 dark:text-gray-300 leading-snug">{topic.title}</span>
+                          <span className="text-sm text-zinc-700 dark:text-zinc-300 leading-snug">{topic.title}</span>
                         </label>
                       ))}
                     </div>
@@ -497,7 +497,7 @@ function HomeworkModal({ isOpen, onClose, subjectId, units, editData }) {
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-[#2a2a2a] hover:bg-gray-200 dark:hover:bg-[#333] border border-gray-200 dark:border-[#333] rounded-xl transition-colors"
+            className="flex-1 px-4 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-[#333] rounded-xl transition-colors"
           >
             Cancel
           </button>

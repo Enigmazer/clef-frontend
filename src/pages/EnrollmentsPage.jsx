@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { Users, Plus, ChevronRight, AlertCircle, CheckCircle2, X } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import { useStudentSubjects, useJoinSubject } from '../hooks/useSubjects'
@@ -12,16 +12,17 @@ function formatDate(instant) {
 
 function SkeletonCard() {
   return (
-    <div className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl p-5 animate-pulse">
-      <div className="h-5 bg-gray-200 dark:bg-[#2a2a2a] rounded w-2/5 mb-2" />
-      <div className="h-3.5 bg-gray-100 dark:bg-[#222] rounded w-3/4 mb-1" />
-      <div className="h-3 bg-gray-100 dark:bg-[#222] rounded w-1/3 mt-3" />
+    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 animate-pulse">
+      <div className="h-5 bg-zinc-200 dark:bg-zinc-800 rounded w-2/5 mb-2" />
+      <div className="h-3.5 bg-zinc-100 dark:bg-zinc-900 rounded w-3/4 mb-1" />
+      <div className="h-3 bg-zinc-100 dark:bg-zinc-900 rounded w-1/3 mt-3" />
     </div>
   )
 }
 
 export default function EnrollmentsPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { data: subjects = [], isLoading, isError } = useStudentSubjects()
   const joinMutation = useJoinSubject()
 
@@ -47,7 +48,7 @@ export default function EnrollmentsPage() {
     return () => window.removeEventListener('subjects_cache_updated', handleUpdate)
   }, [])
 
-  const [showJoin, setShowJoin] = useState(false)
+  const [showJoin, setShowJoin] = useState(location.state?.openJoin || false)
   const [joinCode, setJoinCode] = useState('')
   const [joinError, setJoinError] = useState('')
   const [joinSuccess, setJoinSuccess] = useState('')
@@ -68,15 +69,15 @@ export default function EnrollmentsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0f0f0f]">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Enrolled Subjects</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <h1 className="text-2xl font-semibold text-zinc-900 dark:text-white">My Learning</h1>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
               {isLoading ? 'Loading…' : `${subjects.length} subject${subjects.length !== 1 ? 's' : ''}`}
             </p>
           </div>
@@ -91,14 +92,14 @@ export default function EnrollmentsPage() {
 
         {/* Join form */}
         {showJoin && (
-          <div className="bg-white dark:bg-[#1a1a1a] border border-green-300 dark:border-green-800 rounded-xl p-5 mb-6 animate-slide-up">
+          <div className="bg-white dark:bg-zinc-900 border border-green-300 dark:border-green-800 rounded-xl p-5 mb-6 animate-slide-up">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Join a subject</h2>
-              <button onClick={() => setShowJoin(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+              <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Join a subject</h2>
+              <button onClick={() => setShowJoin(false)} className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors">
                 <X size={15} />
               </button>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
               Enter the 6-character join code shared by your teacher.
             </p>
 
@@ -109,7 +110,7 @@ export default function EnrollmentsPage() {
               </div>
             )}
             {joinSuccess && (
-              <div className="flex items-center gap-2 bg-green-50 dark:bg-[#052e16]/60 border border-green-200 dark:border-green-900/50 rounded-xl px-3 py-2.5 text-sm text-green-700 dark:text-green-400 mb-3 animate-slide-up">
+              <div className="flex items-center gap-2 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900/50 rounded-xl px-3 py-2.5 text-sm text-green-700 dark:text-green-400 mb-3 animate-slide-up">
                 <CheckCircle2 size={13} className="shrink-0" />
                 {joinSuccess}
               </div>
@@ -123,7 +124,7 @@ export default function EnrollmentsPage() {
                 onKeyDown={e => e.key === 'Enter' && handleJoin()}
                 placeholder="ABC123"
                 maxLength={6}
-                className="flex-1 border border-gray-300 dark:border-[#2a2a2a] bg-white dark:bg-[#1e1e1e] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-widest uppercase outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-shadow"
+                className="flex-1 border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 rounded-xl px-3.5 py-2.5 text-sm font-mono tracking-widest uppercase outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-shadow"
                 autoFocus
               />
               <button
@@ -155,11 +156,11 @@ export default function EnrollmentsPage() {
         {/* Empty state */}
         {!isLoading && !isError && subjects.length === 0 && !showJoin && (
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <div className="w-14 h-14 bg-green-50 dark:bg-[#052e16] rounded-2xl flex items-center justify-center mb-4">
+            <div className="w-14 h-14 bg-green-50 dark:bg-green-950/30 rounded-2xl flex items-center justify-center mb-4">
               <Users size={26} className="text-green-500" />
             </div>
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Not enrolled anywhere yet</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 max-w-xs">
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-1">Not enrolled anywhere yet</h2>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6 max-w-xs">
               Ask your teacher for a 6-character join code and enter it here.
             </p>
             <button
@@ -179,10 +180,10 @@ export default function EnrollmentsPage() {
               <div
                 key={subject.id}
                 onClick={() => navigate(`/enrollments/${subject.id}`)}
-                className="group bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl p-5 cursor-pointer hover:border-green-300 dark:hover:border-green-800 hover:shadow-sm transition-all animate-slide-up"
+                className="group bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-green-500/50 dark:hover:border-green-500/40 rounded-2xl p-6 cursor-pointer transition-all hover:shadow-sm hover:-translate-y-0.5 animate-slide-up flex flex-col"
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <h2 className="text-base font-semibold text-gray-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors line-clamp-1 flex items-center gap-2">
+                  <h2 className="text-base font-semibold text-zinc-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors line-clamp-1 flex items-center gap-2">
                     {subject.name}
                     {localUpdatedAts[String(subject.id)] !== subject.updatedAt && (
                       <span className="relative flex h-2 w-2 shrink-0" title="Updates available">
@@ -191,15 +192,15 @@ export default function EnrollmentsPage() {
                       </span>
                     )}
                   </h2>
-                  <ChevronRight size={15} className="text-gray-300 dark:text-gray-600 group-hover:translate-x-0.5 transition-transform shrink-0 mt-0.5" />
+                  <ChevronRight size={15} className="text-zinc-300 dark:text-zinc-600 group-hover:translate-x-0.5 transition-transform shrink-0 mt-0.5" />
                 </div>
 
                 {subject.description
-                  ? <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-3">{subject.description}</p>
-                  : <p className="text-sm text-gray-400 dark:text-gray-600 italic mb-3">No description</p>}
+                  ? <p className="text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2 mb-3">{subject.description}</p>
+                  : <p className="text-sm text-zinc-400 dark:text-zinc-600 italic mb-3">No description</p>}
 
-                <div className="flex items-center justify-between text-xs text-gray-400 dark:text-gray-500 mt-1">
-                  <span className="flex items-center gap-1.5 font-medium text-gray-700 dark:text-gray-300">
+                <div className="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500 mt-auto pt-4 border-t border-zinc-100 dark:border-zinc-800">
+                  <span className="flex items-center gap-1.5 font-medium text-zinc-700 dark:text-zinc-300">
                     <img
                       src={subject.teacherAvatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(subject.teacherName || 'Teacher')}&background=random&color=fff`}
                       alt="Teacher avatar"

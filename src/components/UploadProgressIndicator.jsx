@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useUploads } from '../context/UploadContext';
 import { FileUp, CheckCircle, AlertCircle, X } from 'lucide-react';
 
@@ -13,7 +13,7 @@ export default function UploadProgressIndicator() {
       {activeUploads.map((upload) => (
         <div 
           key={upload.id} 
-          className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl shadow-2xl p-4 flex flex-col gap-3 overflow-hidden transition-all"
+          className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-2xl p-4 flex flex-col gap-3 overflow-hidden transition-all"
         >
           <div className="flex items-center gap-3">
             <div className={`p-2 rounded-lg ${
@@ -27,10 +27,10 @@ export default function UploadProgressIndicator() {
             </div>
             
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">
+              <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
                 {upload.fileName}
               </p>
-              <p className="text-[11px] text-gray-500 dark:text-gray-400">
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                 {upload.status === 'success' ? 'Upload complete' : 
                  upload.status === 'error' ? upload.error : 
                  'Uploading content...'}
@@ -40,7 +40,7 @@ export default function UploadProgressIndicator() {
 
            {upload.status === 'uploading' && (
             <div className="flex items-center gap-3 w-full mt-1">
-              <div className="h-1.5 flex-1 bg-gray-100 dark:bg-[#222] rounded-full overflow-hidden">
+              <div className="h-1.5 flex-1 bg-zinc-100 dark:bg-zinc-900 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-blue-500 rounded-full transition-all duration-300"
                   style={{ width: `${upload.progress || 0}%` }}

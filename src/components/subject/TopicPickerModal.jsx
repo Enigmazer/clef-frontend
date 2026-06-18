@@ -1,4 +1,4 @@
-import { CheckCircle2, Check, Circle } from 'lucide-react'
+﻿import { CheckCircle2, Check, Circle } from 'lucide-react'
 import Modal from '../../components/Modal'
 
 export default function TopicPickerModal({ isOpen, onClose, units, mode, onPick, currentId, nextId }) {
@@ -21,12 +21,12 @@ export default function TopicPickerModal({ isOpen, onClose, units, mode, onPick,
         {filteredUnits.length === 0 ? (
           <div className="py-8 text-center">
             <CheckCircle2 size={32} className="text-green-500 mx-auto mb-2 opacity-20" />
-            <p className="text-sm text-gray-500 dark:text-gray-400">No available topics to set.</p>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">No available topics to set.</p>
           </div>
         ) : (
           filteredUnits.map(unit => (
             <div key={unit.id} className="pb-2">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 px-1 py-2 opacity-70">{unit.title}</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 px-1 py-2 opacity-70">{unit.title}</p>
               {unit.topics.map(topic => {
                 const isSelected = mode === 'current' ? topic.id === currentId : topic.id === nextId
                 return (
@@ -34,13 +34,13 @@ export default function TopicPickerModal({ isOpen, onClose, units, mode, onPick,
                     key={topic.id}
                     onClick={() => { onPick(topic, unit); onClose() }}
                     className={`w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${isSelected
-                      ? 'bg-green-50 dark:bg-[#052e16] text-green-700 dark:text-green-400 font-medium'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#1e1e1e]'
+                      ? 'bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 font-medium'
+                      : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900'
                       }`}
                   >
                     {isSelected
                       ? <Check size={14} className="text-green-500 shrink-0" />
-                      : <Circle size={14} className="text-gray-300 dark:text-gray-600 shrink-0" />}
+                      : <Circle size={14} className="text-zinc-300 dark:text-zinc-600 shrink-0" />}
                     <span className="truncate">{topic.title}</span>
                   </button>
                 )

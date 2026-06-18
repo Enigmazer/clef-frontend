@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+﻿import { useEffect, useRef, useState, useCallback } from 'react';
 import { usePlayer } from '../context/PlayerContext';
 import {
   X, Video, Music, RotateCcw, RotateCw, Monitor,
@@ -247,7 +247,7 @@ export default function MaterialPlayerModal() {
       <div
         ref={containerRef}
         onMouseMove={resetControlsTimeout}
-        className={`bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden border border-gray-100 dark:border-[#2a2a2a] relative group
+        className={`bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden border border-zinc-100 dark:border-zinc-800 relative group
           ${isFullscreen ? 'max-w-none h-full w-full rounded-none border-none' : 'aspect-video scale-100 shadow-emerald-500/5'}
           ${showControls ? 'cursor-default' : 'cursor-none'}
         `}

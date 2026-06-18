@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+﻿import { useState, useRef } from 'react'
 import Modal from '../../components/Modal'
 
 export default function UploadContentModal({ isOpen, onClose, unit, uploadMaterialMutation }) {
@@ -48,19 +48,19 @@ export default function UploadContentModal({ isOpen, onClose, unit, uploadMateri
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={`Add Content to ${unit.title}`}>
       <div className="pt-2 pb-4">
-        <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 px-2">Select a topic to upload your material to:</p>
+        <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-4 px-2">Select a topic to upload your material to:</p>
 
         <input type="file" ref={fileInputRef} className="hidden" onChange={handleFileChange} accept="audio/mpeg,audio/mp4,video/mp4,video/x-matroska,application/pdf,image/jpeg,image/png,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
 
         <div className="space-y-2 px-1 max-h-[60vh] overflow-y-auto">
           {unit.topics.length === 0 ? (
-            <p className="text-xs text-gray-400 italic">No topics available in this unit.</p>
+            <p className="text-xs text-zinc-400 italic">No topics available in this unit.</p>
           ) : (
             unit.topics.map(topic => (
               <button
                 key={topic.id}
                 onClick={() => handleTopicClick(topic.id)}
-                className="w-full text-left px-4 py-3 bg-gray-50 hover:bg-green-50 dark:bg-[#1a1a1a] dark:hover:bg-[#222] border border-gray-100 dark:border-[#2a2a2a] rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors"
+                className="w-full text-left px-4 py-3 bg-zinc-50 hover:bg-green-50 dark:bg-zinc-900 dark:hover:bg-[#222] border border-zinc-100 dark:border-zinc-800 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-200 transition-colors"
               >
                 {topic.title}
               </button>

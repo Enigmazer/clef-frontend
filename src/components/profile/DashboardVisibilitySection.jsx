@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Eye } from 'lucide-react'
 import { useProfileMutations } from '../../hooks/useProfile'
 import { Card, SectionTitle, StatusBanner, Toggle } from './ProfileUI'
@@ -41,7 +41,7 @@ export default function DashboardVisibilitySection({ user }) {
           label="Hide Teacher Dashboard"
           description="Removes 'My Subjects' and teaching controls from your dashboard."
         />
-        <div className="h-px bg-gray-100 dark:bg-[#2a2a2a] my-4" />
+        <div className="h-px bg-zinc-100 dark:bg-zinc-800 my-4" />
         <Toggle
           checked={isStudentHidden}
           disabled={isTeacherHidden || loading}

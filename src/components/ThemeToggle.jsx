@@ -1,4 +1,4 @@
-import { Sun, Moon } from 'lucide-react'
+﻿import { Sun, Moon } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 
 export default function ThemeToggle() {
@@ -11,7 +11,7 @@ export default function ThemeToggle() {
       role="switch"
       aria-checked={dark}
       aria-label="Toggle dark mode"
-      className={`relative flex h-7 w-14 items-center rounded-full transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/70 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111827] ${dark ? 'bg-green-500' : 'bg-gray-200'}`}
+      className={`relative flex h-7 w-14 items-center rounded-full transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/70 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900 ${dark ? 'bg-green-500' : 'bg-zinc-200'}`}
     >
       <Sun
         size={11}

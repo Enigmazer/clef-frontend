@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import Navbar from '../components/Navbar'
@@ -41,24 +41,24 @@ export default function CreateSubjectPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0f0f0f]">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
       <Navbar />
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
         <div className="mb-6">
           <div
             onClick={() => navigate(-1)}
-            className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer mb-4 inline-flex items-center gap-1 transition-colors"
+            className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer mb-4 inline-flex items-center gap-1 transition-colors"
           >
             <ChevronLeft size={16} />
             Back
           </div>
-          <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">Create a subject</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <h1 className="text-2xl font-semibold text-zinc-900 dark:text-white">Create a subject</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
             A join code will be generated automatically.
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl p-6 flex flex-col gap-5">
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 flex flex-col gap-5">
           {serverError && (
             <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg px-4 py-3 text-sm text-red-700 dark:text-red-400">
               {serverError}
@@ -66,7 +66,7 @@ export default function CreateSubjectPage() {
           )}
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Subject name <span className="text-red-500">*</span>
             </label>
             <input
@@ -74,8 +74,8 @@ export default function CreateSubjectPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Advanced Java Programming"
-              className={`border rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-[#1e1e1e] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors ${
-                errors.name ? 'border-red-400 dark:border-red-700' : 'border-gray-300 dark:border-[#2a2a2a]'
+              className={`border rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 transition-colors ${
+                errors.name ? 'border-red-400 dark:border-red-700' : 'border-zinc-300 dark:border-zinc-800'
               }`}
             />
             {errors.name && (
@@ -84,7 +84,7 @@ export default function CreateSubjectPage() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Description
             </label>
             <textarea
@@ -92,14 +92,14 @@ export default function CreateSubjectPage() {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What does this subject cover?"
               rows={3}
-              className="border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none bg-white dark:bg-[#1e1e1e] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors"
+              className="border border-zinc-300 dark:border-zinc-800 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 transition-colors"
             />
           </div>
 
           <div className="flex gap-3 pt-1">
             <div
               onClick={() => navigate(-1)}
-              className="flex-1 text-center border border-gray-300 dark:border-[#2a2a2a] text-gray-700 dark:text-gray-300 text-sm font-medium rounded-lg px-4 py-2.5 cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1e1e1e] transition-colors"
+              className="flex-1 text-center border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-lg px-4 py-2.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
             >
               Cancel
             </div>

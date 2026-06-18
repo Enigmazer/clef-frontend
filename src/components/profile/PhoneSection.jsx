@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Phone, Plus, Trash2, AlertTriangle } from 'lucide-react'
 import ConfirmModal from '../../components/ConfirmModal'
+import Modal from '../../components/Modal'
 import { useAuth } from '../../context/AuthContext'
 import { usePhonesQuery, useProfileMutations } from '../../hooks/useProfile'
-import { Card, SectionTitle, StatusBanner, Toggle } from './ProfileUI'
+import { Card, SectionTitle, StatusBanner } from './ProfileUI'
 import { formatDate, getErrorMessage } from './helpers'
+import SettingRow from '../subject/SettingRow'
 
 const COUNTRIES = [
   { code: 'US', dial: '+1', name: 'United States', flag: '🇺🇸' },
@@ -46,15 +48,15 @@ export default function PhoneSection({ onNavigateToSecurity }) {
   const phones = Array.isArray(phonesData) ? phonesData : []
   const mutations = useProfileMutations()
 
-  // add-phone wizard state
+  const [modalOpen, setModalOpen] = useState(false)
   const [wizard, setWizard] = useState({
-    step: 'idle',       // 'idle' | 'enter_number' | 'enter_otp'
+    step: 'enter_number', // 'enter_number' | 'enter_otp'
     countryCode: '+1',
     newPhone: '',
     sentPhone: '',
     otpCode: '',
     submitting: false,
-    deleting: null,     // phoneNumber string being deleted
+    deleting: null,
     error: '',
     success: '',
     tfaGuardModal: false,
@@ -101,7 +103,8 @@ export default function PhoneSection({ onNavigateToSecurity }) {
     setW({ submitting: true })
     try {
       await mutations.verifyPhone.mutateAsync({ phone: wizard.sentPhone, code: wizard.otpCode.trim() })
-      setW({ success: 'Phone number added successfully.', step: 'idle', newPhone: '', sentPhone: '', otpCode: '' })
+      setW({ success: 'Phone number added successfully.', newPhone: '', sentPhone: '', otpCode: '' })
+      closeModal()
     } catch (err) {
       setW({ error: getErrorMessage(err, 'Invalid or expired code. Try again.') })
     } finally {
@@ -144,179 +147,182 @@ export default function PhoneSection({ onNavigateToSecurity }) {
     }
   }
 
-  const cancelAdd = () => {
-    setW({ step: 'idle', newPhone: '', sentPhone: '', otpCode: '', error: '', success: '' })
+  const openModal = () => {
+    setW({ step: 'enter_number', error: '', newPhone: '', otpCode: '', sentPhone: '' })
+    setModalOpen(true)
+  }
+
+  const closeModal = () => {
+    setModalOpen(false)
   }
 
   const canAdd = phones.length < 2
 
   return (
     <Card>
-      <SectionTitle
-        sub={`Up to 2 numbers per account · ${phones.length}/2 added`}
-      >
+      <SectionTitle sub={`Up to 2 numbers per account · ${phones.length}/2 added`}>
         <span className="flex items-center gap-2">
           <Phone size={15} className="text-green-500" />
           Phone numbers
         </span>
       </SectionTitle>
 
-      {loading ? (
-        <div className="h-10 flex items-center">
-          <div className="w-4 h-4 border-2 border-green-500 border-t-transparent rounded-full animate-spin" />
-        </div>
-      ) : (
-        <div className="space-y-2 mb-4">
-          {phones.length === 0 && wizard.step === 'idle' && (
-            <p className="text-sm text-gray-400 dark:text-gray-500">No phone numbers added yet.</p>
-          )}
-          {phones.map((p) => {
-            const isThisPrimary = p.isPrimary === true || p.primary === true
-            return (
-              <div
-                key={p.id}
-                className="flex items-center justify-between bg-gray-50 dark:bg-[#1e1e1e] border border-gray-100 dark:border-[#2a2a2a] rounded-xl px-4 py-3 animate-slide-up"
-              >
-                <div>
-                  <span className="text-sm font-medium text-gray-900 dark:text-white tracking-wide">{p.phoneNumber}</span>
-                  {isThisPrimary && (
-                    <span className="ml-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-green-100 dark:bg-[#052e16] text-green-700 dark:text-green-400 rounded-md">Primary</span>
-                  )}
-                  <span className="ml-3 text-xs text-gray-400 dark:text-gray-500">Added {formatDate(p.createdAt)}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  {!isThisPrimary && phones.length > 1 && (
-                    <button
-                      onClick={() => handleSetPrimary(p.phoneNumber)}
-                      className="text-xs text-green-600 hover:text-green-700 dark:text-green-500 dark:hover:text-green-400 font-medium px-2 py-1 rounded-md hover:bg-green-50 dark:hover:bg-[#052e16] transition-colors"
-                    >
-                      Make Primary
-                    </button>
-                  )}
-                  <button
-                    onClick={() => handleDelete(p.phoneNumber)}
-                    disabled={wizard.deleting === p.phoneNumber}
-                    className="text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed p-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30"
-                    title="Remove"
-                  >
-                    {wizard.deleting === p.phoneNumber
-                      ? <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                      : <Trash2 size={14} />}
-                  </button>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      )}
+      <StatusBanner type="error" message={wizard.error && !modalOpen ? wizard.error : ''} onClose={() => setW({ error: '' })} />
+      <StatusBanner type="success" message={wizard.success} onClose={() => setW({ success: '' })} />
 
-      <div className="space-y-3">
-        <StatusBanner type="error" message={wizard.error} onClose={() => setW({ error: '' })} />
-        <StatusBanner type="success" message={wizard.success} onClose={() => setW({ success: '' })} />
-
-
-
-        {wizard.step === 'idle' && canAdd && (
-          <button
-            onClick={() => setW({ step: 'enter_number', error: '', success: '' })}
-            className="flex items-center gap-2 text-sm font-medium text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors"
-          >
-            <Plus size={15} />
-            Add a number
-          </button>
-        )}
-
-        {wizard.step === 'idle' && !canAdd && (
-          <p className="text-xs text-gray-400 dark:text-gray-500">Maximum of 2 phone numbers reached.</p>
-        )}
-
-        {wizard.step === 'enter_number' && (
-          <div className="space-y-2.5 pt-1 mt-3 animate-fade-in">
-            <div className="flex bg-white dark:bg-[#1e1e1e] border border-gray-300 dark:border-[#2a2a2a] rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-green-500 focus-within:border-transparent transition-shadow">
-              <select
-                value={wizard.countryCode}
-                onChange={(e) => setW({ countryCode: e.target.value })}
-                className="bg-gray-50 dark:bg-[#1a1a1a] border-r border-gray-300 dark:border-[#2a2a2a] text-gray-900 dark:text-white pl-3 pr-8 py-2.5 text-sm outline-none cursor-pointer"
-              >
-                {COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.dial}>
-                    {c.flag} {c.dial}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="tel"
-                placeholder="0000000000"
-                value={wizard.newPhone}
-                onChange={(e) => {
-                  const val = e.target.value.replace(/[^\d\s-]/g, '')
-                  const cleanLength = (wizard.countryCode + val.replace(/[\s-]/g, '')).length
-                  if (cleanLength <= 20) setW({ newPhone: val })
-                }}
-                onKeyDown={(e) => e.key === 'Enter' && handleSendOtp()}
-                className="flex-1 bg-transparent text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 px-3.5 py-2.5 text-sm outline-none w-full"
-                autoFocus
-              />
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={handleSendOtp}
-                disabled={wizard.submitting}
-                className="flex-1 bg-green-500 text-white text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-green-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {wizard.submitting ? 'Sending…' : 'Send OTP'}
-              </button>
-              <button onClick={cancelAdd} className="px-4 py-2.5 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors border border-gray-200 dark:border-[#2a2a2a] rounded-xl">
-                Cancel
-              </button>
-            </div>
+      <div className="flex flex-col mb-4">
+        {loading ? (
+          <div className="h-10 flex items-center">
+            <div className="w-4 h-4 border-2 border-green-500 border-t-transparent rounded-full animate-spin" />
           </div>
-        )}
-
-        {wizard.step === 'enter_otp' && (
-          <div className="space-y-2.5 pt-1 mt-3 animate-fade-in">
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              A 6-digit code was sent to <span className="font-medium text-gray-700 dark:text-gray-300">{wizard.sentPhone}</span>
-            </p>
-            <p className="text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 rounded-lg px-3 py-2">
-              SMS OTP is simulated due to Twilio free tier limitations — enter the last 6 digits of your phone number to verify.
-            </p>
-            <input
-              type="text"
-              inputMode="numeric"
-              placeholder="Enter 6-digit code"
-              maxLength={6}
-              value={wizard.otpCode}
-              onChange={(e) => setW({ otpCode: e.target.value.replace(/\D/g, '') })}
-              onKeyDown={(e) => e.key === 'Enter' && handleVerifyOtp()}
-              className="w-full border border-gray-300 dark:border-[#2a2a2a] bg-white dark:bg-[#1e1e1e] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent tracking-widest text-center font-mono"
-              autoFocus
-            />
-            <div className="flex gap-2">
-              <button
-                onClick={handleVerifyOtp}
-                disabled={wizard.submitting}
-                className="flex-1 bg-green-500 text-white text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-green-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {wizard.submitting ? 'Verifying…' : 'Verify'}
-              </button>
-              <button
-                onClick={() => setW({ step: 'enter_number', otpCode: '', sentPhone: '', error: '', success: '' })}
-                className="px-4 py-2.5 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors border border-gray-200 dark:border-[#2a2a2a] rounded-xl"
-              >
-                Back
-              </button>
-            </div>
-            <button
-              onClick={handleSendOtp}
-              disabled={wizard.submitting}
-              className="text-xs text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors"
-            >
-              Resend code
-            </button>
+        ) : (
+          <div className="space-y-2">
+            {phones.length === 0 && (
+              <p className="text-sm text-zinc-400 dark:text-zinc-500 py-2">No phone numbers added yet.</p>
+            )}
+            {phones.map((p) => {
+              const isThisPrimary = p.isPrimary === true || p.primary === true
+              return (
+                <div
+                  key={p.id}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 gap-3"
+                >
+                  <div>
+                    <span className="text-sm font-medium text-zinc-900 dark:text-white tracking-wide">{p.phoneNumber}</span>
+                    {isThisPrimary && (
+                      <span className="ml-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-green-100 dark:bg-green-950/30 text-green-700 dark:text-green-400 rounded-md">Primary</span>
+                    )}
+                    <span className="ml-3 text-xs text-zinc-400 dark:text-zinc-500">Added {formatDate(p.createdAt)}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {!isThisPrimary && phones.length > 1 && (
+                      <button
+                        onClick={() => handleSetPrimary(p.phoneNumber)}
+                        className="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                      >
+                        Make Primary
+                      </button>
+                    )}
+                    <button
+                      onClick={() => handleDelete(p.phoneNumber)}
+                      disabled={wizard.deleting === p.phoneNumber}
+                      className="text-zinc-400 hover:text-red-500 dark:hover:text-red-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-100 dark:hover:border-red-900/50"
+                      title="Remove"
+                    >
+                      {wizard.deleting === p.phoneNumber
+                        ? <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                        : <Trash2 size={14} />}
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         )}
       </div>
+
+      {canAdd && (
+        <button
+          onClick={openModal}
+          className="text-sm font-medium px-4 py-2 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-xl transition-colors flex items-center gap-2"
+        >
+          <Plus size={15} />
+          Add a number
+        </button>
+      )}
+
+      {/* ── Add Phone Modal ── */}
+      <Modal isOpen={modalOpen} onClose={closeModal} title="Add Phone Number">
+        <div className="pt-2">
+          <StatusBanner type="error" message={wizard.error} onClose={() => setW({ error: '' })} />
+          
+          {wizard.step === 'enter_number' ? (
+            <div className="space-y-4">
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">
+                Enter your phone number below. We will send you a 6-digit verification code to confirm ownership.
+              </p>
+              
+              <div>
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Phone Number</label>
+                <div className="flex bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-green-500 focus-within:border-transparent transition-shadow">
+                  <select
+                    value={wizard.countryCode}
+                    onChange={(e) => setW({ countryCode: e.target.value })}
+                    className="bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white pl-3 pr-8 py-2.5 text-sm outline-none cursor-pointer"
+                  >
+                    {COUNTRIES.map((c) => (
+                      <option key={c.code} value={c.dial}>
+                        {c.flag} {c.dial}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="tel"
+                    placeholder="0000000000"
+                    value={wizard.newPhone}
+                    onChange={(e) => {
+                      const val = e.target.value.replace(/[^\d\s-]/g, '')
+                      const cleanLength = (wizard.countryCode + val.replace(/[\s-]/g, '')).length
+                      if (cleanLength <= 20) setW({ newPhone: val })
+                    }}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSendOtp()}
+                    className="flex-1 bg-transparent text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 px-3.5 py-2.5 text-sm outline-none w-full"
+                    autoFocus
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-3 mt-6">
+                <button onClick={closeModal} className="flex-1 px-4 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-xl transition-colors">
+                  Cancel
+                </button>
+                <button onClick={handleSendOtp} disabled={wizard.submitting} className="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-green-500 hover:bg-green-600 rounded-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+                  {wizard.submitting ? 'Sending…' : 'Send OTP'}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                A 6-digit code was sent to <span className="font-medium text-zinc-700 dark:text-zinc-300">{wizard.sentPhone}</span>
+              </p>
+              
+              <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 rounded-xl flex items-start gap-2.5">
+                <AlertTriangle size={15} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <p className="text-xs text-amber-800 dark:text-amber-300">
+                  SMS OTP is simulated due to Twilio limitations — enter the last 6 digits of your phone number to verify.
+                </p>
+              </div>
+
+              <input
+                type="text"
+                inputMode="numeric"
+                placeholder="Enter 6-digit code"
+                maxLength={6}
+                value={wizard.otpCode}
+                onChange={(e) => setW({ otpCode: e.target.value.replace(/\D/g, '') })}
+                onKeyDown={(e) => e.key === 'Enter' && handleVerifyOtp()}
+                className="w-full border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 rounded-xl px-3.5 py-3 text-lg text-center tracking-[0.5em] font-mono outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-shadow"
+                autoFocus
+              />
+              
+              <div className="flex gap-3 mt-6">
+                <button onClick={() => setW({ step: 'enter_number', otpCode: '' })} className="flex-1 px-4 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-xl transition-colors">
+                  Back
+                </button>
+                <button onClick={handleVerifyOtp} disabled={wizard.submitting} className="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-green-500 hover:bg-green-600 rounded-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+                  {wizard.submitting ? 'Verifying…' : 'Verify'}
+                </button>
+              </div>
+              <div className="text-center mt-2">
+                <button onClick={handleSendOtp} disabled={wizard.submitting} className="text-xs text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors font-medium">
+                  Resend code
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </Modal>
 
       {/* 2FA Guard Modal */}
       <ConfirmModal

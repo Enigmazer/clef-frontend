@@ -1,4 +1,4 @@
-import PublicPageNav from '../components/PublicPageNav'
+﻿import PublicPageNav from '../components/PublicPageNav'
 import PublicFooter from '../components/PublicFooter'
 
 const sections = [
@@ -42,21 +42,21 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <div className="bg-white dark:bg-[#0f0f0f] min-h-screen">
+    <div className="bg-white dark:bg-zinc-950 min-h-screen">
       <PublicPageNav />
       <div className="max-w-4xl mx-auto px-6 pt-32 pb-24">
         <div className="mb-10">
-          <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-3">Terms of Service</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Last updated: January 1, 2025</p>
+          <h1 className="text-4xl font-extrabold text-zinc-900 dark:text-white mb-3">Terms of Service</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Last updated: January 1, 2025</p>
         </div>
-        <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-10">
+        <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-10">
           Please read these Terms of Service carefully before using clef. These terms govern your access to and use of the platform.
         </p>
         <div className="space-y-8">
           {sections.map(({ title, content }) => (
             <div key={title}>
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{title}</h2>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">{content}</p>
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">{title}</h2>
+              <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">{content}</p>
             </div>
           ))}
         </div>

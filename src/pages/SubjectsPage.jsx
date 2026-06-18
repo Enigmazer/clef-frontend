@@ -12,16 +12,16 @@ function formatDate(instant) {
 
 function SkeletonCard() {
   return (
-    <div className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl p-5 animate-pulse">
+    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 animate-pulse">
       <div className="flex items-start justify-between mb-3">
-        <div className="h-5 bg-gray-200 dark:bg-[#2a2a2a] rounded w-2/5" />
-        <div className="h-5 bg-gray-100 dark:bg-[#222] rounded w-12" />
+        <div className="h-5 bg-zinc-200 dark:bg-zinc-800 rounded w-2/5" />
+        <div className="h-5 bg-zinc-100 dark:bg-zinc-900 rounded w-12" />
       </div>
-      <div className="h-3.5 bg-gray-100 dark:bg-[#222] rounded w-3/4 mb-2" />
-      <div className="h-3.5 bg-gray-100 dark:bg-[#222] rounded w-1/2 mb-4" />
+      <div className="h-3.5 bg-zinc-100 dark:bg-zinc-900 rounded w-3/4 mb-2" />
+      <div className="h-3.5 bg-zinc-100 dark:bg-zinc-900 rounded w-1/2 mb-4" />
       <div className="flex items-center justify-between">
-        <div className="h-3 bg-gray-100 dark:bg-[#222] rounded w-24" />
-        <div className="h-3 bg-gray-100 dark:bg-[#222] rounded w-16" />
+        <div className="h-3 bg-zinc-100 dark:bg-zinc-900 rounded w-24" />
+        <div className="h-3 bg-zinc-100 dark:bg-zinc-900 rounded w-16" />
       </div>
     </div>
   )
@@ -56,15 +56,15 @@ export default function SubjectsPage() {
 
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0f0f0f]">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">My Subjects</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <h1 className="text-2xl font-semibold text-zinc-900 dark:text-white">My Teaching</h1>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
               {isLoading ? 'Loading…' : `${subjects.length} subject${subjects.length !== 1 ? 's' : ''}`}
             </p>
           </div>
@@ -94,11 +94,11 @@ export default function SubjectsPage() {
         {/* Empty state */}
         {!isLoading && !isError && subjects.length === 0 && (
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <div className="w-14 h-14 bg-green-50 dark:bg-[#052e16] rounded-2xl flex items-center justify-center mb-4">
+            <div className="w-14 h-14 bg-green-50 dark:bg-green-950/30 rounded-2xl flex items-center justify-center mb-4">
               <BookOpen size={26} className="text-green-500" />
             </div>
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">No subjects yet</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 max-w-xs">
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-1">No subjects yet</h2>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6 max-w-xs">
               Create your first subject and share the join code with your students.
             </p>
             <button
@@ -118,10 +118,10 @@ export default function SubjectsPage() {
               <div
                 key={subject.id}
                 onClick={() => navigate(`/subjects/${subject.id}`)}
-                className="group bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl p-5 cursor-pointer hover:border-green-300 dark:hover:border-green-800 hover:shadow-sm transition-all animate-slide-up"
+                className="group bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-green-500/50 dark:hover:border-green-500/40 rounded-2xl p-6 cursor-pointer transition-all hover:shadow-sm hover:-translate-y-0.5 animate-slide-up flex flex-col"
               >
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <h2 className="text-base font-semibold text-gray-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors line-clamp-1 flex items-center gap-2">
+                  <h2 className="text-base font-semibold text-zinc-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors line-clamp-1 flex items-center gap-2">
                     {subject.name}
                     {localUpdatedAts[String(subject.id)] !== subject.updatedAt && (
                       <span className="relative flex h-2 w-2 shrink-0" title="Updates available">
@@ -141,21 +141,21 @@ export default function SubjectsPage() {
                 </div>
 
                 {subject.description ? (
-                  <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-4">
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2 mb-4">
                     {subject.description}
                   </p>
                 ) : (
-                  <p className="text-sm text-gray-400 dark:text-gray-600 italic mb-4">No description</p>
+                  <p className="text-sm text-zinc-400 dark:text-zinc-600 italic mb-4">No description</p>
                 )}
 
-                <div className="flex items-center justify-between text-xs text-gray-400 dark:text-gray-500">
+                <div className="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
                   <span className="flex items-center gap-1">
                     <Calendar size={11} />
                     {formatDate(subject.createdAt)}
                   </span>
                   <span className="flex items-center gap-1 font-mono font-semibold text-green-600 dark:text-green-500">
                     {subject.joinCode}
-                    <ChevronRight size={13} className="text-gray-400 dark:text-gray-600 -mr-1 group-hover:translate-x-0.5 transition-transform" />
+                    <ChevronRight size={13} className="text-zinc-400 dark:text-zinc-600 -mr-1 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
               </div>
@@ -166,8 +166,8 @@ export default function SubjectsPage() {
         {/* Archived Subjects */}
         {!isArchivedLoading && archived.length > 0 && (
           <div className="mt-12">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              <Archive size={18} className="text-gray-400" />
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
+              <Archive size={18} className="text-zinc-400" />
               Archived Subjects
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 opacity-80 hover:opacity-100 transition-opacity duration-300">
@@ -175,35 +175,35 @@ export default function SubjectsPage() {
                 <div
                   key={subject.id}
                   onClick={() => navigate(`/subjects/${subject.id}`)}
-                  className="group bg-gray-50/50 dark:bg-[#111] border border-gray-200 dark:border-[#2a2a2a] rounded-xl p-5 cursor-pointer hover:border-violet-300 dark:hover:border-violet-800 hover:shadow-sm transition-all animate-slide-up"
+                  className="group bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl p-6 cursor-pointer transition-all hover:shadow-sm opacity-75 hover:opacity-100 animate-slide-up flex flex-col"
                 >
                   <div className="flex items-start justify-between gap-3 mb-2">
-                    <h2 className="text-base font-semibold text-gray-600 dark:text-gray-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors line-clamp-1">
+                    <h2 className="text-base font-semibold text-zinc-600 dark:text-zinc-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors line-clamp-1">
                       {subject.name}
                     </h2>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-gray-200 dark:bg-[#2a2a2a] text-gray-500 dark:text-gray-500 px-2 py-0.5 rounded-md">
+                      <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-zinc-200 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-500 px-2 py-0.5 rounded-md">
                         Archived
                       </span>
                     </div>
                   </div>
 
                   {subject.description ? (
-                    <p className="text-sm text-gray-400 dark:text-gray-500 line-clamp-2 mb-4">
+                    <p className="text-sm text-zinc-400 dark:text-zinc-500 line-clamp-2 mb-4">
                       {subject.description}
                     </p>
                   ) : (
-                    <p className="text-sm text-gray-300 dark:text-gray-700 italic mb-4">No description</p>
+                    <p className="text-sm text-zinc-300 dark:text-zinc-700 italic mb-4">No description</p>
                   )}
 
-                  <div className="flex items-center justify-between text-xs text-gray-400 dark:text-gray-500">
+                  <div className="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
                     <span className="flex items-center gap-1">
                       <Calendar size={11} />
                       {formatDate(subject.createdAt)}
                     </span>
                     <span className="flex items-center gap-1 font-mono font-semibold text-violet-600 dark:text-violet-500 opacity-60 group-hover:opacity-100 transition-opacity">
                       {subject.joinCode}
-                      <ChevronRight size={13} className="text-gray-400 dark:text-gray-600 -mr-1 group-hover:translate-x-0.5 transition-transform" />
+                      <ChevronRight size={13} className="text-zinc-400 dark:text-zinc-600 -mr-1 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>
                 </div>

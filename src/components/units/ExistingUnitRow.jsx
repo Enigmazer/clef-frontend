@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import {
   Layers, ChevronDown, ChevronRight, Edit2, Trash2, Plus, AlertCircle, Save, BookOpen, X
 } from 'lucide-react'
@@ -127,9 +127,9 @@ export default function ExistingUnitRow({ subjectId, unit }) {
 
   if (isEditing) {
     return (
-      <div className="border border-green-200 dark:border-green-900/60 bg-white dark:bg-[#1a1a1a] rounded-xl overflow-hidden animate-fade-in shadow-sm my-3">
+      <div className="border border-green-200 dark:border-green-900/60 bg-white dark:bg-zinc-900 rounded-xl overflow-hidden animate-fade-in shadow-sm my-3">
         {/* Editor header */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-3 sm:px-4 py-3 bg-green-50 dark:bg-[#052e16]/40 border-b border-green-200 dark:border-green-900/60">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-3 sm:px-4 py-3 bg-green-50 dark:bg-green-950/30/40 border-b border-green-200 dark:border-green-900/60">
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <Layers size={14} className="text-green-500 shrink-0" />
             <input
@@ -137,7 +137,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
               value={editTitle}
               onChange={(e) => setEditTitle(e.target.value)}
               placeholder="Unit title"
-              className="flex-1 bg-white dark:bg-[#111] border border-green-200 dark:border-green-900/60 rounded-lg px-2 py-1 text-sm font-semibold text-gray-900 dark:text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-green-500 min-w-0"
+              className="flex-1 bg-white dark:bg-zinc-950 border border-green-200 dark:border-green-900/60 rounded-lg px-2 py-1 text-sm font-semibold text-zinc-900 dark:text-white placeholder-zinc-400 outline-none focus:ring-2 focus:ring-green-500 min-w-0"
               autoFocus
             />
           </div>
@@ -149,7 +149,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
                 setNewTopics([])
                 setUnitError('')
               }}
-              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors px-2 py-1 text-xs font-medium"
+              className="text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors px-2 py-1 text-xs font-medium"
             >
               Cancel
             </button>
@@ -175,7 +175,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
           {oldTopics.map((t, idx) => (
             <div key={t.id} className="flex flex-col gap-2 mb-4">
               <div className="flex items-center gap-2">
-                <BookOpen size={12} className="text-gray-400 shrink-0 ml-4" />
+                <BookOpen size={12} className="text-zinc-400 shrink-0 ml-4" />
                 <input
                   type="text"
                   value={t.title}
@@ -185,7 +185,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
                     setOldTopics(arr)
                   }}
                   placeholder="Topic title"
-                  className="flex-1 bg-white dark:bg-[#111] border border-gray-200 dark:border-[#333] focus:border-green-200 dark:focus:border-green-800 rounded-lg px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 outline-none focus:ring-2 focus:ring-green-500 transition-shadow"
+                  className="flex-1 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-[#333] focus:border-green-200 dark:focus:border-green-800 rounded-lg px-3 py-1.5 text-sm text-zinc-700 dark:text-zinc-300 outline-none focus:ring-2 focus:ring-green-500 transition-shadow"
                 />
                 <button
                   onClick={() => {
@@ -196,7 +196,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
                       setOldTopics(oldTopics.filter((_, i) => i !== idx));
                     }
                   }}
-                  className="text-gray-400 hover:text-red-500 transition-colors"
+                  className="text-zinc-400 hover:text-red-500 transition-colors"
                 >
                   <X size={14} />
                 </button>
@@ -205,8 +205,8 @@ export default function ExistingUnitRow({ subjectId, unit }) {
               {t.topicMaterials && t.topicMaterials.length > 0 && (
                 <div className="pl-9 pr-8">
                   <div className="flex items-center justify-between mb-1.5 mt-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                      Materials <span className="normal-case font-medium ml-1 text-gray-300 dark:text-gray-600">(Select to delete)</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      Materials <span className="normal-case font-medium ml-1 text-zinc-300 dark:text-zinc-600">(Select to delete)</span>
                     </span>
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -245,11 +245,11 @@ export default function ExistingUnitRow({ subjectId, unit }) {
                   setNewTopics(arr)
                 }}
                 placeholder="New topic title"
-                className="flex-1 bg-white dark:bg-[#111] border border-green-200 dark:border-green-900/60 rounded-lg px-3 py-1.5 text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-green-500"
+                className="flex-1 bg-white dark:bg-zinc-950 border border-green-200 dark:border-green-900/60 rounded-lg px-3 py-1.5 text-sm text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-green-500"
               />
               <button
                 onClick={() => setNewTopics(newTopics.filter((_, i) => i !== idx))}
-                className="text-gray-400 hover:text-red-500 transition-colors"
+                className="text-zinc-400 hover:text-red-500 transition-colors"
               >
                 <X size={14} />
               </button>
@@ -291,16 +291,16 @@ export default function ExistingUnitRow({ subjectId, unit }) {
   }
 
   return (
-    <div className="border border-gray-200 dark:border-[#2a2a2a] rounded-xl overflow-hidden group">
-      <div className="w-full flex items-stretch justify-between bg-white dark:bg-[#1a1a1a] hover:bg-gray-50 dark:hover:bg-[#1e1e1e] transition-colors">
+    <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden group">
+      <div className="w-full flex items-stretch justify-between bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
         <button
           onClick={() => setOpen(o => !o)}
           className="flex-1 flex items-center gap-3 px-3 sm:px-4 py-3.5 text-left outline-none min-w-0"
         >
           <Layers size={15} className="text-green-500 shrink-0" />
           <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2 min-w-0 flex-1">
-            <span className="text-sm font-semibold text-gray-900 dark:text-white truncate">{unit.title}</span>
-            <span className="text-[10px] sm:text-xs text-gray-400 dark:text-gray-500 shrink-0">
+            <span className="text-sm font-semibold text-zinc-900 dark:text-white truncate">{unit.title}</span>
+            <span className="text-[10px] sm:text-xs text-zinc-400 dark:text-zinc-500 shrink-0">
               {unit.topics.length} topic{unit.topics.length !== 1 ? 's' : ''}
             </span>
           </div>
@@ -316,33 +316,33 @@ export default function ExistingUnitRow({ subjectId, unit }) {
           </button>
           <button
             onClick={handleEditClick}
-            className="p-1.5 text-gray-400 hover:text-green-600 transition-colors rounded-lg hover:bg-green-50 sm:ml-1"
+            className="p-1.5 text-zinc-400 hover:text-green-600 transition-colors rounded-lg hover:bg-green-50 sm:ml-1"
             title="Edit Unit"
           >
             <Edit2 size={14} className="shrink-0" />
           </button>
           <button
             onClick={handleUnitDelete}
-            className="p-1.5 text-gray-400 hover:text-red-600 transition-colors rounded-lg hover:bg-red-50"
+            className="p-1.5 text-zinc-400 hover:text-red-600 transition-colors rounded-lg hover:bg-red-50"
             title="Delete Unit"
           >
             <Trash2 size={14} className="shrink-0" />
           </button>
-          <button onClick={() => setOpen(o => !o)} className="sm:ml-1 p-1 outline-none text-gray-400">
+          <button onClick={() => setOpen(o => !o)} className="sm:ml-1 p-1 outline-none text-zinc-400">
             {open ? <ChevronDown size={15} className="shrink-0" /> : <ChevronRight size={15} className="shrink-0" />}
           </button>
         </div>
       </div>
       {open && (
-        <div className="divide-y divide-gray-100 dark:divide-[#2a2a2a] bg-gray-50 dark:bg-[#111] animate-fade-in">
+        <div className="divide-y divide-zinc-100 dark:divide-[#2a2a2a] bg-zinc-50 dark:bg-zinc-950 animate-fade-in">
           {unit.topics.length === 0 && (
-            <div className="px-10 py-3 text-xs text-gray-400 italic">No topics in this unit.</div>
+            <div className="px-10 py-3 text-xs text-zinc-400 italic">No topics in this unit.</div>
           )}
           {unit.topics.map(t => (
-            <div key={t.id} className="flex flex-col px-10 py-3 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-colors border-b border-gray-100 dark:border-[#2a2a2a] last:border-0 border-opacity-50">
+            <div key={t.id} className="flex flex-col px-10 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors border-b border-zinc-100 dark:border-zinc-800 last:border-0 border-opacity-50">
               <div className="flex items-center gap-3">
-                <BookOpen size={12} className="text-gray-400 shrink-0" />
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{t.title}</span>
+                <BookOpen size={12} className="text-zinc-400 shrink-0" />
+                <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.title}</span>
               </div>
 
               {t.topicMaterials && t.topicMaterials.length > 0 && (

@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  Sparkles, BookOpen, Users, ClipboardList, Hash,
+  BookOpen, Lock, Users, ClipboardList, Hash,
   FileText, UserCheck, ArrowRight, CheckCircle2,
+  ChevronRight, UploadCloud, Sparkles
 } from 'lucide-react'
 import { refresh } from '../api/auth'
 import { getMe } from '../api/users'
@@ -12,46 +13,106 @@ import PublicFooter from '../components/PublicFooter'
 
 function DashboardMockup() {
   return (
-    <div className="relative w-full max-w-lg mx-auto">
-      <div className="absolute inset-0 bg-green-500/20 blur-3xl rounded-3xl" />
-      <div className="relative bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
-        <div className="bg-gray-50 border-b border-gray-200 px-4 py-3 flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-red-400" />
-          <div className="w-3 h-3 rounded-full bg-yellow-400" />
-          <div className="w-3 h-3 rounded-full bg-green-400" />
-          <div className="flex-1 mx-4 bg-gray-200 rounded h-5 text-xs text-gray-400 flex items-center px-2">
-            clef.app/dashboard
+    <div className="relative w-full max-w-4xl mx-auto mt-12 px-2 md:px-0">
+      {/* Glow Effect */}
+      <div className="absolute inset-0 bg-green-500/10 dark:bg-green-500/5 blur-3xl rounded-3xl -z-10" />
+      
+      {/* Browser Shell */}
+      <div className="relative bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800/80 overflow-hidden transition-all duration-300 shadow-none hover:shadow-2xl hover:shadow-green-500/10 dark:hover:shadow-green-500/5">
+        {/* Browser Top Bar */}
+        <div className="bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 px-4 py-3.5 flex items-center gap-2">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-zinc-200 dark:bg-zinc-800" />
+            <div className="w-3 h-3 rounded-full bg-zinc-200 dark:bg-zinc-800" />
+            <div className="w-3 h-3 rounded-full bg-zinc-200 dark:bg-zinc-800" />
+          </div>
+          <div className="flex-1 mx-4 bg-zinc-100 dark:bg-zinc-900 rounded-lg h-6 text-xs text-zinc-400 dark:text-zinc-500 flex items-center justify-center px-4 max-w-md mx-auto select-none border border-zinc-200/50 dark:border-zinc-800/50">
+            clefapp.vercel.app/dashboard
           </div>
         </div>
-        <div className="p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-sm font-semibold text-gray-900">Advanced Java Programming</div>
-              <div className="text-xs text-gray-500 mt-0.5">24 students enrolled</div>
+        
+        {/* Mock App Content */}
+        <div className="grid grid-cols-1 md:grid-cols-4 h-[420px] divide-y md:divide-y-0 md:divide-x divide-zinc-200 dark:divide-zinc-800">
+          {/* Mock Sidebar */}
+          <div className="p-4 space-y-6 hidden md:block bg-zinc-50/50 dark:bg-zinc-900/30">
+            <div className="space-y-1">
+              <div className="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider px-2">Teaching</div>
+              <div className="flex items-center gap-2 text-sm font-medium text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/20 px-3 py-2 rounded-lg">
+                <BookOpen size={16} />
+                <span>CS301: Advanced Java</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 px-3 py-2 rounded-lg cursor-pointer transition-all">
+                <BookOpen size={16} />
+                <span>CS202: Data Structures</span>
+              </div>
             </div>
-            <span className="text-xs bg-green-50 text-green-700 font-medium px-2 py-1 rounded-full">
-              Code: A3F9KL
-            </span>
-          </div>
-          <div className="space-y-2">
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">Current Topic</div>
-            <div className="bg-green-50 border border-green-200 rounded-lg p-3 flex items-center gap-3">
-              <div className="w-2 h-2 rounded-full bg-green-500" />
-              <span className="text-sm font-medium text-green-900">Spring Boot Dependency Injection</span>
+            <div className="space-y-1">
+              <div className="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider px-2">Enrolled</div>
+              <div className="flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 px-3 py-2 rounded-lg cursor-pointer transition-all">
+                <BookOpen size={16} />
+                <span>SWE401: Software Architecture</span>
+              </div>
             </div>
           </div>
-          <div className="space-y-2">
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">Up Next</div>
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex items-center gap-3">
-              <div className="w-2 h-2 rounded-full bg-gray-400" />
-              <span className="text-sm text-gray-600">JPA & Hibernate Basics</span>
+
+          {/* Main Course Content */}
+          <div className="col-span-3 p-6 space-y-6 overflow-y-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800/50 pb-4">
+              <div>
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Advanced Java Programming</h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">24 students active</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-mono px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-700">
+                  CODE: A3F9KL
+                </span>
+              </div>
             </div>
-          </div>
-          <div className="space-y-2">
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">Homework Due</div>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 flex items-center justify-between">
-              <span className="text-sm text-amber-900">Build a REST API</span>
-              <span className="text-xs text-amber-600 font-medium">2 days left</span>
+
+            <div className="space-y-4">
+              {/* Unit Header */}
+              <div className="text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Unit 1: Spring Framework & Architecture</div>
+              
+              {/* Active Topic Card */}
+              <div className="bg-white dark:bg-zinc-900 border border-green-200 dark:border-green-800/50 rounded-xl p-4 shadow-sm relative overflow-hidden group">
+                <div className="absolute top-0 bottom-0 left-0 w-1 bg-green-500" />
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
+                    <div>
+                      <h4 className="text-sm font-semibold text-zinc-900 dark:text-white">Spring Boot Dependency Injection</h4>
+                      <p className="text-xs text-zinc-500 mt-0.5">Active Topic — students are currently synced here</p>
+                    </div>
+                  </div>
+                  <span className="text-xs bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 font-medium px-2 py-0.5 rounded-full">
+                    Current
+                  </span>
+                </div>
+              </div>
+
+              {/* Inactive Topic Cards */}
+              <div className="bg-zinc-50/50 dark:bg-zinc-900/40 border border-zinc-200/50 dark:border-zinc-800/50 rounded-xl p-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                  <div>
+                    <h4 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">JPA & Hibernate Basics</h4>
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-0.5">Next topic in curriculum</p>
+                  </div>
+                </div>
+                <button className="text-xs bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-medium px-3 py-1.5 rounded-lg transition-all">
+                  Next
+                </button>
+              </div>
+
+              <div className="bg-zinc-50/50 dark:bg-zinc-900/40 border border-zinc-200/50 dark:border-zinc-800/50 rounded-xl p-4 flex items-center justify-between opacity-60">
+                <div className="flex items-center gap-3">
+                  <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                  <div>
+                    <h4 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Building REST APIs</h4>
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-0.5">Topic 3 of 6</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -60,42 +121,12 @@ function DashboardMockup() {
   )
 }
 
-const features = [
-  {
-    icon: BookOpen,
-    title: 'Syllabus Management',
-    desc: 'Organize subjects into units and topics with full ordering control. Your curriculum, structured exactly how you want it.',
-  },
-  {
-    icon: Users,
-    title: 'Class Sync',
-    desc: 'Every student always sees the current topic and what is coming next. Advance the class and everyone moves together instantly.',
-  },
-  {
-    icon: ClipboardList,
-    title: 'Homework Assignment',
-    desc: 'Assign homework linked to specific topics. Students see it in context — no confusion about what it relates to.',
-  },
-  {
-    icon: Hash,
-    title: 'Join Codes',
-    desc: 'Students join any subject with a simple 6-character code. No admin approval, no email invites, no friction.',
-  },
-  {
-    icon: FileText,
-    title: 'Topic Materials',
-    desc: 'Attach PDFs, videos, and reading links to any topic. Everything students need is right where they need it.',
-  },
-  {
-    icon: UserCheck,
-    title: 'Dual Role',
-    desc: 'Every user is both a teacher and a student. Create your own subjects and enroll in others — no account switching.',
-  },
-]
-
 export default function LandingPage() {
   const navigate = useNavigate()
   const { isLoading, isAuthenticated, refreshUser } = useAuth()
+  
+  // Interactive states for Bento Grid components
+  const [activeRole, setActiveRole] = useState('teacher')
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
@@ -104,8 +135,7 @@ export default function LandingPage() {
   }, [isLoading, isAuthenticated, navigate])
 
   useEffect(() => {
-    if (isLoading) return
-    if (isAuthenticated) return
+    if (isLoading || isAuthenticated) return
 
     refresh()
       .then(() => getMe())
@@ -121,243 +151,306 @@ export default function LandingPage() {
   const handleGetStarted = () => navigate('/login')
   const handleSeeHow = (e) => {
     e.preventDefault()
-    document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <div className="bg-white dark:bg-[#0f0f0f] text-gray-900 dark:text-white">
+    <div className="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 min-h-screen selection:bg-green-500/30 selection:text-green-900 dark:selection:text-green-300">
       <PublicPageNav />
 
-      {/* ── Hero ── */}
-      <section className="relative pt-32 pb-24 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-green-950/20 dark:via-[#0f0f0f] dark:to-emerald-950/10 pointer-events-none" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-green-400/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 text-xs font-medium px-3 py-1.5 rounded-full mb-6">
-              <Sparkles size={12} />
-              AI-powered syllabus parsing
-            </div>
-            <h1 className="text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight mb-6">
-              Your whole class,{' '}
-              <span className="text-green-500">always in sync.</span>
-            </h1>
-            <p className="text-xl text-gray-500 dark:text-gray-400 leading-relaxed mb-8 max-w-lg">
-              Clef keeps teachers and students on the same page — literally. Upload your syllabus, let AI build your course, and keep every student in sync as you progress.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div
-                onClick={handleGetStarted}
-                className="flex items-center justify-center gap-2 bg-green-500 text-white font-semibold px-6 py-3 rounded-xl cursor-pointer hover:bg-green-600 transition-colors shadow-lg shadow-green-500/20"
-              >
-                Get started
-                <ArrowRight size={16} />
-              </div>
-              <div
-                onClick={handleSeeHow}
-                className="flex items-center justify-center gap-2 border border-gray-300 dark:border-[#2a2a2a] text-gray-700 dark:text-gray-300 font-medium px-6 py-3 rounded-xl hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors cursor-pointer"
-              >
-                See how it works
-              </div>
-            </div>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-4">Sign in or Sing up with Google or GitHub</p>
-          </div>
-          <DashboardMockup />
-        </div>
-      </section>
-
-      {/* ── AI Feature Spotlight ── */}
-      <section className="py-24 px-6 bg-green-50 dark:bg-[#0f0f0f] overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-green-400/10 dark:bg-green-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-green-100 dark:bg-green-500/20 border border-green-300 dark:border-green-500/30 text-green-700 dark:text-green-300 text-xs font-medium px-3 py-1.5 rounded-full mb-6">
-              <Sparkles size={12} />
-              Flagship Feature
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">
-              Upload a syllabus.{' '}
-              <span className="text-green-500">AI does the rest.</span>
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-              Stop spending hours manually creating units and topics. Upload your syllabus PDF or document and Clef&apos;s AI parser instantly extracts every unit, topic, and learning objective — generating your complete course structure in seconds.
-            </p>
-            <ul className="space-y-3 mb-8">
-              {[
-                'Supports PDF, Word, and plain text syllabi',
-                'Automatically detects units, topics, and ordering',
-                'Fully editable after generation — you stay in control',
-                'Works with any subject or curriculum format',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
-                  <CheckCircle2 size={16} className="text-green-500 mt-0.5 shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div
-              onClick={() => navigate('/login')}
-              className="inline-flex items-center gap-2 bg-green-500 text-white font-semibold px-6 py-3 rounded-xl cursor-pointer hover:bg-green-600 transition-colors"
-            >
-              Try it now
-              <ArrowRight size={16} />
-            </div>
-          </div>
-
-          {/* AI mockup card */}
-          <div className="relative">
-            <div className="absolute inset-0 bg-green-400/20 dark:bg-green-500/10 blur-3xl rounded-3xl" />
-            <div className="relative bg-white dark:bg-[#1a1a1a] border border-green-200 dark:border-[#2a2a2a] rounded-2xl overflow-hidden shadow-2xl shadow-green-100 dark:shadow-none">
-              <div className="bg-green-50 dark:bg-[#1e1e1e] border-b border-green-200 dark:border-[#2a2a2a] px-4 py-3 flex items-center gap-3">
-                <Sparkles size={14} className="text-green-500" />
-                <span className="text-sm font-medium text-gray-800 dark:text-gray-200">AI Syllabus Parser</span>
-                <span className="ml-auto text-xs bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full">Processing…</span>
-              </div>
-              <div className="p-5 space-y-3">
-                <div className="bg-green-50 dark:bg-[#1e1e1e] border border-dashed border-green-300 dark:border-[#2a2a2a] rounded-xl p-4 text-center">
-                  <FileText size={24} className="text-green-400 dark:text-gray-500 mx-auto mb-2" />
-                  <p className="text-xs text-gray-500 dark:text-gray-400">CS301_Syllabus_Fall2025.pdf</p>
-                  <p className="text-xs text-green-600 dark:text-green-400 mt-1">✓ Uploaded</p>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-gray-400 dark:text-gray-500">
-                  <div className="flex-1 h-px bg-gray-200 dark:bg-[#2a2a2a]" />
-                  <span>Generated structure</span>
-                  <div className="flex-1 h-px bg-gray-200 dark:bg-[#2a2a2a]" />
-                </div>
-                {[
-                  { unit: 'Unit 1', title: 'Java Fundamentals', topics: 4 },
-                  { unit: 'Unit 2', title: 'Object-Oriented Design', topics: 6 },
-                  { unit: 'Unit 3', title: 'Spring Boot & APIs', topics: 5 },
-                ].map((u) => (
-                  <div key={u.unit} className="bg-gray-50 dark:bg-[#1e1e1e] border border-gray-100 dark:border-[#2a2a2a] rounded-lg p-3 flex items-center justify-between">
-                    <div>
-                      <div className="text-xs text-green-600 dark:text-green-400 font-medium">{u.unit}</div>
-                      <div className="text-sm text-gray-800 dark:text-gray-200 font-medium">{u.title}</div>
-                    </div>
-                    <span className="text-xs text-gray-400 dark:text-gray-500">{u.topics} topics</span>
-                  </div>
-                ))}
-                <div className="text-center text-xs text-gray-400 dark:text-gray-500 pt-1">
-                  + 3 more units detected
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Features Grid ── */}
-      <section className="py-24 px-6 bg-white dark:bg-[#0f0f0f]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
-              Everything your class needs
-            </h2>
-            <p className="text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-              From syllabus to homework, Clef handles the full lifecycle of a course — for teachers and students alike.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-2xl p-6 hover:border-green-200 dark:hover:border-green-800 hover:shadow-lg hover:shadow-green-50 dark:hover:shadow-green-950/10 transition-all group"
-              >
-                <div className="w-10 h-10 bg-green-50 dark:bg-[#052e16] rounded-xl flex items-center justify-center mb-4 group-hover:bg-green-100 dark:group-hover:bg-green-950/50 transition-colors">
-                  <Icon size={20} className="text-green-600 dark:text-green-400" />
-                </div>
-                <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">{title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── How it works ── */}
-      <section id="how-it-works" className="py-24 px-6 bg-gray-50 dark:bg-[#111111]">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
-              Up and running in minutes
-            </h2>
-            <p className="text-lg text-gray-500 dark:text-gray-400">
-              No setup headaches. No manual data entry. Just upload and go.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-8 left-1/3 right-1/3 h-px bg-green-200 dark:bg-green-900" />
-            {[
-              {
-                step: '01',
-                icon: FileText,
-                title: 'Upload your syllabus',
-                desc: 'Drop in your PDF or document. Clef reads it and understands your course structure automatically.',
-              },
-              {
-                step: '02',
-                icon: Sparkles,
-                title: 'AI builds your course',
-                desc: 'Units, topics, and ordering are generated instantly. Edit anything you want — you are always in control.',
-              },
-              {
-                step: '03',
-                icon: Users,
-                title: 'Students join and follow',
-                desc: 'Share the 6-character join code. Students enroll instantly and stay in sync as you advance through topics.',
-              },
-            ].map(({ step, icon: Icon, title, desc }) => (
-              <div key={step} className="relative flex flex-col items-center text-center">
-                <div className="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-green-200 dark:shadow-green-900/40 relative z-10">
-                  <Icon size={24} className="text-white" />
-                </div>
-                <div className="text-xs font-bold text-green-500 tracking-widest mb-2">STEP {step}</div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Final CTA ── */}
-      <section className="py-24 px-6 bg-green-600 dark:bg-green-600 relative overflow-hidden">
-
-        {/* Floating Educational Emojis */}
-        <div className="absolute top-10 left-[10%] text-6xl opacity-10 transform -rotate-12 select-none pointer-events-none">📚</div>
-        <div className="absolute bottom-10 left-[25%] text-5xl opacity-10 transform rotate-12 select-none pointer-events-none">🎓</div>
-        <div className="absolute top-20 right-[25%] text-6xl opacity-10 transform rotate-6 select-none pointer-events-none">✏️</div>
-        <div className="absolute bottom-12 right-[10%] text-5xl opacity-10 transform -rotate-12 select-none pointer-events-none">💡</div>
-        <div className="absolute top-1/2 left-[5%] text-4xl opacity-10 transform -rotate-45 select-none pointer-events-none">🎵</div>
-        <div className="absolute top-1/3 right-[5%] text-5xl opacity-10 transform rotate-45 select-none pointer-events-none">📖</div>
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-
-        <div className="relative max-w-3xl mx-auto text-center z-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/10 mb-6 text-3xl shadow-inner border border-white/5">
-            🎓
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-extrabold text-white mb-6 leading-tight">
-            Ready to sync your classroom?
-          </h2>
-          <p className="text-lg text-green-100/90 mb-10 max-w-xl mx-auto leading-relaxed font-medium">
-            Take the friction out of syllabus planning, homework tracking, and class progression today.
+      {/* ── Hero Section ── */}
+      <section className="relative pt-40 pb-20 px-6 overflow-hidden">
+        {/* Editorial grids */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-green-500/5 via-transparent to-transparent pointer-events-none" />
+        
+        <div className="relative max-w-5xl mx-auto text-center space-y-8 z-10">
+          <h1 className="text-5xl md:text-7xl font-black text-zinc-900 dark:text-zinc-50 tracking-tight leading-[1.05]">
+            Keep your class <span className="text-green-500">in sync.</span>
+          </h1>
+          <p className="text-lg md:text-xl text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto font-medium leading-relaxed">
+            Upload your syllabus and let Clef structure the timeline. Advance a topic when you teach it, keeping every student automatically aligned.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <button
-              onClick={() => navigate('/login')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-white text-green-600 font-bold rounded-xl hover:bg-gray-50 transition-colors shadow-xl"
+              onClick={handleGetStarted}
+              className="w-full sm:w-auto px-8 py-3.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-semibold rounded-full hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all shadow-xl shadow-zinc-900/10 dark:shadow-none hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
             >
               Get started
+              <ArrowRight size={16} />
             </button>
             <button
-              onClick={() => navigate('/login')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-white/10 text-white font-bold rounded-xl border border-white/20 hover:bg-white/20 transition-colors"
+              onClick={handleSeeHow}
+              className="w-full sm:w-auto px-8 py-3.5 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold rounded-full hover:bg-zinc-100/50 dark:hover:bg-zinc-900/50 transition-all"
             >
-              Sign in
+              Learn the method
             </button>
           </div>
+
+          <div className="text-xs text-zinc-400 dark:text-zinc-500 font-medium">
+            Integrates instantly with Google & GitHub accounts
+          </div>
+        </div>
+
+        <DashboardMockup />
+      </section>
+
+      {/* ── Asymmetrical Split: Parser vs Timeline ── */}
+      <section id="features" className="py-24 px-6 border-t border-zinc-200/50 dark:border-zinc-800/30 bg-zinc-100/30 dark:bg-zinc-900/10">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-5 space-y-6">
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
+                Syllabus to structure.<br />
+                In under a minute.
+              </h2>
+              <p className="text-base text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
+                Stop copy-pasting items line-by-line. Clef's structural parser extracts units, topics, and ordering from any standard pdf document to layout your classroom dashboard.
+              </p>
+              
+              <div className="space-y-4 pt-2">
+                {[
+                  'Drag in any syllabus PDF',
+                  'Automatically generates clean ordered course nodes',
+                  'Maintains absolute teacher control to drag, drop or edit'
+                ].map((item) => (
+                  <div key={item} className="flex gap-3 text-sm text-zinc-600 dark:text-zinc-300 font-medium">
+                    <CheckCircle2 size={18} className="text-green-500 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Asymmetrical visual block */}
+            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Syllabus input card */}
+              <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between h-[280px]">
+                <div className="space-y-4">
+                  <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 flex items-center justify-center text-zinc-500">
+                    <UploadCloud size={20} />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-zinc-900 dark:text-white">Upload course document</h4>
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">Accepts PDF, DOCX, VIDEO, AUDIO, IMAGE</p>
+                  </div>
+                </div>
+
+                <div className="border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl p-4 text-center bg-zinc-50/50 dark:bg-zinc-950/20">
+                  <div className="text-xs font-semibold text-green-500 bg-green-500/10 dark:bg-green-500/5 px-2.5 py-1.5 rounded-lg inline-block">
+                    Syllabus_2026.pdf uploaded
+                  </div>
+                </div>
+              </div>
+
+              {/* Timeline Output card */}
+              <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between h-[280px] relative overflow-hidden">
+                <div className="space-y-1">
+                  <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Extracted course layout</span>
+                  <h4 className="text-sm font-bold text-zinc-900 dark:text-white">Structured course tree</h4>
+                </div>
+
+                <div className="space-y-2 mt-4 relative z-10 font-mono text-[11px]">
+                  <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 flex items-center justify-between">
+                    <span className="text-zinc-500">Unit 1: Fundamentals</span>
+                    <span className="text-green-500 font-bold">4 Topics</span>
+                  </div>
+                  <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 pl-4 flex items-center justify-between">
+                    <span className="text-zinc-700 dark:text-zinc-300">↳ Topic: Dependency Injection</span>
+                    <span className="text-zinc-400 dark:text-zinc-500">Current</span>
+                  </div>
+                  <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 pl-4 flex items-center justify-between">
+                    <span className="text-zinc-700 dark:text-zinc-300">↳ Topic: Service Containers</span>
+                    <span className="text-zinc-400 dark:text-zinc-500">Next</span>
+                  </div>
+                </div>
+                
+                {/* Decorative fade at bottom */}
+                <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white dark:from-zinc-900 to-transparent pointer-events-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Bento Grid: Modular Feature Cards ── */}
+      <section className="py-24 px-6 bg-zinc-50 dark:bg-zinc-950">
+        <div className="max-w-5xl mx-auto space-y-12">
+          <div className="space-y-4">
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Clean mechanics, built for real classes
+            </h2>
+            <p className="text-zinc-500 dark:text-zinc-400 max-w-xl font-medium">
+              We skipped the administrative bloat to build a razor-sharp timeline system.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* CARD 1: Dual-Role Access (Col span 1) */}
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-8 shadow-sm md:col-span-1 flex flex-col justify-between min-h-[360px]">
+              <div className="space-y-2">
+                <span className="text-xs font-bold text-green-500 tracking-wider uppercase">Unified accounts</span>
+                <h3 className="text-xl font-extrabold text-zinc-900 dark:text-white">Dual-role workspace</h3>
+                <p className="text-sm text-zinc-400 dark:text-zinc-500 font-medium">
+                  Every user account hosts both roles. Create your own subjects and enroll in others under a single portal.
+                </p>
+              </div>
+
+              {/* Dynamic role card switcher */}
+              <div className="space-y-3 pt-6">
+                <div className="grid grid-cols-2 p-1 bg-zinc-100 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                  <button 
+                    onClick={() => setActiveRole('teacher')}
+                    className={`py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                      activeRole === 'teacher' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-400 dark:text-zinc-500'
+                    }`}
+                  >
+                    Teacher view
+                  </button>
+                  <button 
+                    onClick={() => setActiveRole('student')}
+                    className={`py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                      activeRole === 'student' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-400 dark:text-zinc-500'
+                    }`}
+                  >
+                    Student view
+                  </button>
+                </div>
+
+                <div className="bg-zinc-50 dark:bg-zinc-950 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800/80 text-[11px] h-20 flex flex-col justify-center">
+                  {activeRole === 'teacher' ? (
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-zinc-800 dark:text-zinc-300 font-semibold">
+                        <span>CS301: Advanced Java</span>
+                      <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-500 px-2 py-0.5 rounded-md">
+                        <Lock size={9} />
+                        Locked
+                      </span>
+                      </div>
+                      <p className="text-zinc-400 dark:text-zinc-500">Edit curriculum, advance class, check materials, view join codes.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-zinc-800 dark:text-zinc-300 font-semibold">
+                        <span>CS202: Data Structures</span>
+                      </div>
+                      <p className="text-zinc-400 dark:text-zinc-500">View live topic, download PDFs, view assignments. Read-only.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* CARD 2: Topic Attachments (Col span 2) */}
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-8 shadow-sm md:col-span-2 flex flex-col justify-between min-h-[360px] overflow-hidden">
+              <div className="space-y-2">
+                <span className="text-xs font-bold text-green-500 tracking-wider uppercase">Contextual files</span>
+                <h3 className="text-xl font-extrabold text-zinc-900 dark:text-white">Attachments in context</h3>
+                <p className="text-sm text-zinc-400 dark:text-zinc-500 max-w-md font-medium">
+                  Stop hiding downloads in bulk folders. Attach documents, homework, and videos to the exact topic they belong to.
+                </p>
+              </div>
+
+              {/* Graphic Representation */}
+              <div className="bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-4 space-y-3 mt-8">
+                <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800/60 pb-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
+                  <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">Topic: JPA Entity Lifecycle</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1.5 rounded-lg flex items-center gap-2 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">
+                    <ClipboardList size={12} className="text-zinc-400" />
+                    <span>Homework: Entity Mappings</span>
+                  </div>
+                  <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1.5 rounded-lg flex items-center gap-2 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">
+                    <FileText size={12} className="text-green-500" />
+                    <span>jpa-cheatsheet.pdf</span>
+                  </div>
+                  <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1.5 rounded-lg flex items-center gap-2 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">
+                    <FileText size={12} className="text-blue-500" />
+                    <span>Lecture Slides</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── Asymmetrical Walkthrough Timeline ── */}
+      <section className="py-24 px-6 border-t border-zinc-200/50 dark:border-zinc-800/30 bg-zinc-100/30 dark:bg-zinc-900/10">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            {/* Sticky heading left */}
+            <div className="lg:col-span-5 lg:sticky lg:top-32 h-fit space-y-4">
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+                Setup is complete in three actions
+              </h2>
+              <p className="text-zinc-500 dark:text-zinc-400 font-medium">
+                No configurations. No heavy migrations. Just direct course coordination.
+              </p>
+            </div>
+
+            {/* Timelines right */}
+            <div className="lg:col-span-7 space-y-12 relative pl-6 border-l border-zinc-200 dark:border-zinc-800">
+              
+              <div className="space-y-3 relative">
+                {/* Timeline node dot */}
+                <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-4 border-zinc-50 dark:border-zinc-950 bg-green-500" />
+                <span className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Step 01</span>
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Upload your syllabus</h3>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
+                  Drop your course outline into Clef. Our structural parser reads units, topics, and sequence automatically.
+                </p>
+              </div>
+
+              <div className="space-y-3 relative">
+                {/* Timeline node dot */}
+                <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-4 border-zinc-50 dark:border-zinc-950 bg-green-500" />
+                <span className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Step 02</span>
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Verify and tweak course nodes</h3>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
+                  Adjust and rename units and topics. You control the exact timeline before publication.
+                </p>
+              </div>
+
+              <div className="space-y-3 relative">
+                {/* Timeline node dot */}
+                <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-4 border-zinc-50 dark:border-zinc-950 bg-green-500" />
+                <span className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Step 03</span>
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Share join code</h3>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
+                  Give students the 6-character code. They log in and see exactly what topic is current, what materials are attached, and what homework is due.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── Final CTA Section (Minimal & High Contrast) ── */}
+      <section className="py-24 px-6 bg-zinc-100 dark:bg-black relative overflow-hidden border-t border-zinc-200 dark:border-zinc-900">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-green-500/10 dark:from-green-500/5 via-transparent to-transparent pointer-events-none" />
+
+        <div className="relative max-w-3xl mx-auto text-center z-10 space-y-8">
+          <h2 className="text-4xl md:text-5xl font-black text-zinc-900 dark:text-white leading-tight tracking-tight">
+            Your next class starts soon.<br />
+            <span className="text-green-600 dark:text-green-400">Clef will have it ready.</span>
+          </h2>
+          <p className="text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed font-medium">
+            Take the friction out of syllabus planning, file sharing, and topic progression today.
+          </p>
+          
+          <button
+            onClick={handleGetStarted}
+            className="w-full sm:w-auto mx-auto px-8 py-3.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold rounded-full hover:bg-zinc-800 dark:hover:bg-zinc-100 hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            Get started <ArrowRight size={16} />
+          </button>
         </div>
       </section>
 

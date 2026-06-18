@@ -1,4 +1,4 @@
-import { useState, useEffect, startTransition } from 'react'
+﻿import { useState, useEffect, startTransition } from 'react'
 import { useNavigate, useParams, useLocation, useBlocker } from 'react-router-dom'
 import { ChevronLeft, Plus, AlertCircle, CheckCircle2, X, Sparkles, ArrowRight, ArrowUpDown } from 'lucide-react'
 import Navbar from '../components/Navbar'
@@ -104,7 +104,7 @@ export default function UnitsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0f0f0f]">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
@@ -112,7 +112,7 @@ export default function UnitsPage() {
         <button
           onClick={() => !isSaving && navigate(`/subjects/${id}`)}
           disabled={isSaving}
-          className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center gap-1 mb-6 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 inline-flex items-center gap-1 mb-6 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <ChevronLeft size={16} />
           {subject?.name ?? 'Subject'}
@@ -120,8 +120,8 @@ export default function UnitsPage() {
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">Manage Units</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+            <h1 className="text-xl font-bold text-zinc-900 dark:text-white">Manage Units</h1>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
               Add units and topics to organise your curriculum.
             </p>
           </div>
@@ -132,7 +132,7 @@ export default function UnitsPage() {
                 className={`flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-xl transition-colors whitespace-nowrap shrink-0 border ${
                   isReordering 
                     ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-700' 
-                    : 'bg-white dark:bg-[#1a1a1a] text-gray-700 dark:text-gray-300 border-gray-200 dark:border-[#2a2a2a] hover:bg-gray-50 dark:hover:bg-[#2a2a2a]'
+                    : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800'
                 }`}
               >
                 <ArrowUpDown size={14} className="shrink-0" />
@@ -161,7 +161,7 @@ export default function UnitsPage() {
         {isLoading && (
           <div className="space-y-3 animate-pulse">
             {[1, 2].map(i => (
-              <div key={i} className="h-14 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl" />
+              <div key={i} className="h-14 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl" />
             ))}
           </div>
         )}
@@ -178,12 +178,12 @@ export default function UnitsPage() {
         {subject && (
           <div className="space-y-3 mb-6">
             {subject.units?.length === 0 && drafts.length === 0 && (
-              <div className="border border-dashed border-gray-300 dark:border-[#2a2a2a] rounded-xl px-4 sm:px-6 py-8 sm:py-10 text-center bg-white dark:bg-[#1a1a1a]">
+              <div className="border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl px-4 sm:px-6 py-8 sm:py-10 text-center bg-white dark:bg-zinc-900">
                 <div className="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                   <Sparkles size={22} className="text-green-500 dark:text-green-400" />
                 </div>
-                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">No units yet</p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mb-5">
+                <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">No units yet</p>
+                <p className="text-xs text-zinc-400 dark:text-zinc-500 mb-5">
                   Parse your syllabus PDF to auto-populate units, or add them manually.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -196,7 +196,7 @@ export default function UnitsPage() {
                   </button>
                   <button
                     onClick={openAddModal}
-                    className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                    className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors"
                   >
                     <ArrowRight size={14} />
                     Or add manually
@@ -245,7 +245,7 @@ export default function UnitsPage() {
               </div>
             )}
             {success && (
-              <div className="flex items-center gap-2.5 bg-green-50 dark:bg-[#052e16]/60 border border-green-200 dark:border-green-900/50 rounded-xl px-4 py-3 text-sm text-green-700 dark:text-green-400 animate-slide-up">
+              <div className="flex items-center gap-2.5 bg-green-50 dark:bg-green-950/30/60 border border-green-200 dark:border-green-900/50 rounded-xl px-4 py-3 text-sm text-green-700 dark:text-green-400 animate-slide-up">
                 <CheckCircle2 size={15} className="shrink-0" />
                 {success}
                 <button onClick={() => setSuccess('')} className="ml-auto opacity-50 hover:opacity-100"><X size={13} /></button>
@@ -256,7 +256,7 @@ export default function UnitsPage() {
             <div className="flex gap-3 pt-2">
               <button
                 onClick={() => { setDrafts([]); setError('') }}
-                className="flex-1 border border-gray-300 dark:border-[#2a2a2a] text-gray-700 dark:text-gray-300 text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-[#1e1e1e] transition-colors"
+                className="flex-1 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
               >
                 Discard
               </button>

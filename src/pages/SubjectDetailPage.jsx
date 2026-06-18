@@ -24,6 +24,24 @@ import TopicPickerModal from '../components/subject/TopicPickerModal'
 import HomeworkTab from '../components/subject/HomeworkTab'
 import EnrolledStudentsTab from '../components/subject/EnrolledStudentsTab'
 
+function ExpandableDescription({ text }) {
+  const [expanded, setExpanded] = useState(false)
+  if (!text) return null
+  const isLong = text.length > 200
+  return (
+    <div className="mt-1.5">
+      <p className={`text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed break-words whitespace-pre-wrap ${!expanded && isLong ? 'line-clamp-3' : ''}`}>
+        {text}
+      </p>
+      {isLong && (
+        <button onClick={() => setExpanded(!expanded)} className="text-xs font-medium text-green-600 dark:text-green-500 hover:text-green-700 dark:hover:text-green-400 mt-1.5 transition-colors">
+          {expanded ? 'Show less' : 'Show more'}
+        </button>
+      )}
+    </div>
+  )
+}
+
 export default function SubjectDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
@@ -91,12 +109,29 @@ export default function SubjectDetailPage() {
   }
 
   const handleSaveEdit = async () => {
-    if (!editName.trim()) { setActionError('Name is required.'); return }
+    if (!editName.trim()) {
+      setActionError('Subject name is required')
+      return
+    }
+    const newName = editName.trim()
+    const newDesc = editDesc.trim() || null
+
+    const payload = {}
+    if (newName !== subject.name) payload.name = newName
+    if (newDesc !== (subject.description || null)) payload.description = newDesc
+
+    if (Object.keys(payload).length === 0) {
+      setIsEditing(false)
+      return
+    }
+
     setActionError('')
     try {
-      await updateMutation.mutateAsync({ name: editName.trim(), description: editDesc.trim() || null })
+      await updateMutation.mutateAsync(payload)
       setIsEditing(false)
-    } catch (err) { setActionError(getErrorMsg(err)) }
+    } catch (err) {
+      setActionError(getErrorMsg(err))
+    }
   }
 
   const handleLock = async () => {
@@ -195,24 +230,24 @@ export default function SubjectDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0f0f0f]">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
         <button
           onClick={() => navigate('/subjects')}
-          className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center gap-1 mb-6 transition-colors"
+          className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 inline-flex items-center gap-1 mb-6 transition-colors group"
         >
-          <ChevronLeft size={16} />
-          My subjects
+          <ChevronLeft size={16} className="group-hover:-translate-x-0.5 transition-transform" />
+          My Teaching
         </button>
 
         {isLoading && (
           <div className="animate-pulse space-y-4">
-            <div className="h-8 bg-gray-200 dark:bg-[#2a2a2a] rounded w-1/2 mb-2" />
-            <div className="h-4 bg-gray-100 dark:bg-[#222] rounded w-3/4" />
-            <div className="h-32 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl mt-6" />
-            <div className="h-48 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl" />
+            <div className="h-8 bg-zinc-200 dark:bg-zinc-800 rounded w-1/2 mb-2" />
+            <div className="h-4 bg-zinc-100 dark:bg-zinc-900 rounded w-3/4" />
+            <div className="h-32 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl mt-6" />
+            <div className="h-48 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl" />
           </div>
         )}
 
@@ -237,13 +272,13 @@ export default function SubjectDetailPage() {
 
             {/* Title Block */}
             {isEditing ? (
-              <div className="bg-white dark:bg-[#1a1a1a] border border-green-300 dark:border-green-800 rounded-xl p-5 space-y-3 animate-fade-in shadow-sm">
+              <div className="bg-white dark:bg-zinc-900 border border-green-300 dark:border-green-800 rounded-xl p-5 space-y-3 animate-fade-in shadow-sm">
                 <input
                   type="text"
                   value={editName}
                   onChange={e => setEditName(e.target.value)}
                   placeholder="Subject name"
-                  className="w-full text-lg font-bold bg-transparent text-gray-900 dark:text-white border-b border-gray-200 dark:border-[#2a2a2a] pb-2 outline-none focus:border-green-500 transition-colors"
+                  className="w-full text-lg font-bold bg-transparent text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-zinc-800 pb-2 outline-none focus:border-green-500 transition-colors"
                   autoFocus
                 />
                 <textarea
@@ -251,13 +286,13 @@ export default function SubjectDetailPage() {
                   onChange={e => setEditDesc(e.target.value)}
                   placeholder="Description (optional)"
                   rows={2}
-                  className="w-full text-sm bg-gray-50 dark:bg-[#111] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#2a2a2a] rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-green-500 resize-none"
+                  className="w-full text-sm bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-green-500 resize-none"
                 />
                 <div className="flex gap-2">
                   <button onClick={handleSaveEdit} disabled={updateMutation.isPending} className="flex items-center gap-1.5 bg-green-500 hover:bg-green-600 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
                     <Save size={13} /> {updateMutation.isPending ? 'Saving…' : 'Save'}
                   </button>
-                  <button onClick={() => setIsEditing(false)} className="px-4 py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 border border-gray-200 dark:border-[#2a2a2a] rounded-xl transition-colors">
+                  <button onClick={() => setIsEditing(false)} className="px-4 py-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-xl transition-colors">
                     Cancel
                   </button>
                 </div>
@@ -265,10 +300,8 @@ export default function SubjectDetailPage() {
             ) : (
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1 min-w-0">
-                  <h1 className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">{subject.name}</h1>
-                  {subject.description && (
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed">{subject.description}</p>
-                  )}
+                  <h1 className="text-2xl font-bold text-zinc-900 dark:text-white leading-tight">{subject.name}</h1>
+                  <ExpandableDescription text={subject.description} />
 
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     {subject.locked && (
@@ -277,7 +310,7 @@ export default function SubjectDetailPage() {
                       </span>
                     )}
                     {subject.archived && (
-                      <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-gray-200 dark:bg-[#2a2a2a] text-gray-500 dark:text-gray-400 px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700/50">
+                      <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-zinc-200 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700/50">
                         <Archive size={11} /> Archived
                       </span>
                     )}
@@ -287,7 +320,7 @@ export default function SubjectDetailPage() {
                 <div className="shrink-0">
                   <button
                     onClick={() => setShowSettings(true)}
-                    className="p-2.5 text-gray-400 hover:text-gray-900 dark:hover:text-white bg-white dark:bg-[#1a1a1a] hover:bg-gray-50 dark:hover:bg-[#222] border border-gray-200 dark:border-[#2a2a2a] rounded-xl transition-colors shadow-sm"
+                    className="p-2.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-[#222] border border-zinc-200 dark:border-zinc-800 rounded-xl transition-colors shadow-sm"
                   >
                     <Settings size={18} />
                   </button>
@@ -296,10 +329,10 @@ export default function SubjectDetailPage() {
             )}
 
             {/* Tabs */}
-            <div className="flex border-b border-gray-200 dark:border-[#2a2a2a] pt-2">
+            <div className="flex border-b border-zinc-200 dark:border-zinc-800 pt-2">
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`px-4 py-2.5 font-medium text-sm transition-colors border-b-2 ${activeTab === 'overview' ? 'border-green-500 text-green-600 dark:text-green-500' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
+                className={`px-4 py-2.5 font-medium text-sm transition-colors border-b-2 ${activeTab === 'overview' ? 'border-green-500 text-green-600 dark:text-green-500' : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'}`}
               >
                 Overview
               </button>
@@ -310,14 +343,14 @@ export default function SubjectDetailPage() {
                     updateHomeworkSnapshot(subjectId, hwMaxCreatedAt, hwMaxUpdatedAt)
                   }
                 }}
-                className={`flex items-center gap-1.5 px-4 py-2.5 font-medium text-sm transition-colors border-b-2 ${activeTab === 'homework' ? 'border-green-500 text-green-600 dark:text-green-500' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
+                className={`flex items-center gap-1.5 px-4 py-2.5 font-medium text-sm transition-colors border-b-2 ${activeTab === 'homework' ? 'border-green-500 text-green-600 dark:text-green-500' : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'}`}
               >
                 Homework
                 {hasHomeworkUpdate && <span className="w-2 h-2 rounded-full bg-red-500" />}
               </button>
               <button
                 onClick={() => setActiveTab('students')}
-                className={`px-4 py-2.5 font-medium text-sm transition-colors border-b-2 ${activeTab === 'students' ? 'border-green-500 text-green-600 dark:text-green-500' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
+                className={`px-4 py-2.5 font-medium text-sm transition-colors border-b-2 ${activeTab === 'students' ? 'border-green-500 text-green-600 dark:text-green-500' : 'border-transparent text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'}`}
               >
                 Students
               </button>
@@ -327,32 +360,32 @@ export default function SubjectDetailPage() {
               <div className="space-y-6 animate-fade-in">
                 {/* Progress bar */}
                 {totalTopics > 0 && (
-                  <div className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#2a2a2a] rounded-xl px-5 py-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Progress</span>
-                      <span className="text-sm font-semibold text-green-600 dark:text-green-400">{progressPct}%</span>
+                  <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl px-6 py-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">Progress</span>
+                      <span className="text-sm font-bold text-green-600 dark:text-green-400 tabular-nums">{progressPct}%</span>
                     </div>
-                    <div className="w-full h-2 bg-gray-100 dark:bg-[#2a2a2a] rounded-full overflow-hidden">
-                      <div className="h-full bg-green-500 rounded-full transition-all duration-500" style={{ width: `${progressPct}%` }} />
+                    <div className="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                      <div className="h-full bg-green-500 rounded-full transition-all duration-700 ease-out" style={{ width: `${progressPct}%` }} />
                     </div>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">{completedTopics} of {totalTopics} topics completed</p>
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-2.5">{completedTopics} of {totalTopics} topics completed</p>
                   </div>
                 )}
 
                 {/* Topic Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {/* Last */}
-                  <div className="bg-violet-50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-900/40 rounded-xl px-4 py-3.5 flex flex-col justify-center">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400 mb-1">Last Taught</p>
+                  <div className="bg-violet-50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-900/40 rounded-2xl px-5 py-4 flex flex-col justify-between min-h-[96px]">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400 mb-2">Last Taught</p>
                     {lastTopic ? (
-                      <>
+                      <div>
                         <p className="text-sm font-semibold text-violet-800 dark:text-violet-300 line-clamp-1">{lastTopic.title}</p>
-                        <div className="flex items-center gap-1 mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">
+                        <div className="flex items-center gap-1 mt-1">
                           <p className="text-[11px] text-violet-600/70 dark:text-violet-500/70 truncate">{lastTopic.unitTitle}</p>
-                          <span className="text-violet-300 dark:text-violet-700">·</span>
-                          <p className="text-[11px] text-violet-600/70 dark:text-violet-500/70">{formatDate(lastTopic.completedAt)}</p>
+                          <span className="text-violet-300 dark:text-violet-700">&middot;</span>
+                          <p className="text-[11px] text-violet-600/70 dark:text-violet-500/70 shrink-0">{formatDate(lastTopic.completedAt)}</p>
                         </div>
-                      </>
+                      </div>
                     ) : (
                       <p className="text-sm text-violet-700/50 dark:text-violet-400/50 italic">No last topic</p>
                     )}
@@ -362,34 +395,34 @@ export default function SubjectDetailPage() {
                   <button
                     disabled={subject.archived || subject.units?.length === 0 || (availableForCurrent === 0 && !subject.currentTopic)}
                     onClick={() => setTopicPicker('current')}
-                    className={`flex flex-col justify-center text-left px-4 py-3.5 rounded-xl border transition-all relative group
+                    className={`flex flex-col justify-between text-left px-5 py-4 rounded-2xl border transition-all relative group min-h-[96px]
                       ${subject.currentTopic
-                        ? 'bg-green-50 dark:bg-[#052e16]/40 border-green-200 dark:border-green-900/40 hover:bg-green-100 dark:hover:bg-[#052e16]/60'
-                        : 'bg-white dark:bg-[#1a1a1a] border-gray-200 dark:border-[#2a2a2a] hover:border-green-500/50 hover:shadow-md'
+                        ? 'bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-900/40 hover:bg-green-100/70 dark:hover:bg-green-900/30'
+                        : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-green-400/60 dark:hover:border-green-700/60 hover:shadow-sm'
                       }
                       disabled:opacity-60 disabled:cursor-not-allowed
                     `}
                   >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <p className={`text-[10px] font-bold uppercase tracking-widest ${subject.currentTopic ? 'text-green-600 dark:text-green-500' : 'text-gray-400 dark:text-gray-500'
+                    <div className="flex items-center justify-between">
+                      <p className={`text-[10px] font-bold uppercase tracking-widest ${subject.currentTopic ? 'text-green-600 dark:text-green-500' : 'text-zinc-400 dark:text-zinc-500'
                         }`}>Currently Teaching</p>
-                      <div className={`p-1 rounded-full transition-colors ${subject.currentTopic ? 'bg-green-200/50 dark:bg-green-900/30 text-green-700' : 'bg-gray-100 dark:bg-[#2a2a2a] text-gray-400'
+                      <div className={`p-1 rounded-full transition-colors ${subject.currentTopic ? 'bg-green-200/50 dark:bg-green-900/50 text-green-700 dark:text-green-400' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400'
                         } group-hover:bg-green-500 group-hover:text-white`}>
-                        <CirclePlay size={14} />
+                        <CirclePlay size={13} />
                       </div>
                     </div>
                     {subject.currentTopic ? (
-                      <>
+                      <div className="mt-2">
                         <p className="text-sm font-semibold text-green-800 dark:text-green-300 line-clamp-1">{subject.currentTopic.title}</p>
                         <p className="text-[11px] text-green-600/70 dark:text-green-500/70 mt-0.5 truncate">{subject.currentTopic.unit?.title}</p>
-                      </>
+                      </div>
                     ) : (
-                      <div className="flex flex-col">
-                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400 italic">
+                      <div className="mt-2">
+                        <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400 italic">
                           {isSyllabusCompleted ? "Syllabus Completed" : "Not set"}
                         </p>
                         {!isSyllabusCompleted && (
-                          <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Click to select current topic</p>
+                          <p className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-0.5">Click to select current topic</p>
                         )}
                       </div>
                     )}
@@ -399,34 +432,34 @@ export default function SubjectDetailPage() {
                   <button
                     disabled={subject.archived || subject.units?.length === 0 || (availableForNext === 0 && !subject.nextTopic)}
                     onClick={() => setTopicPicker('next')}
-                    className={`flex flex-col justify-center text-left px-4 py-3.5 rounded-xl border transition-all relative group
+                    className={`flex flex-col justify-between text-left px-5 py-4 rounded-2xl border transition-all relative group min-h-[96px]
                       ${subject.nextTopic
-                        ? 'bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900/40 hover:bg-blue-100 dark:hover:bg-blue-950/40'
-                        : 'bg-white dark:bg-[#1a1a1a] border-gray-200 dark:border-[#2a2a2a] hover:border-blue-500/50 hover:shadow-md'
+                        ? 'bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900/40 hover:bg-blue-100/70 dark:hover:bg-blue-950/40'
+                        : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-blue-400/60 dark:hover:border-blue-700/60 hover:shadow-sm'
                       }
                       disabled:opacity-60 disabled:cursor-not-allowed
                     `}
                   >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <p className={`text-[10px] font-bold uppercase tracking-widest ${subject.nextTopic ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-gray-500'
+                    <div className="flex items-center justify-between">
+                      <p className={`text-[10px] font-bold uppercase tracking-widest ${subject.nextTopic ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-400 dark:text-zinc-500'
                         }`}>Up Next</p>
-                      <div className={`p-1 rounded-full transition-colors ${subject.nextTopic ? 'bg-blue-200/50 dark:bg-blue-900/30 text-blue-700' : 'bg-gray-100 dark:bg-[#2a2a2a] text-gray-400'
+                      <div className={`p-1 rounded-full transition-colors ${subject.nextTopic ? 'bg-blue-200/50 dark:bg-blue-900/50 text-blue-700 dark:text-blue-400' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400'
                         } group-hover:bg-blue-500 group-hover:text-white`}>
-                        <SkipForward size={14} />
+                        <SkipForward size={13} />
                       </div>
                     </div>
                     {subject.nextTopic ? (
-                      <>
+                      <div className="mt-2">
                         <p className="text-sm font-semibold text-blue-800 dark:text-blue-300 line-clamp-1">{subject.nextTopic.title}</p>
                         <p className="text-[11px] text-blue-600/70 dark:text-blue-500/70 mt-0.5 truncate">{subject.nextTopic.unit?.title}</p>
-                      </>
+                      </div>
                     ) : (
-                      <div className="flex flex-col">
-                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400 italic">
+                      <div className="mt-2">
+                        <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400 italic">
                           {isSyllabusCompleted ? "Syllabus Completed" : "Not set"}
                         </p>
                         {!isSyllabusCompleted && (
-                          <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Click to select next topic</p>
+                          <p className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-0.5">Click to select next topic</p>
                         )}
                       </div>
                     )}
@@ -435,24 +468,24 @@ export default function SubjectDetailPage() {
 
                 {/* Curriculum */}
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-base font-semibold text-gray-900 dark:text-white">Curriculum</h2>
+                  <div className="flex items-center justify-between mb-4">
+                    <h2 className="text-base font-semibold text-zinc-900 dark:text-white">Curriculum</h2>
                     {!subject.archived && (
                       <button
                         onClick={() => navigate(`/subjects/${id}/units`)}
-                        className="text-sm text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 font-medium transition-colors"
+                        className="flex items-center gap-1.5 text-sm font-medium text-white bg-green-500 hover:bg-green-600 active:scale-95 px-4 py-2 rounded-xl transition-all"
                       >
-                        Curriculum Management
+                        Manage Curriculum
                       </button>
                     )}
                   </div>
                   {(!subject.units || subject.units.length === 0) ? (
-                    <div className="bg-white dark:bg-[#1a1a1a] border border-dashed border-gray-300 dark:border-[#2a2a2a] rounded-xl px-6 py-8 text-center">
+                    <div className="bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl px-6 py-8 text-center">
                       <div className="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
                         <Sparkles size={22} className="text-green-500 dark:text-green-400" />
                       </div>
-                      <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">No units added yet</p>
-                      <p className="text-xs text-gray-400 dark:text-gray-500 mb-4">Auto-populate from your syllabus PDF, or add units manually.</p>
+                      <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">No units added yet</p>
+                      <p className="text-xs text-zinc-400 dark:text-zinc-500 mb-4">Auto-populate from your syllabus PDF, or add units manually.</p>
                       {!subject.archived && (
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                           <button
@@ -464,7 +497,7 @@ export default function SubjectDetailPage() {
                           </button>
                           <button
                             onClick={() => navigate(`/subjects/${id}/units`)}
-                            className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                            className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
                           >
                             Or add manually →
                           </button>
@@ -507,14 +540,14 @@ export default function SubjectDetailPage() {
           <div className="pt-2">
             {subject?.archived ? (
               <div className="flex flex-col items-center justify-center py-6 text-center">
-                <ArchiveRestore size={28} className="text-gray-300 dark:text-gray-600 mx-auto mb-3" />
-                <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Subject is archived</p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mb-5">Unarchive it to manage settings, edit curriculum, and set topics.</p>
+                <ArchiveRestore size={28} className="text-zinc-300 dark:text-zinc-600 mx-auto mb-3" />
+                <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1">Subject is archived</p>
+                <p className="text-xs text-zinc-400 dark:text-zinc-500 mb-5">Unarchive it to manage settings, edit curriculum, and set topics.</p>
                 <div className="flex items-center justify-center gap-3">
                   <button
                     onClick={handleArchive}
                     disabled={archiveMutation.isPending}
-                    className="flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-[#2a2a2a] hover:bg-gray-200 dark:hover:bg-[#333] rounded-xl px-4 py-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-xl px-4 py-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <ArchiveRestore size={14} />
                     {archiveMutation.isPending ? 'Unarchiving…' : 'Unarchive Subject'}
@@ -550,7 +583,7 @@ export default function SubjectDetailPage() {
                       <button
                         onClick={handleLock}
                         disabled={lockMutation.isPending}
-                        className="flex items-center gap-1 text-xs font-medium text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-[#2a2a2a] hover:bg-gray-200 dark:hover:bg-[#333] rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg px-3 py-1.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {lockMutation.isPending
                           ? <div className="w-3 h-3 border border-current border-t-transparent rounded-full animate-spin" />
@@ -595,11 +628,11 @@ export default function SubjectDetailPage() {
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-gray-100 dark:border-[#2a2a2a] mt-2">
+                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800 mt-2">
                   <button
                     onClick={() => { setShowSettings(false); handleArchive() }}
                     disabled={archiveMutation.isPending}
-                    className="flex items-center gap-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-[#2a2a2a] rounded-lg px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-[#1e1e1e] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Archive size={12} />
                     {archiveMutation.isPending ? 'Archiving…' : 'Archive Subject'}
@@ -638,7 +671,7 @@ export default function SubjectDetailPage() {
           title="Delete subject"
           message={
             <>
-              This will permanently delete <strong className="text-gray-900 dark:text-white">{subject?.name}</strong> and all its units and topics. This action cannot be undone.
+              This will permanently delete <strong className="text-zinc-900 dark:text-white">{subject?.name}</strong> and all its units and topics. This action cannot be undone.
             </>
           }
           confirmText="Delete"

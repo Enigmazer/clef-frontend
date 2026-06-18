@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { verify2FA } from '../api/auth'
 import { getMe } from '../api/users'
@@ -35,13 +35,13 @@ export default function TwoFAVerifyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0f0f0f] flex flex-col">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col">
       <div className="flex items-center justify-end px-6 py-4">
         <ThemeToggle />
       </div>
 
       <div className="flex-1 flex items-center justify-center px-4 pb-16">
-        <div className="bg-white dark:bg-[#1a1a1a] rounded-2xl border border-gray-200 dark:border-[#2a2a2a] p-8 w-full max-w-sm shadow-sm">
+        <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-8 w-full max-w-sm shadow-sm">
 
           {/* Header */}
           <div className="flex justify-center mb-5">
@@ -49,22 +49,22 @@ export default function TwoFAVerifyPage() {
           </div>
 
           <div className="flex flex-col items-center text-center mb-7">
-            <div className="w-14 h-14 rounded-2xl bg-green-50 dark:bg-[#052e16] flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-green-50 dark:bg-green-950/30 flex items-center justify-center mb-4">
               <ShieldCheck size={26} className="text-green-500" />
             </div>
-            <h1 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-xl font-semibold text-zinc-900 dark:text-white mb-2">
               Two-Factor Verification
             </h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
               Your account has two-factor authentication enabled.
               A 6-digit code has been sent to your registered phone number.
             </p>
           </div>
 
           {/* OTP Info Banner */}
-          <div className="flex items-center gap-2.5 bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#2a2a2a] rounded-xl px-3.5 py-3 mb-4">
-            <Phone size={14} className="text-gray-400 shrink-0" />
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          <div className="flex items-center gap-2.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3.5 py-3 mb-4">
+            <Phone size={14} className="text-zinc-400 shrink-0" />
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
               Check your primary phone for the verification code. It expires shortly.
             </p>
           </div>
@@ -78,7 +78,7 @@ export default function TwoFAVerifyPage() {
             value={otpCode}
             onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
             onKeyDown={(e) => e.key === 'Enter' && handleVerify()}
-            className="w-full border border-gray-300 dark:border-[#2a2a2a] bg-white dark:bg-[#1e1e1e] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 rounded-xl px-3 py-3.5 text-xl text-center tracking-[0.6em] font-mono outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-shadow mb-3"
+            className="w-full border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 rounded-xl px-3 py-3.5 text-xl text-center tracking-[0.6em] font-mono outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-shadow mb-3"
             autoFocus
           />
 
@@ -102,7 +102,7 @@ export default function TwoFAVerifyPage() {
           <div className="mt-5 text-center">
             <button
               onClick={() => navigate('/login')}
-              className="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+              className="text-xs text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
             >
               ← Back to login
             </button>

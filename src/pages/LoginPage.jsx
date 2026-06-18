@@ -70,21 +70,30 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0f0f0f] flex flex-col">
-      <div className="flex items-center justify-between px-6 py-4">
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-        >
-          <ArrowLeft size={15} />
-          Back to home
-        </Link>
-        <ThemeToggle />
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col relative overflow-hidden">
+
+      {/* Subtle background glow */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <div className="w-[600px] h-[600px] rounded-full bg-green-400/5 dark:bg-green-500/5 blur-3xl" />
       </div>
 
-      {/* card */}
-      <div className="flex-1 flex items-center justify-center px-4 pb-12">
-        <div className="bg-white dark:bg-[#1a1a1a] rounded-2xl border border-gray-200 dark:border-[#2a2a2a] p-8 w-full max-w-sm shadow-sm">
+      {/* Floating capsule nav */}
+      <div className="sticky top-0 z-50 px-4 pt-3 pointer-events-none">
+        <div className="max-w-5xl mx-auto flex items-center justify-between h-14 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border border-zinc-200/40 dark:border-zinc-800/40 rounded-full px-5 pointer-events-auto shadow-sm">
+          <Link
+            to="/"
+            className="flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors"
+          >
+            <ArrowLeft size={15} />
+            Back to home
+          </Link>
+          <ThemeToggle />
+        </div>
+      </div>
+
+      {/* Card */}
+      <div className="flex-1 flex items-center justify-center px-4 pb-16 pt-6">
+        <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-8 w-full max-w-sm shadow-lg dark:shadow-black/30 relative">
 
           {/* Reset success banner */}
           {resetSuccess && (
@@ -98,11 +107,11 @@ export default function LoginPage() {
             <Logo size="md" />
           </div>
 
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-white text-center mb-1">
+          <h1 className="text-xl font-semibold text-zinc-900 dark:text-white text-center mb-1">
             Welcome to Clef
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 text-center mb-6">
-            Sign in or create an account
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 text-center mb-6">
+            Sign in to your account
           </p>
 
           {/* URL-sourced error banner*/}
@@ -114,36 +123,38 @@ export default function LoginPage() {
           )}
 
           {/* OAuth buttons */}
-          <div className="flex flex-col gap-3">
-            <div
+          <div className="flex flex-col gap-2.5">
+            <button
+              type="button"
               onClick={() => handleOAuth('google')}
-              className="flex items-center justify-center gap-3 border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-4 py-2.5 cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1e1e1e] transition-colors"
+              className="w-full flex items-center justify-center gap-3 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors group"
             >
               <GoogleIcon />
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+              <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">
                 Continue with Google
               </span>
-            </div>
+            </button>
 
-            <div
+            <button
+              type="button"
               onClick={() => handleOAuth('github')}
-              className="flex items-center justify-center gap-3 border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-4 py-2.5 cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1e1e1e] transition-colors"
+              className="w-full flex items-center justify-center gap-3 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors group"
             >
               <GitHubIcon />
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+              <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">
                 Continue with GitHub
               </span>
-            </div>
+            </button>
           </div>
-
-          <p className="text-xs text-gray-400 dark:text-gray-500 text-center mt-3">
-            New here? These buttons create your account too.
+          
+          <p className="text-center text-xs text-zinc-500 dark:text-zinc-400 mt-3">
+            New to Clef? These buttons also create your account.
           </p>
 
           <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px bg-gray-200 dark:bg-[#2a2a2a]" />
-            <span className="text-xs text-gray-400 dark:text-gray-500">or</span>
-            <div className="flex-1 h-px bg-gray-200 dark:bg-[#2a2a2a]" />
+            <div className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
+            <span className="text-xs text-zinc-400 dark:text-zinc-500">or</span>
+            <div className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
           </div>
 
           {!showEmail ? (
@@ -171,7 +182,7 @@ export default function LoginPage() {
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="border border-gray-300 dark:border-[#2a2a2a] bg-white dark:bg-[#1e1e1e] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
               />
               <input
                 type="password"
@@ -179,7 +190,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleEmailLogin()}
-                className="border border-gray-300 dark:border-[#2a2a2a] bg-white dark:bg-[#1e1e1e] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
               />
               <div
                 onClick={handleEmailLogin}
@@ -191,7 +202,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => navigate('/forgot-password')}
-                  className="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                  className="text-xs text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
                 >
                   Forgot password?
                 </button>
@@ -246,7 +257,7 @@ function GoogleIcon() {
 
 function GitHubIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="text-gray-800 dark:text-gray-200">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="text-zinc-800 dark:text-zinc-200">
       <path d="M12 0C5.37 0 0 5.37 0 12c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z" />
     </svg>
   )

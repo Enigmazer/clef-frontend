@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 
 export default function JoinCodePill({ code }) {
@@ -11,7 +11,7 @@ export default function JoinCodePill({ code }) {
   return (
     <button
       onClick={copy}
-      className="flex items-center gap-2 bg-green-50 dark:bg-[#052e16] border border-green-200 dark:border-green-900/50 text-green-700 dark:text-green-400 px-3 py-1.5 rounded-lg text-sm font-mono font-semibold hover:bg-green-100 dark:hover:bg-green-950/50 transition-colors group"
+      className="flex items-center gap-2 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900/50 text-green-700 dark:text-green-400 px-3 py-1.5 rounded-lg text-sm font-mono font-semibold hover:bg-green-100 dark:hover:bg-green-950/50 transition-colors group"
     >
       <span className="tracking-widest">{code}</span>
       {copied

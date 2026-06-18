@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+﻿import { useState, useMemo } from 'react'
 import {
   DndContext,
   closestCenter,
@@ -45,17 +45,17 @@ function SortableTopicItem({ topic, unitId }) {
     <div
       ref={setNodeRef}
       style={style}
-      className="flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-[#1a1a1a] border border-gray-100 dark:border-[#2a2a2a] rounded-lg mb-2 shadow-sm relative group"
+      className="flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-lg mb-2 shadow-sm relative group"
     >
       <div
         {...attributes}
         {...listeners}
-        className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 -ml-2"
+        className="cursor-grab active:cursor-grabbing text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 p-1 -ml-2"
       >
         <GripVertical size={16} />
       </div>
-      <BookOpen size={14} className="text-gray-400 shrink-0" />
-      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">
+      <BookOpen size={14} className="text-zinc-400 shrink-0" />
+      <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 truncate">
         {topic.title}
       </span>
     </div>
@@ -89,18 +89,18 @@ function SortableUnitItem({ unit, topics }) {
     <div
       ref={setNodeRef}
       style={style}
-      className="border border-gray-200 dark:border-[#2a2a2a] rounded-xl overflow-hidden bg-gray-50 dark:bg-[#111] mb-4"
+      className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-zinc-50 dark:bg-zinc-950 mb-4"
     >
-      <div className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-[#1a1a1a] border-b border-gray-200 dark:border-[#2a2a2a]">
+      <div className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
         <div
           {...attributes}
           {...listeners}
-          className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 -ml-2"
+          className="cursor-grab active:cursor-grabbing text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 p-1 -ml-2"
         >
           <GripVertical size={18} />
         </div>
         <Layers size={16} className="text-green-500 shrink-0" />
-        <span className="text-sm font-semibold text-gray-900 dark:text-white truncate flex-1">
+        <span className="text-sm font-semibold text-zinc-900 dark:text-white truncate flex-1">
           {unit.title}
         </span>
       </div>
@@ -112,7 +112,7 @@ function SortableUnitItem({ unit, topics }) {
               <SortableTopicItem key={`topic-${unit.id}-${topic.id}`} topic={topic} unitId={unit.id} />
             ))}
             {topics.length === 0 && (
-              <p className="text-xs text-gray-400 italic">No topics to reorder.</p>
+              <p className="text-xs text-zinc-400 italic">No topics to reorder.</p>
             )}
           </div>
         </SortableContext>
@@ -272,7 +272,7 @@ export default function ReorderUnitsView({ subject, onCancel, onSuccess }) {
           <button
             onClick={onCancel}
             disabled={isPending}
-            className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-black/20 rounded-lg transition-colors disabled:opacity-50"
+            className="px-4 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-white/50 dark:hover:bg-black/20 rounded-lg transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
@@ -310,20 +310,20 @@ export default function ReorderUnitsView({ subject, onCancel, onSuccess }) {
         <DragOverlay dropAnimation={dropAnimation}>
           {activeId ? (
             activeData?.type === 'Unit' ? (
-              <div className="border border-blue-400 dark:border-blue-500 rounded-xl overflow-hidden bg-gray-50 dark:bg-[#111] shadow-xl rotate-2">
-                <div className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-[#1a1a1a] border-b border-gray-200 dark:border-[#2a2a2a]">
-                  <div className="text-gray-400 p-1 -ml-2"><GripVertical size={18} /></div>
+              <div className="border border-blue-400 dark:border-blue-500 rounded-xl overflow-hidden bg-zinc-50 dark:bg-zinc-950 shadow-xl rotate-2">
+                <div className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
+                  <div className="text-zinc-400 p-1 -ml-2"><GripVertical size={18} /></div>
                   <Layers size={16} className="text-green-500 shrink-0" />
-                  <span className="text-sm font-semibold text-gray-900 dark:text-white truncate flex-1">
+                  <span className="text-sm font-semibold text-zinc-900 dark:text-white truncate flex-1">
                     {activeData.unit.title}
                   </span>
                 </div>
               </div>
             ) : activeData?.type === 'Topic' ? (
-              <div className="flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-[#1a1a1a] border border-blue-400 dark:border-blue-500 rounded-lg shadow-xl rotate-2">
-                <div className="text-gray-400 p-1 -ml-2"><GripVertical size={16} /></div>
-                <BookOpen size={14} className="text-gray-400 shrink-0" />
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">
+              <div className="flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-zinc-900 border border-blue-400 dark:border-blue-500 rounded-lg shadow-xl rotate-2">
+                <div className="text-zinc-400 p-1 -ml-2"><GripVertical size={16} /></div>
+                <BookOpen size={14} className="text-zinc-400 shrink-0" />
+                <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 truncate">
                   {activeData.topic.title}
                 </span>
               </div>

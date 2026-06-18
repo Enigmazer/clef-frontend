@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+﻿import { useState, useEffect, useCallback } from 'react'
 import {
   Sparkles,
   Users,
@@ -121,14 +121,14 @@ export default function LoadingScreen({ isBackendError, onRetry }) {
               <h1 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-green-600">
                 Cold-starting Server
               </h1>
-              <div className="max-w-md bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-gray-400 leading-relaxed space-y-1">
+              <div className="max-w-md bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-zinc-400 leading-relaxed space-y-1">
                 <p className="text-white/70 font-semibold text-xs uppercase tracking-widest mb-2">Server availability</p>
                 <p>
                   The server normally stays warm between{' '}
                   <span className="text-green-400 font-medium">9:00 AM – 10:00 PM IST</span>.
                   Visiting during that window gives you instant access.
                 </p>
-                <p className="text-gray-500">
+                <p className="text-zinc-500">
                   Outside those hours, the server may be asleep — just wait here for 3–5 minutes and it will wake up automatically.
                 </p>
               </div>
@@ -158,7 +158,7 @@ export default function LoadingScreen({ isBackendError, onRetry }) {
                     >
                       <div className="mb-3 lg:mb-4"><Icon className="w-10 h-10 lg:w-12 lg:h-12 text-green-500" /></div>
                       <h3 className="text-lg lg:text-xl font-bold mb-2">{feature.title}</h3>
-                      <p className="text-gray-400 leading-relaxed text-sm lg:text-base">{feature.description}</p>
+                      <p className="text-zinc-400 leading-relaxed text-sm lg:text-base">{feature.description}</p>
 
                       {/* Inner active glow */}
                       {isActive && (
@@ -204,7 +204,7 @@ export default function LoadingScreen({ isBackendError, onRetry }) {
                 <Gamepad2 className="w-6 h-6 text-green-500" />
                 <h2 className="text-2xl font-bold uppercase tracking-tight">Beat the Wait!</h2>
               </div>
-              <p className="text-gray-500 text-sm font-medium">Match all educational pairs to clear the board</p>
+              <p className="text-zinc-500 text-sm font-medium">Match all educational pairs to clear the board</p>
             </div>
 
             <div className="grid grid-cols-4 gap-3 bg-white/5 p-4 rounded-[2rem] border border-white/10 shadow-2xl relative shadow-green-500/5">
@@ -268,7 +268,7 @@ export default function LoadingScreen({ isBackendError, onRetry }) {
                   <p className="text-white/90 mb-4 text-sm font-medium">Perfect match! You're ready to learn.</p>
                   <button
                     onClick={initializeGame}
-                    className="px-6 py-2 bg-white text-green-600 font-bold rounded-xl hover:bg-gray-100 transition-colors shadow-lg active:scale-95"
+                    className="px-6 py-2 bg-white text-green-600 font-bold rounded-xl hover:bg-zinc-100 transition-colors shadow-lg active:scale-95"
                   >
                     Replay
                   </button>
@@ -276,7 +276,7 @@ export default function LoadingScreen({ isBackendError, onRetry }) {
               )}
             </div>
 
-            <div className="flex space-x-12 text-[10px] uppercase tracking-[0.3em] text-gray-500 font-black">
+            <div className="flex space-x-12 text-[10px] uppercase tracking-[0.3em] text-zinc-500 font-black">
               <div className="flex flex-col items-center">
                 <span className="text-green-500 text-2xl mb-1">{matches}</span>
                 <span>Matches</span>

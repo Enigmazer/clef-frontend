@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, startTransition } from 'react'
+﻿import { useState, useRef, useEffect, useCallback, startTransition } from 'react'
 import { AlertCircle, X, Sparkles, FileText, Upload, ChevronRight as ChevronRightIcon, Shield } from 'lucide-react'
 import { useUploadSyllabus, useParseSyllabus } from '../../hooks/useSubjects'
 
@@ -99,20 +99,20 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
         role="dialog"
         aria-modal="true"
         aria-label="Parse Syllabus"
-        className="relative bg-white dark:bg-[#1a1a1a] rounded-2xl border border-gray-200 dark:border-[#2a2a2a] shadow-2xl w-full max-w-lg overflow-hidden flex flex-col animate-zoom-in"
+        className="relative bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl w-full max-w-lg overflow-hidden flex flex-col animate-zoom-in"
         style={{ maxHeight: '90vh' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-[#2a2a2a] shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
               <Sparkles size={15} className="text-green-600 dark:text-green-400" />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white text-sm leading-tight">
+              <h3 className="font-semibold text-zinc-900 dark:text-white text-sm leading-tight">
                 Parse Syllabus from PDF
               </h3>
-              <p className="text-[11px] text-gray-400 dark:text-gray-500 leading-tight mt-0.5">
+              <p className="text-[11px] text-zinc-400 dark:text-zinc-500 leading-tight mt-0.5">
                 {stage === 'uploading' && 'Upload a syllabus PDF'}
                 {stage === 'parsing' && 'AI is reading your PDF…'}
                 {stage === 'choose' && 'Choose an action'}
@@ -122,7 +122,7 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
           {!isBlocked && (
             <button
               onClick={safeClose}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors bg-gray-50 hover:bg-gray-100 dark:bg-[#2a2a2a] dark:hover:bg-[#333] p-1.5 rounded-full"
+              className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 p-1.5 rounded-full"
             >
               <X size={16} />
             </button>
@@ -152,25 +152,25 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
                   <FileText size={18} className="text-green-600 dark:text-green-400" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-gray-900 dark:text-white">Parse PDF</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Extract units and topics using AI</p>
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-white">Parse PDF</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Extract units and topics using AI</p>
                 </div>
-                <ChevronRightIcon size={16} className="text-gray-400 shrink-0" />
+                <ChevronRightIcon size={16} className="text-zinc-400 shrink-0" />
               </button>
 
               {/* Upload / replace PDF */}
               <button
                 onClick={() => setStage('uploading')}
-                className="w-full flex items-center gap-4 p-4 bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-[#2a2a2a] rounded-xl hover:bg-gray-100 dark:hover:bg-[#1e1e1e] transition-colors text-left group"
+                className="w-full flex items-center gap-4 p-4 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors text-left group"
               >
-                <div className="w-10 h-10 bg-gray-100 dark:bg-[#2a2a2a] rounded-xl flex items-center justify-center shrink-0 group-hover:bg-gray-200 dark:group-hover:bg-[#333] transition-colors">
-                  <Upload size={18} className="text-gray-500 dark:text-gray-400" />
+                <div className="w-10 h-10 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-zinc-200 dark:group-hover:bg-[#333] transition-colors">
+                  <Upload size={18} className="text-zinc-500 dark:text-zinc-400" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-gray-900 dark:text-white">Upload a PDF</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Upload or replace the syllabus PDF, then parse it</p>
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-white">Upload a PDF</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Upload or replace the syllabus PDF, then parse it</p>
                 </div>
-                <ChevronRightIcon size={16} className="text-gray-400 shrink-0" />
+                <ChevronRightIcon size={16} className="text-zinc-400 shrink-0" />
               </button>
             </div>
           )}
@@ -191,10 +191,10 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
                     <div className="w-7 h-7 border-2 border-green-600 dark:border-green-400 border-t-transparent rounded-full animate-spin" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white">Uploading PDF…</p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Please wait</p>
+                    <p className="text-sm font-semibold text-zinc-900 dark:text-white">Uploading PDF…</p>
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">Please wait</p>
                   </div>
-                  <div className="w-full bg-gray-100 dark:bg-[#2a2a2a] rounded-full h-1.5 overflow-hidden">
+                  <div className="w-full bg-zinc-100 dark:bg-zinc-800 rounded-full h-1.5 overflow-hidden">
                     <div className="h-full bg-green-500 rounded-full animate-pulse" style={{ width: '60%' }} />
                   </div>
                 </div>
@@ -202,20 +202,20 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
                 <div className="py-4">
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-gray-300 dark:border-[#333] hover:border-green-400 dark:hover:border-green-600 rounded-xl p-8 text-center cursor-pointer transition-colors group"
+                    className="border-2 border-dashed border-zinc-300 dark:border-[#333] hover:border-green-400 dark:hover:border-green-600 rounded-xl p-8 text-center cursor-pointer transition-colors group"
                   >
-                    <div className="w-12 h-12 bg-gray-100 dark:bg-[#2a2a2a] group-hover:bg-green-100 dark:group-hover:bg-green-900/30 rounded-xl flex items-center justify-center mx-auto mb-3 transition-colors">
-                      <Upload size={20} className="text-gray-400 group-hover:text-green-500 transition-colors" />
+                    <div className="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 group-hover:bg-green-100 dark:group-hover:bg-green-900/30 rounded-xl flex items-center justify-center mx-auto mb-3 transition-colors">
+                      <Upload size={20} className="text-zinc-400 group-hover:text-green-500 transition-colors" />
                     </div>
-                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">
+                    <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">
                       Click to select a PDF
                     </p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Maximum 2MB</p>
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">Maximum 2MB</p>
                   </div>
                   {canGoToChoose && (
                     <button
                       onClick={() => setStage('choose')}
-                      className="mt-4 w-full text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors text-center"
+                      className="mt-4 w-full text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors text-center"
                     >
                       ← Back
                     </button>
@@ -231,18 +231,18 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
               <div className="relative w-full flex items-center justify-center gap-2 sm:gap-3" style={{ height: 140 }}>
                 {/* PDF Document */}
                 <div className="flex flex-col items-center gap-3 z-10" style={{ animation: 'floatItem 3.5s ease-in-out infinite' }}>
-                  <div className="w-16 h-20 bg-white dark:bg-[#1a1a1a] border border-green-500/20 dark:border-green-500/30 rounded-lg shadow-[0_0_15px_rgba(34,197,94,0.15)] flex flex-col overflow-hidden relative">
+                  <div className="w-16 h-20 bg-white dark:bg-zinc-900 border border-green-500/20 dark:border-green-500/30 rounded-lg shadow-[0_0_15px_rgba(34,197,94,0.15)] flex flex-col overflow-hidden relative">
                     <div className="absolute left-0 right-0 h-[2px] bg-green-500 shadow-[0_0_8px_2px_rgba(34,197,94,0.6)] z-20" style={{ animation: 'scanMove 2.5s ease-in-out infinite' }} />
                     <div className="absolute top-0 right-0 w-5 h-5 bg-green-50 dark:bg-green-900/20 border-l border-b border-green-500/20 rounded-bl-md" />
                     <div className="flex-1 p-2 pt-3.5 flex flex-col gap-1.5 opacity-70">
-                      <div className="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full w-full" />
-                      <div className="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full w-4/5" />
-                      <div className="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full w-full" />
-                      <div className="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full w-3/4" />
-                      <div className="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full w-5/6" />
+                      <div className="h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-full w-full" />
+                      <div className="h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-full w-4/5" />
+                      <div className="h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-full w-full" />
+                      <div className="h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-full w-3/4" />
+                      <div className="h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-full w-5/6" />
                     </div>
                   </div>
-                  <span className="text-[11px] font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-[#2a2a2a] px-2 py-0.5 rounded-full z-10">Syllabus.pdf</span>
+                  <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full z-10">Syllabus.pdf</span>
                 </div>
 
                 {/* Data stream 1 */}
@@ -285,7 +285,7 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
 
                 {/* Extracted Data card */}
                 <div className="flex flex-col items-center gap-3 z-10" style={{ animation: 'floatItem 3.2s ease-in-out 1s infinite' }}>
-                  <div className="w-20 h-24 bg-white dark:bg-[#1a1a1a] border border-green-300/50 dark:border-green-700/50 rounded-lg shadow-[0_0_15px_rgba(34,197,94,0.1)] p-2 flex flex-col justify-center gap-2.5 relative overflow-hidden">
+                  <div className="w-20 h-24 bg-white dark:bg-zinc-900 border border-green-300/50 dark:border-green-700/50 rounded-lg shadow-[0_0_15px_rgba(34,197,94,0.1)] p-2 flex flex-col justify-center gap-2.5 relative overflow-hidden">
                     {/* Unit 1 */}
                     <div className="space-y-1.5 w-full">
                       <div className="flex items-center gap-1.5">
@@ -314,7 +314,7 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
                       </div>
                     </div>
                   </div>
-                  <span className="text-[11px] font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-[#2a2a2a] px-2 py-0.5 rounded-full z-10">Units & Topics</span>
+                  <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full z-10">Units & Topics</span>
                 </div>
               </div>
 
@@ -348,7 +348,7 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
                 <p className="text-base font-bold bg-gradient-to-r from-green-600 to-green-400 dark:from-green-400 dark:to-green-300 bg-clip-text text-transparent">
                   Extracting Syllabus...
                 </p>
-                <p className="text-[13px] text-gray-500 dark:text-gray-400 max-w-sm mx-auto leading-relaxed">
+                <p className="text-[13px] text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto leading-relaxed">
                   Our AI is analyzing document to automatically extract units and topics.
                 </p>
                 <div className="inline-flex items-center justify-center gap-1.5 mt-3 text-[11px] font-medium text-amber-600 dark:text-amber-500 bg-amber-50 dark:bg-amber-950/30 px-3 py-1.5 rounded-full border border-amber-200 dark:border-amber-900/50">
