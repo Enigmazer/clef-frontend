@@ -125,7 +125,7 @@ export default function LoadingScreen({ isBackendError, onRetry }) {
                 <p className="text-white/70 font-semibold text-xs uppercase tracking-widest mb-2">Server availability</p>
                 <p>
                   The server normally stays warm between{' '}
-                  <span className="text-green-400 font-medium">9:00 AM – 10:00 PM IST</span>.
+                  <span className="text-green-400 font-medium">9:00 AM – 9:00 PM IST</span>.
                   Visiting during that window gives you instant access.
                 </p>
                 <p className="text-zinc-500">

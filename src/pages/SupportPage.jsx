@@ -90,7 +90,7 @@ export default function SupportPage() {
           </div>
         </div>
 
-        <div className="bg-green-50 dark:bg-green-950/30/40 border border-green-100 dark:border-green-900/50 rounded-2xl p-8 text-center">
+        <div className="bg-green-50 dark:bg-green-950/40 border border-green-100 dark:border-green-900/50 rounded-2xl p-8 text-center">
           <div className="w-12 h-12 bg-green-100 dark:bg-green-950/30 rounded-xl flex items-center justify-center mx-auto mb-4">
             <Mail size={22} className="text-green-600 dark:text-green-400" />
           </div>

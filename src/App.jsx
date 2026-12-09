@@ -9,10 +9,34 @@ import router from './router'
 import { PlayerProvider } from './context/PlayerContext'
 import BackendReadyGate from './components/BackendReadyGate'
 
-const UploadProgressIndicator = lazy(() => import('./components/UploadProgressIndicator'))
-const MaterialPlayerModal = lazy(() => import('./components/MaterialPlayerModal'))
-const MiniPlayer = lazy(() => import('./components/MiniPlayer'))
-const PersistentAudio = lazy(() => import('./components/PersistentAudio'))
+/**
+ * Wraps a dynamic import with automatic retry logic.
+ */
+function lazyWithRetry(importFunc) {
+  return lazy(() => {
+    return new Promise((resolve, reject) => {
+      const attemptImport = async (retryCount = 0) => {
+        try {
+          const module = await importFunc()
+          resolve(module)
+        } catch (error) {
+          if (retryCount < 3) {
+            const delay = 1000 * (retryCount + 1)
+            setTimeout(() => attemptImport(retryCount + 1), delay)
+          } else {
+            reject(error)
+          }
+        }
+      }
+      attemptImport()
+    })
+  })
+}
+
+const UploadProgressIndicator = lazyWithRetry(() => import('./components/UploadProgressIndicator'))
+const MaterialPlayerModal = lazyWithRetry(() => import('./components/MaterialPlayerModal'))
+const MiniPlayer = lazyWithRetry(() => import('./components/MiniPlayer'))
+const PersistentAudio = lazyWithRetry(() => import('./components/PersistentAudio'))
 
 const queryClient = new QueryClient({
   defaultOptions: {

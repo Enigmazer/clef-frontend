@@ -245,7 +245,7 @@ export default function UnitsPage() {
               </div>
             )}
             {success && (
-              <div className="flex items-center gap-2.5 bg-green-50 dark:bg-green-950/30/60 border border-green-200 dark:border-green-900/50 rounded-xl px-4 py-3 text-sm text-green-700 dark:text-green-400 animate-slide-up">
+              <div className="flex items-center gap-2.5 bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-900/50 rounded-xl px-4 py-3 text-sm text-green-700 dark:text-green-400 animate-slide-up">
                 <CheckCircle2 size={15} className="shrink-0" />
                 {success}
                 <button onClick={() => setSuccess('')} className="ml-auto opacity-50 hover:opacity-100"><X size={13} /></button>

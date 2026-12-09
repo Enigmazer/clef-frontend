@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import RootLayout from '../components/RootLayout'
 import ProtectedRoute from '../components/ProtectedRoute'
 import ErrorBoundary from '../components/ErrorBoundary'
+import ChunkErrorBoundary from '../components/ChunkErrorBoundary'
 import RouteFallback from './RouteFallback'
 import {
   LandingPage,
@@ -27,9 +28,11 @@ import StudentSubjectDetailPage from '../pages/StudentSubjectDetailPage'
 
 function withSuspense(Component) {
   return (
-    <Suspense fallback={<RouteFallback />}>
-      <Component />
-    </Suspense>
+    <ChunkErrorBoundary>
+      <Suspense fallback={<RouteFallback />}>
+        <Component />
+      </Suspense>
+    </ChunkErrorBoundary>
   )
 }
 

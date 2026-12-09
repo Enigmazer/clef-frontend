@@ -14,7 +14,7 @@ export default function DraftUnitEditor({ unit, onChange, onRemove }) {
   return (
     <div className="border border-green-200 dark:border-green-900/60 bg-white dark:bg-zinc-900 rounded-xl overflow-hidden">
       {/* Unit header */}
-      <div className="flex items-center gap-3 px-4 py-3 bg-green-50 dark:bg-green-950/30/40 border-b border-green-200 dark:border-green-900/60">
+      <div className="flex items-center gap-3 px-4 py-3 bg-green-50 dark:bg-green-950/40 border-b border-green-200 dark:border-green-900/60">
         <Layers size={14} className="text-green-500 shrink-0" />
         <input
           type="text"

@@ -101,7 +101,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
 
       // Add material deletions (skipping topics that are already entirely deleted)
       Object.entries(selectedMaterials).forEach(([topicId, matIds]) => {
-        if (matIds.length > 0 && !deletedTopicIds.includes(topicId)) {
+        if (matIds.length > 0 && !deletedTopicIds.includes(Number(topicId))) {
           promises.push(deleteMaterialMutation.mutateAsync({ unitId: unit.id, topicId, materialIds: matIds }))
         }
       })
@@ -129,7 +129,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
     return (
       <div className="border border-green-200 dark:border-green-900/60 bg-white dark:bg-zinc-900 rounded-xl overflow-hidden animate-fade-in shadow-sm my-3">
         {/* Editor header */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-3 sm:px-4 py-3 bg-green-50 dark:bg-green-950/30/40 border-b border-green-200 dark:border-green-900/60">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-3 sm:px-4 py-3 bg-green-50 dark:bg-green-950/40 border-b border-green-200 dark:border-green-900/60">
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <Layers size={14} className="text-green-500 shrink-0" />
             <input
@@ -165,7 +165,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
         </div>
 
         {unitError && (
-          <div className="px-4 py-2 bg-red-50 text-red-600 text-xs flex items-center gap-1 border-b border-red-100">
+          <div className="px-4 py-2 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-xs flex items-center gap-1 border-b border-red-100 dark:border-red-900/60">
             <AlertCircle size={12} /> {unitError}
           </div>
         )}
@@ -316,14 +316,14 @@ export default function ExistingUnitRow({ subjectId, unit }) {
           </button>
           <button
             onClick={handleEditClick}
-            className="p-1.5 text-zinc-400 hover:text-green-600 transition-colors rounded-lg hover:bg-green-50 sm:ml-1"
+            className="p-1.5 text-zinc-400 hover:text-green-600 transition-colors rounded-lg hover:bg-green-50 dark:hover:bg-green-950/30 sm:ml-1"
             title="Edit Unit"
           >
             <Edit2 size={14} className="shrink-0" />
           </button>
           <button
             onClick={handleUnitDelete}
-            className="p-1.5 text-zinc-400 hover:text-red-600 transition-colors rounded-lg hover:bg-red-50"
+            className="p-1.5 text-zinc-400 hover:text-red-600 transition-colors rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30"
             title="Delete Unit"
           >
             <Trash2 size={14} className="shrink-0" />
