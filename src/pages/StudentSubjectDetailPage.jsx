@@ -10,6 +10,7 @@ import { useStudentSubjectDetail, useTeacherProfile, useActiveHomeworkTopicIds, 
 import { getSyllabusUrl, removeYourEnrollment } from '../api/subjects'
 import { UnitAccordion } from '../components/CurriculumAccordion'
 import HomeworkTab from '../components/subject/HomeworkTab'
+import { getErrorMessage } from '../utils/error'
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 function formatDate(instant) {
@@ -45,6 +46,7 @@ export default function StudentSubjectDetailPage() {
   const { data: subject, isLoading, isError } = useStudentSubjectDetail(subjectId)
 
   const [showInfo, setShowInfo] = useState(false)
+  const [infoError, setInfoError] = useState('')
   const [isFetchingSyllabus, setIsFetchingSyllabus] = useState(false)
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false)
   const [isLeaving, setIsLeaving] = useState(false)
@@ -60,6 +62,7 @@ export default function StudentSubjectDetailPage() {
   }, [activeTab, hasHomeworkUpdate, subjectId, hwMaxCreatedAt, hwMaxUpdatedAt])
 
   const handleViewSyllabus = async () => {
+    setInfoError('')
     setIsFetchingSyllabus(true)
     try {
       const res = await getSyllabusUrl(subjectId)
@@ -71,15 +74,18 @@ export default function StudentSubjectDetailPage() {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+      } else {
+        setInfoError('Syllabus URL not found.')
       }
     } catch (err) {
-      console.error('Failed to load syllabus', err)
+      setInfoError(getErrorMessage(err, 'Failed to load syllabus.'))
     } finally {
       setIsFetchingSyllabus(false)
     }
   }
 
   const handleLeaveSubject = async () => {
+    setInfoError('')
     setIsLeaving(true)
     try {
       await removeYourEnrollment(subjectId)
@@ -87,7 +93,9 @@ export default function StudentSubjectDetailPage() {
       setShowInfo(false)
       navigate('/enrollments')
     } catch (err) {
-      console.error('Failed to leave subject', err)
+      setShowLeaveConfirm(false)
+      setInfoError(getErrorMessage(err, 'Failed to leave subject. Please try again.'))
+    } finally {
       setIsLeaving(false)
     }
   }
@@ -141,7 +149,8 @@ export default function StudentSubjectDetailPage() {
               </div>
               <div className="shrink-0 pt-1">
                 <button
-                  onClick={() => setShowInfo(true)}
+                  type="button"
+                  onClick={() => { setInfoError(''); setShowInfo(true) }}
                   className="p-2.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-[#222] border border-zinc-200 dark:border-zinc-800 rounded-xl transition-colors shadow-sm"
                   aria-label="Subject Information"
                 >
@@ -267,8 +276,14 @@ export default function StudentSubjectDetailPage() {
         )}
 
         {/* Modal for Subject Information (Syllabus & Teacher Profile) */}
-        <Modal isOpen={showInfo} onClose={() => setShowInfo(false)} title="Subject Information">
+        <Modal isOpen={showInfo} onClose={() => { setShowInfo(false); setInfoError('') }} title="Subject Information">
           <div className="pt-2 flex flex-col">
+            {infoError && (
+              <div className="flex items-center gap-2 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-3 py-2.5 text-xs text-red-700 dark:text-red-400 mb-3">
+                <AlertCircle size={14} className="shrink-0" />
+                <span>{infoError}</span>
+              </div>
+            )}
             {/* Instructor Section */}
             <div className="py-3 border-b border-zinc-100 dark:border-zinc-800">
               <h3 className="text-sm font-medium text-zinc-900 dark:text-white mb-3">Instructor</h3>

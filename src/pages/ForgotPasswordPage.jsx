@@ -40,29 +40,32 @@ export default function ForgotPasswordPage() {
 
           {/* Provider buttons */}
           <div className="flex flex-col gap-3">
-            <div
+            <button
+              type="button"
               onClick={() => handleProvider('google')}
-              className="flex items-center justify-center gap-3 border border-zinc-300 dark:border-zinc-800 rounded-lg px-4 py-2.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
+              className="w-full flex items-center justify-center gap-3 border border-zinc-300 dark:border-zinc-800 rounded-lg px-4 py-2.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
             >
               <GoogleIcon />
               <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
                 Continue with Google
               </span>
-            </div>
+            </button>
 
-            <div
+            <button
+              type="button"
               onClick={() => handleProvider('github')}
-              className="flex items-center justify-center gap-3 border border-zinc-300 dark:border-zinc-800 rounded-lg px-4 py-2.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
+              className="w-full flex items-center justify-center gap-3 border border-zinc-300 dark:border-zinc-800 rounded-lg px-4 py-2.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
             >
               <GitHubIcon />
               <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
                 Continue with GitHub
               </span>
-            </div>
+            </button>
           </div>
 
           <div className="mt-6 text-center">
             <button
+              type="button"
               onClick={() => navigate('/login')}
               className="text-xs text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
             >

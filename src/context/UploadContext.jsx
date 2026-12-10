@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 
 const UploadContext = createContext(null);
 
@@ -13,8 +13,36 @@ export const useUploads = () => {
 
 export const UploadProvider = ({ children }) => {
   const [uploads, setUploads] = useState({});
+  const cleanupTimersRef = useRef(new Map());
+
+  useEffect(() => {
+    const timers = cleanupTimersRef.current;
+    return () => {
+      timers.forEach((timerId) => clearTimeout(timerId));
+      timers.clear();
+    };
+  }, []);
+
+  const scheduleRemoval = useCallback((id, delayMs) => {
+    const existing = cleanupTimersRef.current.get(id);
+    if (existing) clearTimeout(existing);
+    const timerId = setTimeout(() => {
+      cleanupTimersRef.current.delete(id);
+      setUploads((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }, delayMs);
+    cleanupTimersRef.current.set(id, timerId);
+  }, []);
 
   const startUpload = useCallback((id, fileName) => {
+    const existing = cleanupTimersRef.current.get(id);
+    if (existing) {
+      clearTimeout(existing);
+      cleanupTimersRef.current.delete(id);
+    }
     setUploads((prev) => ({
       ...prev,
       [id]: { id, fileName, progress: 0, status: 'uploading', error: null },
@@ -39,14 +67,8 @@ export const UploadProvider = ({ children }) => {
         [id]: { ...prev[id], progress: 100, status: 'success' },
       };
     });
-    setTimeout(() => {
-      setUploads((prev) => {
-        const next = { ...prev };
-        delete next[id];
-        return next;
-      });
-    }, 4000);
-  }, []);
+    scheduleRemoval(id, 4000);
+  }, [scheduleRemoval]);
 
   const failUpload = useCallback((id, error) => {
     setUploads((prev) => {
@@ -56,14 +78,8 @@ export const UploadProvider = ({ children }) => {
         [id]: { ...prev[id], status: 'error', error },
       };
     });
-    setTimeout(() => {
-      setUploads((prev) => {
-        const next = { ...prev };
-        delete next[id];
-        return next;
-      });
-    }, 8000);
-  }, []);
+    scheduleRemoval(id, 8000);
+  }, [scheduleRemoval]);
 
   return (
     <UploadContext.Provider value={{ uploads, startUpload, updateProgress, completeUpload, failUpload }}>

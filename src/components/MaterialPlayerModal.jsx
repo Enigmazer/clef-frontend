@@ -259,8 +259,8 @@ export default function MaterialPlayerModal() {
           <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 min-w-0">
             {/* YouTube style dismiss to PIP on mobile! */}
             {!isFullscreen && (
-              <button onClick={(e) => { e.stopPropagation(); togglePip(); }} className="sm:hidden p-2 -ml-2 text-white hover:bg-white/20 rounded-full transition-colors" title="Miniplayer">
-                <ChevronDown size={24} />
+              <button type="button" onClick={(e) => { e.stopPropagation(); togglePip(); }} className="sm:hidden p-2 -ml-2 text-white hover:bg-white/20 rounded-full transition-colors" title="Miniplayer" aria-label="Switch to miniplayer">
+                <ChevronDown size={24} aria-hidden="true" />
               </button>
             )}
             <div className={`hidden sm:flex p-2 rounded-lg ${isVideo ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' : 'bg-violet-500 text-white shadow-lg shadow-violet-500/20'
@@ -273,18 +273,22 @@ export default function MaterialPlayerModal() {
           </div>
           <div className="pointer-events-auto flex items-center gap-2">
             <button
+              type="button"
               onClick={toggleFullscreen}
               className="p-2 hover:bg-white/20 rounded-full transition-colors text-white/90 hover:text-white"
               title="Fullscreen (F)"
+              aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
             >
-              {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
+              {isFullscreen ? <Minimize size={18} aria-hidden="true" /> : <Maximize size={18} aria-hidden="true" />}
             </button>
             <button
+              type="button"
               onClick={closePlayer}
               className="p-2 hover:bg-white/20 rounded-full transition-colors text-white/90 hover:text-white"
               title="Close (Esc)"
+              aria-label="Close player"
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -328,14 +332,14 @@ export default function MaterialPlayerModal() {
           <div className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-all duration-300 z-10 ${showControls ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
             {/* Mobile Playback Controls */}
             <div className="flex sm:hidden items-center gap-6 pointer-events-auto">
-              <button onClick={(e) => { e.stopPropagation(); handleSkip(-10); }} className="p-3 bg-black/40 backdrop-blur-md rounded-full text-white/90 hover:text-emerald-400 active:scale-90 transition-all border border-white/10">
-                <RotateCcw size={22} />
+              <button type="button" onClick={(e) => { e.stopPropagation(); handleSkip(-10); }} aria-label="Rewind 10 seconds" className="p-3 bg-black/40 backdrop-blur-md rounded-full text-white/90 hover:text-emerald-400 active:scale-90 transition-all border border-white/10">
+                <RotateCcw size={22} aria-hidden="true" />
               </button>
-              <button onClick={(e) => { e.stopPropagation(); togglePlay(); }} className="p-5 bg-black/50 backdrop-blur-md rounded-full text-white hover:text-emerald-400 active:scale-90 transition-all border border-white/20 shadow-2xl shadow-emerald-500/20">
-                {isPlaying ? <Pause size={36} fill="currentColor" /> : <Play size={36} fill="currentColor" className="ml-1" />}
+              <button type="button" onClick={(e) => { e.stopPropagation(); togglePlay(); }} aria-label={isPlaying ? 'Pause' : 'Play'} className="p-5 bg-black/50 backdrop-blur-md rounded-full text-white hover:text-emerald-400 active:scale-90 transition-all border border-white/20 shadow-2xl shadow-emerald-500/20">
+                {isPlaying ? <Pause size={36} fill="currentColor" aria-hidden="true" /> : <Play size={36} fill="currentColor" className="ml-1" aria-hidden="true" />}
               </button>
-              <button onClick={(e) => { e.stopPropagation(); handleSkip(10); }} className="p-3 bg-black/40 backdrop-blur-md rounded-full text-white/90 hover:text-emerald-400 active:scale-90 transition-all border border-white/10">
-                <RotateCw size={22} />
+              <button type="button" onClick={(e) => { e.stopPropagation(); handleSkip(10); }} aria-label="Forward 10 seconds" className="p-3 bg-black/40 backdrop-blur-md rounded-full text-white/90 hover:text-emerald-400 active:scale-90 transition-all border border-white/10">
+                <RotateCw size={22} aria-hidden="true" />
               </button>
             </div>
 
@@ -384,8 +388,8 @@ export default function MaterialPlayerModal() {
 
               {/* Mobile PIP Button explicitly next to seek bar! */}
               {!isFullscreen && (
-                <button onClick={(e) => { e.stopPropagation(); togglePip(); }} className="text-white/90 hover:text-white transition-colors p-1" title="Mini player">
-                  <Monitor size={18} />
+                <button type="button" onClick={(e) => { e.stopPropagation(); togglePip(); }} className="text-white/90 hover:text-white transition-colors p-1" title="Mini player" aria-label="Switch to mini player">
+                  <Monitor size={18} aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -395,8 +399,8 @@ export default function MaterialPlayerModal() {
             {/* Left side: Volume (PC only) */}
             <div className="flex items-center w-1/3 justify-start">
               <div className="hidden sm:flex items-center gap-3 group/volume bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl transition-all border border-white/5 shadow-inner">
-                <button onClick={toggleMute} className="text-white/80 hover:text-white transition-colors">
-                  {isMuted || volume === 0 ? <VolumeX size={18} /> : <Volume2 size={18} />}
+                <button type="button" onClick={toggleMute} aria-label={isMuted || volume === 0 ? 'Unmute' : 'Mute'} className="text-white/80 hover:text-white transition-colors">
+                  {isMuted || volume === 0 ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
                 </button>
                 <input
                   type="range" min="0" max="1" step="0.01"
@@ -409,19 +413,21 @@ export default function MaterialPlayerModal() {
 
             {/* Center: Playback Controls (PC Only) */}
             <div className="flex items-center justify-center gap-6 sm:gap-8 w-1/3">
-              <button onClick={() => handleSkip(-10)} className="text-white/70 hover:text-white transition-colors" title="Back 10s (←)">
-                <RotateCcw size={22} className="w-6 h-6" />
+              <button type="button" onClick={() => handleSkip(-10)} className="text-white/70 hover:text-white transition-colors" title="Back 10s (←)" aria-label="Rewind 10 seconds">
+                <RotateCcw size={22} className="w-6 h-6" aria-hidden="true" />
               </button>
               
               <button 
+                type="button"
                 onClick={togglePlay} 
+                aria-label={isPlaying ? 'Pause' : 'Play'}
                 className="p-2 bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-400 hover:text-emerald-300 rounded-full transition-all shadow-lg shadow-emerald-500/10"
               >
-                {isPlaying ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" />}
+                {isPlaying ? <Pause size={28} fill="currentColor" aria-hidden="true" /> : <Play size={28} fill="currentColor" aria-hidden="true" />}
               </button>
 
-              <button onClick={() => handleSkip(10)} className="text-white/70 hover:text-white transition-colors" title="Forward 10s (→)">
-                <RotateCw size={22} className="w-6 h-6" />
+              <button type="button" onClick={() => handleSkip(10)} className="text-white/70 hover:text-white transition-colors" title="Forward 10s (→)" aria-label="Forward 10 seconds">
+                <RotateCw size={22} className="w-6 h-6" aria-hidden="true" />
               </button>
             </div>
 
@@ -443,8 +449,8 @@ export default function MaterialPlayerModal() {
 
               {/* Mini-player button */}
               {!isFullscreen && (
-                <button onClick={togglePip} className="text-white/80 hover:text-white transition-colors" title="Mini player (I)">
-                  <Monitor size={20} />
+                <button type="button" onClick={togglePip} className="text-white/80 hover:text-white transition-colors" title="Mini player (I)" aria-label="Switch to mini player">
+                  <Monitor size={20} aria-hidden="true" />
                 </button>
               )}
             </div>

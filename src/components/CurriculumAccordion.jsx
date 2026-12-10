@@ -41,10 +41,13 @@ function TopicRow({ topic, isCurrent, isNext, isDone, isInHomework, subjectId, u
               {/* Teacher-only: Mobile Left-side Checkbox Toggle */}
               {isTeacher && !isArchived && (
                 <button
+                  type="button"
                   onClick={e => { e.stopPropagation(); onToggleComplete(unitId, topic.id) }}
+                  aria-label={isDone ? `Mark "${topic.title}" incomplete` : `Mark "${topic.title}" complete`}
+                  aria-pressed={isDone}
                   className="sm:hidden mt-[3px] shrink-0 text-zinc-400 dark:text-zinc-500 hover:text-green-500 transition-colors"
                 >
-                  {isDone ? <CheckSquare size={16} className="text-green-600 dark:text-green-400" /> : <Square size={16} />}
+                  {isDone ? <CheckSquare size={16} className="text-green-600 dark:text-green-400" aria-hidden="true" /> : <Square size={16} aria-hidden="true" />}
                 </button>
               )}
               <span className={`text-sm ${
@@ -62,6 +65,7 @@ function TopicRow({ topic, isCurrent, isNext, isDone, isInHomework, subjectId, u
               {isTeacher && !isArchived && (
                 <div className="hidden sm:flex opacity-0 group-hover/row:opacity-100 transition-opacity items-center pr-3 border-r border-zinc-200 dark:border-[#333]">
                   <button
+                    type="button"
                     onClick={e => { e.stopPropagation(); onToggleComplete(unitId, topic.id) }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                       isDone
@@ -143,7 +147,9 @@ export function UnitAccordion({ unit, currentTopicId, nextTopicId, homeworkTopic
   return (
     <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden mb-3 last:mb-0">
       <button
+        type="button"
         onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
         className="w-full flex items-center justify-between px-4 py-3.5 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors outline-none text-left"
       >
         <div className="flex items-center gap-3 flex-1 min-w-0 pr-4">

@@ -266,7 +266,7 @@ export default function SubjectDetailPage() {
               <div className="flex items-center gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-4 py-3 text-sm text-red-700 dark:text-red-400 animate-slide-up">
                 <AlertCircle size={15} className="shrink-0" />
                 <span className="flex-1">{actionError}</span>
-                <button onClick={() => setActionError('')}><X size={13} className="opacity-50 hover:opacity-100" /></button>
+                <button type="button" onClick={() => setActionError('')} aria-label="Dismiss error"><X size={13} className="opacity-50 hover:opacity-100" aria-hidden="true" /></button>
               </div>
             )}
 
@@ -319,10 +319,12 @@ export default function SubjectDetailPage() {
 
                 <div className="shrink-0">
                   <button
+                    type="button"
                     onClick={() => setShowSettings(true)}
+                    aria-label="Subject settings"
                     className="p-2.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-[#222] border border-zinc-200 dark:border-zinc-800 rounded-xl transition-colors shadow-sm"
                   >
-                    <Settings size={18} />
+                    <Settings size={18} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -607,8 +609,8 @@ export default function SubjectDetailPage() {
                             >
                               {isFetchingSyllabus ? 'Opening...' : 'View Syllabus PDF'}
                             </button>
-                            <button onClick={handleDeleteSyllabus} disabled={deleteSyllabusMutation.isPending} className="text-red-500 hover:text-red-700 p-1 rounded-md transition-colors disabled:opacity-50" title="Delete Syllabus">
-                              <Trash2 size={13} />
+                            <button type="button" onClick={handleDeleteSyllabus} disabled={deleteSyllabusMutation.isPending} className="text-red-500 hover:text-red-700 p-1 rounded-md transition-colors disabled:opacity-50" title="Delete Syllabus" aria-label="Delete syllabus">
+                              <Trash2 size={13} aria-hidden="true" />
                             </button>
                           </>
                         ) : (

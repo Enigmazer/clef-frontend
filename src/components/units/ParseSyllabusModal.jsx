@@ -1,6 +1,7 @@
 ﻿import { useState, useRef, useEffect, useCallback, startTransition } from 'react'
 import { AlertCircle, X, Sparkles, FileText, Upload, ChevronRight as ChevronRightIcon, Shield } from 'lucide-react'
 import { useUploadSyllabus, useParseSyllabus } from '../../hooks/useSubjects'
+import { getErrorMessage } from '../../utils/error'
 
 // Stages: 'choose' | 'uploading' | 'parsing'
 export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed }) {
@@ -55,7 +56,7 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
       onParsed(drafts)
       onClose()
     } catch (err) {
-      setParseError(err?.response?.data?.message ?? 'Failed to parse the syllabus. Please try again.')
+      setParseError(getErrorMessage(err, 'Failed to parse the syllabus. Please try again.'))
       setStage(canGoToChoose ? 'choose' : 'uploading')
     }
   }, [parseMutation, canGoToChoose, onParsed, onClose])
@@ -76,7 +77,7 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
       setCanGoToChoose(true)
       setStage('choose')
     } catch (err) {
-      setParseError(err?.response?.data?.message ?? 'Upload failed. Please try again.')
+      setParseError(getErrorMessage(err, 'Upload failed. Please try again.'))
     }
     if (fileInputRef.current) fileInputRef.current.value = null
   }, [uploadSyllabusMutation])
@@ -121,10 +122,12 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
           </div>
           {!isBlocked && (
             <button
+              type="button"
               onClick={safeClose}
+              aria-label="Close modal"
               className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 p-1.5 rounded-full"
             >
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -136,7 +139,7 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
             <div className="flex items-start gap-2.5 bg-red-50 dark:bg-red-950/30 border-b border-red-200 dark:border-red-900/50 px-5 py-3 text-sm text-red-700 dark:text-red-400">
               <AlertCircle size={15} className="shrink-0 mt-0.5" />
               <span className="flex-1">{parseError}</span>
-              <button onClick={() => setParseError('')}><X size={13} className="opacity-50 hover:opacity-100" /></button>
+              <button type="button" onClick={() => setParseError('')} aria-label="Dismiss error"><X size={13} className="opacity-50 hover:opacity-100" aria-hidden="true" /></button>
             </div>
           )}
 
@@ -200,9 +203,10 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
                 </div>
               ) : (
                 <div className="py-4">
-                  <div
+                  <button
+                    type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-zinc-300 dark:border-[#333] hover:border-green-400 dark:hover:border-green-600 rounded-xl p-8 text-center cursor-pointer transition-colors group"
+                    className="w-full border-2 border-dashed border-zinc-300 dark:border-[#333] hover:border-green-400 dark:hover:border-green-600 rounded-xl p-8 text-center cursor-pointer transition-colors group"
                   >
                     <div className="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 group-hover:bg-green-100 dark:group-hover:bg-green-900/30 rounded-xl flex items-center justify-center mx-auto mb-3 transition-colors">
                       <Upload size={20} className="text-zinc-400 group-hover:text-green-500 transition-colors" />
@@ -211,7 +215,7 @@ export default function ParseSyllabusModal({ isOpen, onClose, subject, onParsed 
                       Click to select a PDF
                     </p>
                     <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">Maximum 2MB</p>
-                  </div>
+                  </button>
                   {canGoToChoose && (
                     <button
                       onClick={() => setStage('choose')}

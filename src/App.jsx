@@ -41,7 +41,12 @@ const PersistentAudio = lazyWithRetry(() => import('./components/PersistentAudio
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      retry: false,
+      retry: (failureCount, error) => {
+        const status = error?.response?.status
+        // Do not retry client/auth/not-found errors (4xx); retry transient network/5xx errors once
+        if (status && status >= 400 && status < 500) return false
+        return failureCount < 1
+      },
       // Treat cached data as fresh for 30 s — avoids redundant refetches
       // every time the user navigates between pages (default is 0).
       staleTime: 30_000,

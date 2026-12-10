@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useNavigate, Navigate } from 'react-router-dom'
-import { Plus, Users, ChevronRight } from 'lucide-react'
+import { Plus, Users, ChevronRight, AlertCircle } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import { useAuth } from '../context/AuthContext'
 import { useTeacherSubjects, useStudentSubjects } from '../hooks/useSubjects'
@@ -14,20 +14,24 @@ function getGreeting() {
 
 export default function DashboardPage() {
   const { user } = useAuth()
-  const navigate = useNavigate()
-  const firstName = user?.fullName?.split(' ')[0] ?? ''
 
-  // All hooks before conditional returns
-  const { data: teaching = [], isLoading: teachingLoading } = useTeacherSubjects()
-  const { data: enrolled = [], isLoading: enrolledLoading } = useStudentSubjects()
-
-  // Redirect single-role users
+  // Redirect single-role users before mounting dashboard queries
   if (user?.hideTeacherSection) return <Navigate to="/enrollments" replace />
   if (user?.hideStudentSection) return <Navigate to="/subjects" replace />
 
-  const isLoading = teachingLoading || enrolledLoading
+  return <DashboardContent user={user} />
+}
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
+function DashboardContent({ user }) {
+  const navigate = useNavigate()
+  const firstName = user?.fullName?.split(' ')[0] ?? ''
+
+  const { data: teaching = [], isLoading: teachingLoading, isError: teachingError } = useTeacherSubjects()
+  const { data: enrolled = [], isLoading: enrolledLoading, isError: enrolledError } = useStudentSubjects()
+
+  const isLoading = teachingLoading || enrolledLoading
+  const hasError = teachingError || enrolledError
+
   const recentSubjects = useMemo(() => {
     if (teachingLoading || enrolledLoading) return []
     const all = [
@@ -75,6 +79,13 @@ export default function DashboardPage() {
             </button>
           </div>
         </div>
+
+        {hasError && (
+          <div className="flex items-center gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-4 py-3 text-sm text-red-700 dark:text-red-400 mb-8">
+            <AlertCircle size={15} className="shrink-0" />
+            Some dashboard data failed to load. Please refresh to try again.
+          </div>
+        )}
 
         {/* ── Stats ─────────────────────────────────────── */}
         <div className="grid grid-cols-2 gap-4 mb-8">

@@ -17,8 +17,9 @@ import {
   useSortable,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { GripVertical, Save, X, BookOpen, Layers } from 'lucide-react'
+import { GripVertical, Save, BookOpen, Layers } from 'lucide-react'
 import { useReorderUnits } from '../../hooks/useUnits'
+import { getErrorMessage } from '../../utils/error'
 
 // Sortable Item Component for Topics
 function SortableTopicItem({ topic, unitId }) {
@@ -241,7 +242,7 @@ export default function ReorderUnitsView({ subject, onCancel, onSuccess }) {
       await reorder(changedUnits)
       onSuccess?.()
     } catch (err) {
-      setError(err?.response?.data?.message || 'Failed to save new order.')
+      setError(getErrorMessage(err, 'Failed to save new order.'))
     }
   }
 

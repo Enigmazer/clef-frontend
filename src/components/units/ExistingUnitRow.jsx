@@ -4,6 +4,8 @@ import {
 } from 'lucide-react'
 import { useUpdateUnit, useDeleteUnit } from '../../hooks/useUnits'
 import { useUpdateTopics, useDeleteTopics, useDeleteTopicMaterials, useUploadTopicMaterial } from '../../hooks/useTopics'
+import { getErrorMessage } from '../../utils/error'
+import { nextDraftKey } from './DefaultUnitsBuilder'
 import TopicMaterialPill from '../TopicMaterialPill'
 import ConfirmModal from '../ConfirmModal'
 import UploadContentModal from './UploadContentModal'
@@ -28,6 +30,8 @@ export default function ExistingUnitRow({ subjectId, unit }) {
   const [oldTopics, setOldTopics] = useState([])
   const [newTopics, setNewTopics] = useState([])
   const [unitError, setUnitError] = useState('')
+  const [deleteError, setDeleteError] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
 
   // Confirm states
   const [confirmUnitDeleteOpen, setConfirmUnitDeleteOpen] = useState(false)
@@ -46,15 +50,18 @@ export default function ExistingUnitRow({ subjectId, unit }) {
 
   const handleUnitDelete = async (e) => {
     e.stopPropagation()
+    setDeleteError('')
     setConfirmUnitDeleteOpen(true)
   }
 
   const confirmUnitDeletion = async () => {
+    setDeleteError('')
     try {
       await deleteUnit(unit.id)
       setConfirmUnitDeleteOpen(false)
     } catch (err) {
-      console.error(err)
+      setConfirmUnitDeleteOpen(false)
+      setDeleteError(getErrorMessage(err, 'Failed to delete unit.'))
     }
   }
 
@@ -89,39 +96,45 @@ export default function ExistingUnitRow({ subjectId, unit }) {
 
     try {
       setUnitError('')
-      const promises = []
+      setIsSaving(true)
 
       if (changedOldTopics.length > 0) {
-        promises.push(updateTopics({ unitId: unit.id, topics: changedOldTopics }))
+        await updateTopics({ unitId: unit.id, topics: changedOldTopics })
       }
 
       if (deletedTopicIds.length > 0) {
-        promises.push(deleteTopics({ unitId: unit.id, topicIds: deletedTopicIds }))
+        await deleteTopics({ unitId: unit.id, topicIds: deletedTopicIds })
       }
 
-      // Add material deletions (skipping topics that are already entirely deleted)
+      // Material deletions (skipping topics that are already entirely deleted)
+      const materialDeletions = []
       Object.entries(selectedMaterials).forEach(([topicId, matIds]) => {
         if (matIds.length > 0 && !deletedTopicIds.includes(Number(topicId))) {
-          promises.push(deleteMaterialMutation.mutateAsync({ unitId: unit.id, topicId, materialIds: matIds }))
+          materialDeletions.push(deleteMaterialMutation.mutateAsync({ unitId: unit.id, topicId, materialIds: matIds }))
         }
       })
+      if (materialDeletions.length > 0) {
+        await Promise.all(materialDeletions)
+        setSelectedMaterials({})
+      }
 
-      promises.push(updateUnit({
+      await updateUnit({
         unitId: unit.id,
         data: {
           title: editTitle.trim() !== unit.title.trim() ? editTitle.trim() : null,
           topics: cleanNewTopics.map(t => ({ title: t.title.trim() }))
         }
-      }))
-
-      await Promise.all(promises)
+      })
 
       setIsConfirmingSaveDeletions(false)
       setSelectedMaterials({})
       setIsEditing(false)
       setNewTopics([])
     } catch (err) {
-      setUnitError(err?.response?.data?.message || 'Failed to update unit.')
+      setIsConfirmingSaveDeletions(false)
+      setUnitError(getErrorMessage(err, 'Failed to update unit.'))
+    } finally {
+      setIsSaving(false)
     }
   }
 
@@ -154,12 +167,13 @@ export default function ExistingUnitRow({ subjectId, unit }) {
               Cancel
             </button>
             <button
+              type="button"
               onClick={handleUnitSave}
-              disabled={isUpdating}
+              disabled={isSaving || isUpdating}
               className="bg-green-500 hover:bg-green-600 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Save size={12} />
-              {isUpdating ? 'Saving…' : 'Save'}
+              <Save size={12} aria-hidden="true" />
+              {isSaving || isUpdating ? 'Saving…' : 'Save'}
             </button>
           </div>
         </div>
@@ -180,14 +194,14 @@ export default function ExistingUnitRow({ subjectId, unit }) {
                   type="text"
                   value={t.title}
                   onChange={(e) => {
-                    const arr = [...oldTopics]
-                    arr[idx].title = e.target.value
-                    setOldTopics(arr)
+                    const val = e.target.value
+                    setOldTopics(prev => prev.map((item, i) => i === idx ? { ...item, title: val } : item))
                   }}
                   placeholder="Topic title"
                   className="flex-1 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-[#333] focus:border-green-200 dark:focus:border-green-800 rounded-lg px-3 py-1.5 text-sm text-zinc-700 dark:text-zinc-300 outline-none focus:ring-2 focus:ring-green-500 transition-shadow"
                 />
                 <button
+                  type="button"
                   onClick={() => {
                     const original = unit.topics.find(ut => ut.id === t.id);
                     if (original && original.topicMaterials && original.topicMaterials.length > 0) {
@@ -196,9 +210,10 @@ export default function ExistingUnitRow({ subjectId, unit }) {
                       setOldTopics(oldTopics.filter((_, i) => i !== idx));
                     }
                   }}
+                  aria-label={`Remove topic ${t.title || idx + 1}`}
                   className="text-zinc-400 hover:text-red-500 transition-colors"
                 >
-                  <X size={14} />
+                  <X size={14} aria-hidden="true" />
                 </button>
               </div>
 
@@ -234,30 +249,32 @@ export default function ExistingUnitRow({ subjectId, unit }) {
 
           {/* New Topics (Editable) */}
           {newTopics.map((nt, idx) => (
-            <div key={idx} className="flex items-center gap-2 animate-fade-in">
+            <div key={nt._key ?? idx} className="flex items-center gap-2 animate-fade-in">
               <BookOpen size={12} className="text-green-500 shrink-0 ml-4" />
               <input
                 type="text"
                 value={nt.title}
                 onChange={(e) => {
-                  const arr = [...newTopics]
-                  arr[idx].title = e.target.value
-                  setNewTopics(arr)
+                  const val = e.target.value
+                  setNewTopics(prev => prev.map((item, i) => i === idx ? { ...item, title: val } : item))
                 }}
                 placeholder="New topic title"
                 className="flex-1 bg-white dark:bg-zinc-950 border border-green-200 dark:border-green-900/60 rounded-lg px-3 py-1.5 text-sm text-zinc-900 dark:text-white outline-none focus:ring-2 focus:ring-green-500"
               />
               <button
+                type="button"
                 onClick={() => setNewTopics(newTopics.filter((_, i) => i !== idx))}
+                aria-label={`Remove new topic ${nt.title || idx + 1}`}
                 className="text-zinc-400 hover:text-red-500 transition-colors"
               >
-                <X size={14} />
+                <X size={14} aria-hidden="true" />
               </button>
             </div>
           ))}
 
           <button
-            onClick={() => setNewTopics([...newTopics, { title: '' }])}
+            type="button"
+            onClick={() => setNewTopics(prev => [...prev, { _key: nextDraftKey('new-topic'), title: '' }])}
             className="ml-10 text-xs text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 font-medium transition-colors flex items-center gap-1 py-1 mt-1"
           >
             <Plus size={11} />
@@ -272,7 +289,7 @@ export default function ExistingUnitRow({ subjectId, unit }) {
           title="Save with Deletions"
           message={`You have selected ${materialsToDeleteCount} material(s) for deletion. Saving now will permanently remove them. Are you sure?`}
           confirmText="Save & Delete"
-          loading={isUpdating || deleteMaterialMutation.isPending}
+          loading={isSaving || isUpdating || deleteMaterialMutation.isPending}
         />
 
         <ConfirmModal
@@ -294,7 +311,9 @@ export default function ExistingUnitRow({ subjectId, unit }) {
     <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden group">
       <div className="w-full flex items-stretch justify-between bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
         <button
+          type="button"
           onClick={() => setOpen(o => !o)}
+          aria-expanded={open}
           className="flex-1 flex items-center gap-3 px-3 sm:px-4 py-3.5 text-left outline-none min-w-0"
         >
           <Layers size={15} className="text-green-500 shrink-0" />
@@ -307,32 +326,52 @@ export default function ExistingUnitRow({ subjectId, unit }) {
         </button>
         <div className="flex items-center gap-1 sm:gap-2 pr-3 sm:pr-4 py-3.5 pl-1 shrink-0">
           <button
+            type="button"
             onClick={(e) => { e.stopPropagation(); setUploadModalOpen(true); }}
             className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-semibold shadow-sm transition-colors"
             title="Add Content"
+            aria-label={`Add content to ${unit.title}`}
           >
-            <Plus size={13} className="shrink-0" />
+            <Plus size={13} className="shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Add Content</span>
           </button>
           <button
+            type="button"
             onClick={handleEditClick}
             className="p-1.5 text-zinc-400 hover:text-green-600 transition-colors rounded-lg hover:bg-green-50 dark:hover:bg-green-950/30 sm:ml-1"
             title="Edit Unit"
+            aria-label={`Edit ${unit.title}`}
           >
-            <Edit2 size={14} className="shrink-0" />
+            <Edit2 size={14} className="shrink-0" aria-hidden="true" />
           </button>
           <button
+            type="button"
             onClick={handleUnitDelete}
             className="p-1.5 text-zinc-400 hover:text-red-600 transition-colors rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30"
             title="Delete Unit"
+            aria-label={`Delete ${unit.title}`}
           >
-            <Trash2 size={14} className="shrink-0" />
+            <Trash2 size={14} className="shrink-0" aria-hidden="true" />
           </button>
-          <button onClick={() => setOpen(o => !o)} className="sm:ml-1 p-1 outline-none text-zinc-400">
-            {open ? <ChevronDown size={15} className="shrink-0" /> : <ChevronRight size={15} className="shrink-0" />}
+          <button
+            type="button"
+            onClick={() => setOpen(o => !o)}
+            aria-label={open ? `Collapse ${unit.title}` : `Expand ${unit.title}`}
+            aria-expanded={open}
+            className="sm:ml-1 p-1 outline-none text-zinc-400"
+          >
+            {open ? <ChevronDown size={15} className="shrink-0" aria-hidden="true" /> : <ChevronRight size={15} className="shrink-0" aria-hidden="true" />}
           </button>
         </div>
       </div>
+      {deleteError && (
+        <div className="px-4 py-2 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-xs flex items-center justify-between gap-2 border-t border-red-100 dark:border-red-900/60">
+          <span className="flex items-center gap-1.5"><AlertCircle size={12} /> {deleteError}</span>
+          <button type="button" onClick={() => setDeleteError('')} aria-label="Dismiss error" className="opacity-60 hover:opacity-100">
+            <X size={12} aria-hidden="true" />
+          </button>
+        </div>
+      )}
       {open && (
         <div className="divide-y divide-zinc-100 dark:divide-[#2a2a2a] bg-zinc-50 dark:bg-zinc-950 animate-fade-in">
           {unit.topics.length === 0 && (

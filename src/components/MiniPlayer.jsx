@@ -112,25 +112,31 @@ export default function MiniPlayer() {
         {/* Centre buttons */}
         <div className="flex items-center justify-center gap-3">
           <button
+            type="button"
             onClick={(e) => { e.stopPropagation(); togglePlay(); }}
             className="p-2 bg-white/20 hover:bg-white/40 rounded-full text-white transition-colors"
             title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
+            aria-label={isPlaying ? 'Pause' : 'Play'}
           >
-            {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+            {isPlaying ? <Pause size={18} fill="currentColor" aria-hidden="true" /> : <Play size={18} fill="currentColor" aria-hidden="true" />}
           </button>
           <button
+            type="button"
             onClick={(e) => { e.stopPropagation(); toggleMode('modal', mediaRef.current?.currentTime); }}
             className="p-2 bg-white/20 hover:bg-white/40 rounded-full text-white transition-colors"
             title="Restore full player (I)"
+            aria-label="Restore full player"
           >
-            <Maximize2 size={18} />
+            <Maximize2 size={18} aria-hidden="true" />
           </button>
           <button
+            type="button"
             onClick={(e) => { e.stopPropagation(); closePlayer(); }}
             className="p-2 bg-red-500/30 hover:bg-red-500/60 rounded-full text-white transition-colors"
             title="Close"
+            aria-label="Close mini player"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 

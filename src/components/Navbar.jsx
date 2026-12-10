@@ -47,10 +47,13 @@ export default function Navbar() {
         <div className="flex items-center gap-3 sm:gap-6">
           {visibleLinks.length > 0 && (
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
               className="sm:hidden p-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white rounded-full transition-colors"
             >
-              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              {isMobileMenuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             </button>
           )}
           <Link to="/dashboard" className="shrink-0" onClick={() => setIsMobileMenuOpen(false)}>
@@ -86,12 +89,13 @@ export default function Navbar() {
               {user?.fullName}
             </span>
           </Link>
-          <div
+          <button
+            type="button"
             onClick={() => { setIsMobileMenuOpen(false); logout() }}
             className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer px-3 py-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800/50 transition-colors"
           >
             Sign out
-          </div>
+          </button>
         </div>
       </nav>
 

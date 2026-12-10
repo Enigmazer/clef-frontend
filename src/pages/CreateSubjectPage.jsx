@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import { useCreateSubject } from '../hooks/useSubjects'
+import { getErrorMessage } from '../utils/error'
 
 export default function CreateSubjectPage() {
   const navigate = useNavigate()
@@ -34,7 +35,7 @@ export default function CreateSubjectPage() {
       {
         onSuccess: (data) => navigate(`/subjects/${data.id}`),
         onError: (err) => {
-          setServerError(err.response?.data?.message ?? 'Something went wrong. Please try again.')
+          setServerError(getErrorMessage(err, 'Something went wrong. Please try again.'))
         },
       }
     )
@@ -45,13 +46,14 @@ export default function CreateSubjectPage() {
       <Navbar />
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
         <div className="mb-6">
-          <div
+          <button
+            type="button"
             onClick={() => navigate(-1)}
             className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer mb-4 inline-flex items-center gap-1 transition-colors"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={16} aria-hidden="true" />
             Back
-          </div>
+          </button>
           <h1 className="text-2xl font-semibold text-zinc-900 dark:text-white">Create a subject</h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
             A join code will be generated automatically.
@@ -97,18 +99,21 @@ export default function CreateSubjectPage() {
           </div>
 
           <div className="flex gap-3 pt-1">
-            <div
+            <button
+              type="button"
               onClick={() => navigate(-1)}
               className="flex-1 text-center border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-lg px-4 py-2.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
             >
               Cancel
-            </div>
-            <div
+            </button>
+            <button
+              type="button"
               onClick={handleSubmit}
-              className={`flex-1 text-center bg-green-500 text-white text-sm font-medium rounded-lg px-4 py-2.5 cursor-pointer hover:bg-green-600 transition-colors ${isPending ? 'opacity-60 pointer-events-none' : ''}`}
+              disabled={isPending}
+              className="flex-1 text-center bg-green-500 text-white text-sm font-medium rounded-lg px-4 py-2.5 cursor-pointer hover:bg-green-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isPending ? 'Creating…' : 'Create subject'}
-            </div>
+            </button>
           </div>
         </div>
       </div>

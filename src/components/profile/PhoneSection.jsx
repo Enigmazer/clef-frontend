@@ -6,7 +6,6 @@ import { useAuth } from '../../context/AuthContext'
 import { usePhonesQuery, useProfileMutations } from '../../hooks/useProfile'
 import { Card, SectionTitle, StatusBanner } from './ProfileUI'
 import { formatDate, getErrorMessage } from './helpers'
-import SettingRow from '../subject/SettingRow'
 
 const COUNTRIES = [
   { code: 'US', dial: '+1', name: 'United States', flag: '🇺🇸' },
@@ -44,7 +43,7 @@ const COUNTRIES = [
 
 export default function PhoneSection({ onNavigateToSecurity }) {
   const { user } = useAuth()
-  const { data: phonesData, isLoading: loading } = usePhonesQuery()
+  const { data: phonesData, isLoading: loading, isError, refetch } = usePhonesQuery()
   const phones = Array.isArray(phonesData) ? phonesData : []
   const mutations = useProfileMutations()
 
@@ -114,7 +113,7 @@ export default function PhoneSection({ onNavigateToSecurity }) {
 
   const handleDelete = async (phoneNumber) => {
     const phoneObj = phones.find(p => p.phoneNumber === phoneNumber)
-    const isThisPrimary = phoneObj?.primary === true || phoneObj?.isPrimary === true
+    const isThisPrimary = Boolean(phoneObj?.isPrimary)
     if (is2faEnabled && isThisPrimary) {
       setW({ tfaGuardModal: true })
       return
@@ -175,13 +174,23 @@ export default function PhoneSection({ onNavigateToSecurity }) {
           <div className="h-10 flex items-center">
             <div className="w-4 h-4 border-2 border-green-500 border-t-transparent rounded-full animate-spin" />
           </div>
+        ) : isError ? (
+          <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl p-4 flex flex-col items-center justify-center gap-3">
+            <p className="text-sm text-red-700 dark:text-red-400">Failed to load phone numbers.</p>
+            <button
+              onClick={() => refetch()}
+              className="text-xs font-medium px-4 py-2 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-900/60 rounded-lg transition-colors"
+            >
+              Retry
+            </button>
+          </div>
         ) : (
           <div className="space-y-2">
             {phones.length === 0 && (
               <p className="text-sm text-zinc-400 dark:text-zinc-500 py-2">No phone numbers added yet.</p>
             )}
             {phones.map((p) => {
-              const isThisPrimary = p.isPrimary === true || p.primary === true
+              const isThisPrimary = Boolean(p.isPrimary)
               return (
                 <div
                   key={p.id}
@@ -197,17 +206,21 @@ export default function PhoneSection({ onNavigateToSecurity }) {
                   <div className="flex items-center gap-2">
                     {!isThisPrimary && phones.length > 1 && (
                       <button
-                        onClick={() => handleSetPrimary(p.phoneNumber)}
-                        className="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                        type="button"
+                        onClick={handleSetPrimary}
+                        disabled={mutations.setPrimaryPhone.isPending}
+                        className="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       >
-                        Make Primary
+                        {mutations.setPrimaryPhone.isPending ? 'Updating…' : 'Make Primary'}
                       </button>
                     )}
                     <button
+                      type="button"
                       onClick={() => handleDelete(p.phoneNumber)}
                       disabled={wizard.deleting === p.phoneNumber}
                       className="text-zinc-400 hover:text-red-500 dark:hover:text-red-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-100 dark:hover:border-red-900/50"
                       title="Remove"
+                      aria-label={`Remove ${p.phoneNumber}`}
                     >
                       {wizard.deleting === p.phoneNumber
                         ? <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />

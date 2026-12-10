@@ -1,22 +1,25 @@
 ﻿import { useState } from 'react'
-import { Users, UserMinus } from 'lucide-react'
+import { Users, UserMinus, AlertCircle, X } from 'lucide-react'
 import { useEnrolledStudents, useRemoveEnrollment } from '../../hooks/useSubjects'
 import ConfirmModal from '../ConfirmModal'
-import { formatDate } from './helpers'
+import { formatDate, getErrorMsg } from './helpers'
 
 export default function EnrolledStudentsTab({ subjectId }) {
-  const { data: students = [], isLoading } = useEnrolledStudents(subjectId)
+  const { data: students = [], isLoading, isError } = useEnrolledStudents(subjectId)
   const removeMutation = useRemoveEnrollment(subjectId)
 
   const [studentToRemove, setStudentToRemove] = useState(null)
+  const [removeError, setRemoveError] = useState('')
 
   const handleConfirmRemove = async () => {
     if (!studentToRemove) return
+    setRemoveError('')
     try {
       await removeMutation.mutateAsync(studentToRemove.id)
       setStudentToRemove(null)
     } catch (err) {
-      console.error(err)
+      setStudentToRemove(null)
+      setRemoveError(getErrorMsg(err))
     }
   }
 
@@ -25,15 +28,30 @@ export default function EnrolledStudentsTab({ subjectId }) {
       <div className="flex sm:items-center justify-between mb-4 flex-col sm:flex-row gap-3">
         <h2 className="text-lg font-bold text-zinc-900 dark:text-white hidden md:block">Enrolled Students</h2>
         <div className="text-sm text-zinc-500 dark:text-zinc-400 font-medium ml-auto">
-          {isLoading ? 'Loading...' : `${students.length} student${students.length === 1 ? '' : 's'} enrolled`}
+          {isLoading ? 'Loading...' : isError ? '' : `${students.length} student${students.length === 1 ? '' : 's'} enrolled`}
         </div>
       </div>
+
+      {removeError && (
+        <div className="flex items-center gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-4 py-3 text-sm text-red-700 dark:text-red-400 mb-4">
+          <AlertCircle size={15} className="shrink-0" />
+          <span className="flex-1">{removeError}</span>
+          <button type="button" onClick={() => setRemoveError('')} aria-label="Dismiss error" className="opacity-60 hover:opacity-100">
+            <X size={14} aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {isLoading ? (
         <div className="space-y-3 animate-pulse">
           <div className="h-16 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl" />
           <div className="h-16 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl" />
           <div className="h-16 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl" />
+        </div>
+      ) : isError ? (
+        <div className="flex items-center gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-4 py-3 text-sm text-red-700 dark:text-red-400">
+          <AlertCircle size={15} className="shrink-0" />
+          Failed to load enrolled students. Please refresh and try again.
         </div>
       ) : students.length === 0 ? (
         <div className="bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl px-6 py-10 text-center">

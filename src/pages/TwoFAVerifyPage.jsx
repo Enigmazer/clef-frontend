@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import Logo from '../components/Logo'
 import ThemeToggle from '../components/ThemeToggle'
 import { ShieldCheck, Phone } from 'lucide-react'
+import { getErrorMessage } from '../utils/error'
 
 export default function TwoFAVerifyPage() {
   const { onLoginSuccess } = useAuth()
@@ -28,7 +29,7 @@ export default function TwoFAVerifyPage() {
       onLoginSuccess(res.data.accessToken, user)
       navigate('/dashboard', { replace: true })
     } catch (err) {
-      setError(err.response?.data?.message ?? 'Invalid or expired code. Please try again.')
+      setError(getErrorMessage(err, 'Invalid or expired code. Please try again.'))
     } finally {
       setLoading(false)
     }

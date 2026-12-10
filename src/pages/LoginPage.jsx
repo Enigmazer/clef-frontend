@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import { getMe } from '../api/users'
 import { ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react'
 import ThemeToggle from '../components/ThemeToggle'
+import { getErrorMessage } from '../utils/error'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -63,7 +64,7 @@ export default function LoginPage() {
     } catch (err) {
       const newCount = failCount + 1
       setFailCount(newCount)
-      setError(err.response?.data?.message ?? 'Invalid email or password.')
+      setError(getErrorMessage(err, 'Invalid email or password.'))
     } finally {
       setLoading(false)
     }
@@ -158,12 +159,13 @@ export default function LoginPage() {
           </div>
 
           {!showEmail ? (
-            <div
+            <button
+              type="button"
               onClick={() => setShowEmail(true)}
-              className="text-center text-sm text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 cursor-pointer font-medium"
+              className="w-full text-center text-sm text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 cursor-pointer font-medium"
             >
               Sign in with email &amp; password
-            </div>
+            </button>
           ) : (
             /* ── email/password step ── */
             <div className="flex flex-col gap-3">
@@ -192,12 +194,14 @@ export default function LoginPage() {
                 onKeyDown={(e) => e.key === 'Enter' && handleEmailLogin()}
                 className="border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 rounded-lg px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
               />
-              <div
+              <button
+                type="button"
                 onClick={handleEmailLogin}
-                className={`bg-green-500 text-white text-sm font-medium rounded-lg px-4 py-2.5 text-center cursor-pointer hover:bg-green-600 transition-colors ${loading ? 'opacity-60 pointer-events-none' : ''}`}
+                disabled={loading}
+                className="w-full bg-green-500 text-white text-sm font-medium rounded-lg px-4 py-2.5 text-center cursor-pointer hover:bg-green-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? 'Signing in…' : 'Sign in'}
-              </div>
+              </button>
               <div className="text-center">
                 <button
                   type="button"

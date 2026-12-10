@@ -1,12 +1,23 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { getMe } from '../api/users'
 import { logout as logoutApi } from '../api/auth'
 import { tokenStore } from '../api/tokenStore'
 import { clearSubjectCache } from '../hooks/useSubjects'
 
 const AuthContext = createContext(null)
+const LOGOUT_SYNC_KEY = 'clef_logout_event'
+
+function broadcastLogout() {
+  try {
+    localStorage.setItem(LOGOUT_SYNC_KEY, String(Date.now()))
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
+}
 
 export function AuthProvider({ children }) {
+  const queryClient = useQueryClient()
   const [user, setUser] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
 
@@ -32,8 +43,29 @@ export function AuthProvider({ children }) {
       .finally(() => setIsLoading(false))
   }, [])
 
+  const clearClientSession = useCallback((shouldBroadcast = true) => {
+    clearSubjectCache()
+    tokenStore.clear()
+    queryClient.clear()
+    setUser(null)
+    if (shouldBroadcast) {
+      broadcastLogout()
+    }
+  }, [queryClient])
+
+  useEffect(() => {
+    const handleStorage = (e) => {
+      if (e.key === LOGOUT_SYNC_KEY && e.newValue) {
+        clearClientSession(false)
+      }
+    }
+    window.addEventListener('storage', handleStorage)
+    return () => window.removeEventListener('storage', handleStorage)
+  }, [clearClientSession])
+
   // Call after a successful login or 2FA verify API response
   const onLoginSuccess = (accessToken, userData) => {
+    queryClient.clear()
     tokenStore.set(accessToken)
     setUser(userData)
   }
@@ -44,9 +76,7 @@ export function AuthProvider({ children }) {
     } catch {
       // proceed regardless
     }
-    clearSubjectCache()
-    tokenStore.clear()
-    setUser(null)
+    clearClientSession()
     window.location.href = '/login'
   }
 
@@ -60,6 +90,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: user !== null,
         refreshUser,
         onLoginSuccess,
+        clearClientSession,
         logout,
       }}
     >

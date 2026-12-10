@@ -35,12 +35,13 @@ api.interceptors.response.use(
     const originalRequest = error.config
 
     const url = originalRequest.url ?? ''
-    let skipRefresh = false
+    const skipPaths = ['/auth/refresh', '/auth/login', '/auth/2fa/verify', '/auth/password/reset']
+    let skipRefresh
     try {
       const pathname = new URL(url, import.meta.env.VITE_API_URL).pathname
-      skipRefresh = pathname.endsWith('/auth/refresh') || pathname.endsWith('/auth/login')
+      skipRefresh = skipPaths.some((p) => pathname.endsWith(p))
     } catch {
-      skipRefresh = url.includes('/auth/refresh') || url.includes('/auth/login')
+      skipRefresh = skipPaths.some((p) => url.includes(p))
     }
 
     if (error.response?.status === 401 && !originalRequest._retry && !skipRefresh) {

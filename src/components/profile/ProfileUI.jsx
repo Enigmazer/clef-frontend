@@ -58,8 +58,8 @@ export function StatusBanner({ type, message, onClose }) {
         : <CheckCircle2 size={15} className="shrink-0 mt-0.5" />}
       <span className="flex-1">{message}</span>
       {onClose && (
-        <button onClick={onClose} className="opacity-50 hover:opacity-100 transition-opacity">
-          <X size={13} />
+        <button type="button" onClick={onClose} aria-label="Dismiss notification" className="opacity-50 hover:opacity-100 transition-opacity">
+          <X size={13} aria-hidden="true" />
         </button>
       )}
     </div>

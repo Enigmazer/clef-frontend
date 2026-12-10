@@ -4,6 +4,7 @@ import { Eye, EyeOff, ShieldCheck } from 'lucide-react'
 import Logo from '../components/Logo'
 import ThemeToggle from '../components/ThemeToggle'
 import api from '../api/axios'
+import { getErrorMessage } from '../utils/error'
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate()
@@ -39,7 +40,7 @@ export default function ResetPasswordPage() {
 
       navigate('/login?reset=success', { replace: true })
     } catch (err) {
-      setError(err.response?.data?.message ?? 'Something went wrong. Please try again.')
+      setError(getErrorMessage(err, 'Something went wrong. Please try again.'))
     } finally {
       setLoading(false)
     }

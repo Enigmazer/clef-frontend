@@ -20,7 +20,6 @@ import {
   joinSubject,
   listEnrolledStudents,
   parseSyllabus,
-  getSyllabusUrl,
   getTeacherProfile,
   createHomework,
   getHomeworkPage,
@@ -31,17 +30,18 @@ import {
 } from '../api/subjects'
 import { useUploads } from '../context/UploadContext'
 
-// Captured once at module load — safe to use during render (not impure)
-const MODULE_NOW = Date.now()
-
 // ─── Local Storage Cache Helpers ──────────────────────────────────────────────
 const CACHE_KEY_UPDATED_AT = 'subjects_updated_at'
 const CACHE_KEY_DATA = 'subjects_detail_cache'
 
-export function getSubjectCacheTimestamp(id) {
+export function getSubjectCacheKey(role, id) {
+  return `${role}:${id}`
+}
+
+export function getSubjectCacheTimestamp(id, role = 'teacher') {
   try {
     const cache = JSON.parse(localStorage.getItem(CACHE_KEY_UPDATED_AT) || '{}')
-    return cache[String(id)] || null
+    return cache[getSubjectCacheKey(role, id)] || null
   } catch (error) {
     // Log cache read failure for debugging - app will fetch fresh data from server
     logger.cacheError('read (timestamp)', id, error)
@@ -49,10 +49,10 @@ export function getSubjectCacheTimestamp(id) {
   }
 }
 
-export function getSubjectCacheData(id) {
+export function getSubjectCacheData(id, role = 'teacher') {
   try {
     const cache = JSON.parse(localStorage.getItem(CACHE_KEY_DATA) || '{}')
-    return cache[String(id)] || null
+    return cache[getSubjectCacheKey(role, id)] || null
   } catch (error) {
     // Log cache read failure - app will fetch fresh data from server
     logger.cacheError('read (data)', id, error)
@@ -60,14 +60,15 @@ export function getSubjectCacheData(id) {
   }
 }
 
-export function updateSubjectCache(id, data) {
+export function updateSubjectCache(id, data, role = 'teacher') {
   try {
     const updatedAts = JSON.parse(localStorage.getItem(CACHE_KEY_UPDATED_AT) || '{}')
     const details = JSON.parse(localStorage.getItem(CACHE_KEY_DATA) || '{}')
-    
-    updatedAts[String(id)] = data.updatedAt
-    details[String(id)] = data
-    
+    const cacheKey = getSubjectCacheKey(role, id)
+
+    updatedAts[cacheKey] = data.updatedAt
+    details[cacheKey] = data
+
     localStorage.setItem(CACHE_KEY_UPDATED_AT, JSON.stringify(updatedAts))
     localStorage.setItem(CACHE_KEY_DATA, JSON.stringify(details))
     window.dispatchEvent(new Event('subjects_cache_updated'))
@@ -78,18 +79,19 @@ export function updateSubjectCache(id, data) {
   }
 }
 
-export function updateSubjectCachePartial(id, partialData) {
+export function updateSubjectCachePartial(id, partialData, role = 'teacher') {
   try {
     const updatedAts = JSON.parse(localStorage.getItem(CACHE_KEY_UPDATED_AT) || '{}')
     const details = JSON.parse(localStorage.getItem(CACHE_KEY_DATA) || '{}')
-    
+    const cacheKey = getSubjectCacheKey(role, id)
+
     if (partialData?.updatedAt) {
-      updatedAts[String(id)] = partialData.updatedAt
+      updatedAts[cacheKey] = partialData.updatedAt
     }
-    if (details[String(id)]) {
-      details[String(id)] = { ...details[String(id)], ...partialData }
+    if (details[cacheKey]) {
+      details[cacheKey] = { ...details[cacheKey], ...partialData }
     }
-    
+
     localStorage.setItem(CACHE_KEY_UPDATED_AT, JSON.stringify(updatedAts))
     localStorage.setItem(CACHE_KEY_DATA, JSON.stringify(details))
     window.dispatchEvent(new Event('subjects_cache_updated'))
@@ -131,8 +133,8 @@ export function useTeacherSubjectDetail(id) {
   const query = useQuery({
     queryKey: ['subjects', id, 'teacher'],
     queryFn: async () => {
-      const localTimestamp = getSubjectCacheTimestamp(id)
-      const localData = getSubjectCacheData(id)
+      const localTimestamp = getSubjectCacheTimestamp(id, 'teacher')
+      const localData = getSubjectCacheData(id, 'teacher')
 
       if (!localTimestamp || !localData) {
         return getTeacherSubjectDetails(id)
@@ -164,7 +166,7 @@ export function useTeacherSubjectDetail(id) {
   const dataRef = query.data ? JSON.stringify(query.data) : null
   useEffect(() => {
     if (query.data?.updatedAt) {
-      updateSubjectCache(id, query.data)
+      updateSubjectCache(id, query.data, 'teacher')
     }
   // dataRef is a stable serialized proxy for query.data to prevent infinite loops
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -195,8 +197,8 @@ export function useStudentSubjectDetail(id) {
   const query = useQuery({
     queryKey: ['subjects', id, 'student'],
     queryFn: async () => {
-      const localTimestamp = getSubjectCacheTimestamp(id)
-      const localData = getSubjectCacheData(id)
+      const localTimestamp = getSubjectCacheTimestamp(id, 'student')
+      const localData = getSubjectCacheData(id, 'student')
 
       if (!localTimestamp || !localData) {
         return getStudentSubjectDetails(id)
@@ -227,7 +229,7 @@ export function useStudentSubjectDetail(id) {
   const dataRef = query.data ? JSON.stringify(query.data) : null
   useEffect(() => {
     if (query.data?.updatedAt) {
-      updateSubjectCache(id, query.data)
+      updateSubjectCache(id, query.data, 'student')
     }
   // dataRef is a stable serialized proxy for query.data to prevent infinite loops
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -237,15 +239,6 @@ export function useStudentSubjectDetail(id) {
 }
 
 // ─── Shared queries ──────────────────────────────────────────────────────────
-export function useSyllabusUrl(id, enabled = true) {
-  return useQuery({
-    queryKey: ['subjects', id, 'syllabus'],
-    queryFn: () => getSyllabusUrl(id),
-    enabled: !!id && enabled,
-    retry: false, // Don't retry if it returns an error (e.g., 404 meaning no syllabus)
-  })
-}
-
 export function useTeacherProfile(id, enabled = true) {
   return useQuery({
     queryKey: ['subjects', id, 'teacherProfile'],
@@ -499,14 +492,37 @@ export function useHomeworkPage(subjectId, page = 0, filter = 'upcoming') {
   })
 }
 
+export function useCurrentTimeMs(intervalMs = 60_000) {
+  const [nowMs, setNowMs] = useState(() => Date.now())
+
+  useEffect(() => {
+    const sync = () => setNowMs(Date.now())
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') sync()
+    }
+
+    const timerId = setInterval(sync, intervalMs)
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    window.addEventListener('focus', sync)
+
+    return () => {
+      clearInterval(timerId)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      window.removeEventListener('focus', sync)
+    }
+  }, [intervalMs])
+
+  return nowMs
+}
+
 export function useActiveHomeworkTopicIds(subjectId) {
   const { data: homeworkPage } = useHomeworkPage(subjectId, 0, 'upcoming')
+  const nowMs = useCurrentTimeMs()
 
   return useMemo(() => {
     const ids = new Set()
     if (!homeworkPage?.content?.length) return ids
 
-    const nowMs = MODULE_NOW
     const nowDate = new Date(nowMs)
 
     for (const hw of homeworkPage.content) {
@@ -523,7 +539,7 @@ export function useActiveHomeworkTopicIds(subjectId) {
       }
     }
     return ids
-  }, [homeworkPage])
+  }, [homeworkPage, nowMs])
 }
 
 const CACHE_KEY_HOMEWORK_SNAPSHOT = 'subjects_homework_snapshot'

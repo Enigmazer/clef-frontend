@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Plus, BookOpen, Lock, ChevronRight, Calendar, Archive } from 'lucide-react'
 import Navbar from '../components/Navbar'
-import { useTeacherSubjects, useArchivedTeacherSubjects } from '../hooks/useSubjects'
+import { useTeacherSubjects, useArchivedTeacherSubjects, getSubjectCacheKey } from '../hooks/useSubjects'
 import { logger } from '../utils/logger'
 
 function formatDate(instant) {
@@ -123,7 +123,7 @@ export default function SubjectsPage() {
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <h2 className="text-base font-semibold text-zinc-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors line-clamp-1 flex items-center gap-2">
                     {subject.name}
-                    {localUpdatedAts[String(subject.id)] !== subject.updatedAt && (
+                    {localUpdatedAts[getSubjectCacheKey('teacher', subject.id)] !== subject.updatedAt && (
                       <span className="relative flex h-2 w-2 shrink-0" title="Updates available">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>

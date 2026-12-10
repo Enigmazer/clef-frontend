@@ -92,8 +92,13 @@ export default function Modal({ isOpen, onClose, title, children }) {
       >
         <div className="flex items-center justify-between p-4 border-b border-zinc-100 dark:border-zinc-800">
           <h3 className="font-semibold text-zinc-900 dark:text-white">{title}</h3>
-          <button onClick={onClose} className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 p-1.5 rounded-full">
-            <X size={16} />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 p-1.5 rounded-full"
+          >
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
         <div className="p-4">

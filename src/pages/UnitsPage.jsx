@@ -3,7 +3,8 @@ import { useNavigate, useParams, useLocation, useBlocker } from 'react-router-do
 import { ChevronLeft, Plus, AlertCircle, CheckCircle2, X, Sparkles, ArrowRight, ArrowUpDown } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import { useTeacherSubjectDetail, useBulkAddUnits } from '../hooks/useSubjects'
-import { buildDefaultUnits } from '../components/units/DefaultUnitsBuilder'
+import { buildDefaultUnits, nextDraftKey } from '../components/units/DefaultUnitsBuilder'
+import { getErrorMessage } from '../utils/error'
 import ExistingUnitRow from '../components/units/ExistingUnitRow'
 import DraftUnitEditor from '../components/units/DraftUnitEditor'
 import HowManyModal from '../components/units/HowManyModal'
@@ -99,7 +100,7 @@ export default function UnitsPage() {
       setDrafts([])
       setSuccess(`${active.length} unit${active.length !== 1 ? 's' : ''} added successfully.`)
     } catch (err) {
-      setError(err?.response?.data?.message ?? 'Failed to save units. Please try again.')
+      setError(getErrorMessage(err, 'Failed to save units. Please try again.'))
     }
   }
 
@@ -229,7 +230,7 @@ export default function UnitsPage() {
             </p>
             {drafts.map((draft, i) => (
               <DraftUnitEditor
-                key={i}
+                key={draft._key ?? i}
                 unit={draft}
                 onChange={(updated) => updateDraft(i, updated)}
                 onRemove={() => removeDraft(i)}
@@ -289,7 +290,9 @@ export default function UnitsPage() {
               const base = (subject?.units?.length ?? 0) + drafts.length
               const numbered = parsedDrafts.map((d, i) => ({
                 ...d,
+                _key: nextDraftKey('unit'),
                 _unitNum: base + i + 1,
+                topics: (d.topics ?? []).map(t => ({ ...t, _key: nextDraftKey('topic') })),
               }))
               setDrafts(prev => [...prev, ...numbered])
               setSuccess(`${parsedDrafts.length} unit${parsedDrafts.length !== 1 ? 's' : ''} imported from PDF — review and save below.`)

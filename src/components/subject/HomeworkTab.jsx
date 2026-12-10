@@ -1,12 +1,9 @@
 ﻿import { useState, useMemo } from 'react'
-import { Plus, Clock, FileText, ChevronLeft, ChevronRight, AlertCircle, Layers, Pencil, Trash2 } from 'lucide-react'
-import { useHomeworkPage, useCreateHomework, useUpdateHomework, useDeleteHomework } from '../../hooks/useSubjects'
+import { Plus, Clock, FileText, ChevronLeft, ChevronRight, AlertCircle, Layers, Pencil, Trash2, X } from 'lucide-react'
+import { useHomeworkPage, useCreateHomework, useUpdateHomework, useDeleteHomework, useCurrentTimeMs } from '../../hooks/useSubjects'
 import Modal from '../Modal'
 import ConfirmModal from '../ConfirmModal'
 import { formatDate, getErrorMsg } from './helpers'
-
-// Captured once at module load — safe to use during render (not impure)
-const MODULE_NOW = Date.now()
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
@@ -55,7 +52,7 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
     [hw.topics, units]
   )
 
-  const now = MODULE_NOW
+  const now = useCurrentTimeMs()
   const dueMs = new Date(hw.dueDate).getTime()
   const nowDate = new Date(now)
   const dueDateObj = new Date(hw.dueDate)
@@ -98,19 +95,23 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
             <div className="flex items-center gap-1.5 mt-2">
               {!isOverdue && (
                 <button
+                  type="button"
                   onClick={() => onEdit(hw)}
                   className="p-1.5 text-zinc-400 hover:text-green-600 dark:hover:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-md transition-colors"
                   title="Edit Homework"
+                  aria-label={`Edit ${hw.title}`}
                 >
-                  <Pencil size={13} />
+                  <Pencil size={13} aria-hidden="true" />
                 </button>
               )}
               <button
+                type="button"
                 onClick={() => onDelete(hw.id)}
                 className="p-1.5 text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors"
                 title="Delete Homework"
+                aria-label={`Delete ${hw.title}`}
               >
-                <Trash2 size={13} />
+                <Trash2 size={13} aria-hidden="true" />
               </button>
             </div>
           )}
@@ -158,11 +159,12 @@ function HomeworkCard({ hw, units, isTeacher, onEdit, onDelete }) {
 export default function HomeworkTab({ subjectId, isTeacher, units = [] }) {
   const [page, setPage] = useState(0)
   const [filter, setFilter] = useState('upcoming')
-  const { data: homeworkPage, isLoading } = useHomeworkPage(subjectId, page, filter)
+  const { data: homeworkPage, isLoading, isError } = useHomeworkPage(subjectId, page, filter)
   const [showModal, setShowModal] = useState(false)
   const [editData, setEditData] = useState(null)
 
   const [deleteId, setDeleteId] = useState(null)
+  const [deleteError, setDeleteError] = useState('')
   const deleteMutation = useDeleteHomework(subjectId)
 
   const handleEdit = (hw) => {
@@ -177,11 +179,13 @@ export default function HomeworkTab({ subjectId, isTeacher, units = [] }) {
 
   const confirmDelete = async () => {
     if (!deleteId) return
+    setDeleteError('')
     try {
       await deleteMutation.mutateAsync(deleteId)
       setDeleteId(null)
     } catch (err) {
-      console.error(err)
+      setDeleteId(null)
+      setDeleteError(getErrorMsg(err))
     }
   }
 
@@ -226,10 +230,25 @@ export default function HomeworkTab({ subjectId, isTeacher, units = [] }) {
         )}
       </div>
 
+      {deleteError && (
+        <div className="flex items-center gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-4 py-3 text-sm text-red-700 dark:text-red-400 mb-4">
+          <AlertCircle size={15} className="shrink-0" />
+          <span className="flex-1">{deleteError}</span>
+          <button type="button" onClick={() => setDeleteError('')} aria-label="Dismiss error" className="opacity-60 hover:opacity-100">
+            <X size={14} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       {isLoading ? (
         <div className="space-y-3 animate-pulse">
           <div className="h-24 bg-zinc-100 dark:bg-zinc-900 rounded-xl" />
           <div className="h-24 bg-zinc-100 dark:bg-zinc-900 rounded-xl" />
+        </div>
+      ) : isError ? (
+        <div className="flex items-center gap-2.5 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-4 py-3 text-sm text-red-700 dark:text-red-400">
+          <AlertCircle size={15} className="shrink-0" />
+          Failed to load homework. Please refresh and try again.
         </div>
       ) : homeworkPage?.content?.length === 0 ? (
         <div className="bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-800 rounded-xl px-6 py-10 text-center">
@@ -253,21 +272,25 @@ export default function HomeworkTab({ subjectId, isTeacher, units = [] }) {
           {homeworkPage && homeworkPage.totalPages > 1 && (
             <div className="flex items-center justify-between pt-2">
               <button
+                type="button"
                 disabled={homeworkPage.page === 0}
                 onClick={() => setPage(p => p - 1)}
+                aria-label="Previous homework page"
                 className="p-2 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#222] rounded-lg disabled:opacity-40 transition-colors"
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={16} aria-hidden="true" />
               </button>
               <span className="text-sm text-zinc-500 dark:text-zinc-400 font-medium">
                 Page {homeworkPage.page + 1} of {homeworkPage.totalPages}
               </span>
               <button
+                type="button"
                 disabled={homeworkPage.last}
                 onClick={() => setPage(p => p + 1)}
+                aria-label="Next homework page"
                 className="p-2 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#222] rounded-lg disabled:opacity-40 transition-colors"
               >
-                <ChevronRight size={16} />
+                <ChevronRight size={16} aria-hidden="true" />
               </button>
             </div>
           )}

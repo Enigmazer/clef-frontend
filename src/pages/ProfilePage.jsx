@@ -1,4 +1,4 @@
-﻿import { useState, useRef } from 'react'
+﻿import { useState, useRef, useEffect } from 'react'
 import Navbar from '../components/Navbar'
 import Modal from '../components/Modal'
 import { useAuth } from '../context/AuthContext'
@@ -19,6 +19,12 @@ export default function ProfilePage() {
   const [avatarUploading, setAvatarUploading] = useState(false)
   const [previewFile, setPreviewFile] = useState(null)
   const [previewUrl, setPreviewUrl] = useState(null)
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl)
+    }
+  }, [previewUrl])
 
   const handleAvatarSelect = (e) => {
     const file = e.target.files?.[0]
@@ -57,10 +63,7 @@ export default function ProfilePage() {
 
   const closePreviewModal = () => {
     setPreviewFile(null)
-    if (previewUrl) {
-      URL.revokeObjectURL(previewUrl)
-      setPreviewUrl(null)
-    }
+    setPreviewUrl(null)
     setAvatarUploading(false)
   }
 

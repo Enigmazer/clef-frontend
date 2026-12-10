@@ -1,13 +1,14 @@
 ﻿import { Layers, Trash2, BookOpen, X, Plus } from 'lucide-react'
+import { nextDraftKey } from './DefaultUnitsBuilder'
 
 export default function DraftUnitEditor({ unit, onChange, onRemove }) {
   const updateTitle = (val) => onChange({ ...unit, title: val })
   const updateTopic = (ti, val) => {
-    const topics = unit.topics.map((t, idx) => idx === ti ? { title: val } : t)
+    const topics = unit.topics.map((t, idx) => idx === ti ? { ...t, title: val } : t)
     onChange({ ...unit, topics })
   }
   const addTopic = () => {
-    onChange({ ...unit, topics: [...unit.topics, { title: '' }] })
+    onChange({ ...unit, topics: [...unit.topics, { _key: nextDraftKey('topic'), title: '' }] })
   }
   const removeTopic = (ti) => onChange({ ...unit, topics: unit.topics.filter((_, idx) => idx !== ti) })
 
@@ -24,18 +25,20 @@ export default function DraftUnitEditor({ unit, onChange, onRemove }) {
           className="flex-1 bg-transparent text-sm font-semibold text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 outline-none"
         />
         <button
+          type="button"
           onClick={onRemove}
           className="text-zinc-400 hover:text-red-500 dark:hover:text-red-400 transition-colors p-1 rounded-lg"
           title="Remove unit"
+          aria-label="Remove unit"
         >
-          <Trash2 size={14} />
+          <Trash2 size={14} aria-hidden="true" />
         </button>
       </div>
 
       {/* Topics */}
       <div className="px-4 py-2 space-y-1.5">
         {unit.topics.map((topic, ti) => (
-          <div key={ti} className="flex items-center gap-2">
+          <div key={topic._key ?? ti} className="flex items-center gap-2">
             <BookOpen size={12} className="text-zinc-400 shrink-0 ml-4" />
             <input
               type="text"
@@ -46,10 +49,12 @@ export default function DraftUnitEditor({ unit, onChange, onRemove }) {
             />
             {unit.topics.length > 1 && (
               <button
+                type="button"
                 onClick={() => removeTopic(ti)}
+                aria-label={`Remove topic ${topic.title || ti + 1}`}
                 className="text-zinc-300 hover:text-red-400 dark:text-zinc-600 dark:hover:text-red-500 transition-colors"
               >
-                <X size={13} />
+                <X size={13} aria-hidden="true" />
               </button>
             )}
           </div>

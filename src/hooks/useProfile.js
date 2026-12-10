@@ -21,6 +21,8 @@ export function usePhonesQuery() {
     queryKey: ['phones'],
     queryFn: getPhones,
     enabled: !!user,
+    retry: 2, // Retry failed requests up to 2 times
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 3000), // Exponential backoff: 1s, 2s
   })
 }
 

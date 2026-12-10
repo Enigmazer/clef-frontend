@@ -1,7 +1,14 @@
 import api from './axios'
 
 export const getPhones = () =>
-    api.get('/phone').then((res) => res.data)
+    api.get('/phone').then((res) =>
+        Array.isArray(res.data)
+            ? res.data.map((p) => ({
+                ...p,
+                isPrimary: Boolean(p.isPrimary ?? p.primary),
+            }))
+            : res.data
+    )
 
 export const sendOtp = (phoneNumber) =>
     api.post('/phone/send-otp', { phoneNumber })

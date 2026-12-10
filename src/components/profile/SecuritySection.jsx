@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Shield, AlertCircle, Eye, EyeOff, CheckCircle2, Lock } from 'lucide-react'
+import { Shield, Eye, EyeOff, CheckCircle2 } from 'lucide-react'
 import Modal from '../../components/Modal'
 import { usePhonesQuery, useProfileMutations } from '../../hooks/useProfile'
 import { Card, SectionTitle, StatusBanner } from './ProfileUI'
@@ -10,7 +10,7 @@ export default function SecuritySection({ user }) {
   const mutations = useProfileMutations()
   const { data: phonesData } = usePhonesQuery()
   const phones = Array.isArray(phonesData) ? phonesData : []
-  const hasPrimary = phones.some(p => p.isPrimary === true || p.primary === true) || phones.length > 0
+  const hasPrimary = phones.some(p => p.isPrimary) || phones.length > 0
   const hasPassword = user?.hasPassword ?? false
   const is2faEnabled = user?.twoFactorEnabled ?? false
 

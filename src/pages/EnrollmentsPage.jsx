@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { Users, Plus, ChevronRight, AlertCircle, CheckCircle2, X } from 'lucide-react'
 import Navbar from '../components/Navbar'
-import { useStudentSubjects, useJoinSubject } from '../hooks/useSubjects'
+import { useStudentSubjects, useJoinSubject, getSubjectCacheKey } from '../hooks/useSubjects'
 import { logger } from '../utils/logger'
+import { getErrorMessage } from '../utils/error'
 
 function formatDate(instant) {
   if (!instant) return ''
@@ -64,7 +65,7 @@ export default function EnrollmentsPage() {
       setJoinCode('')
       setTimeout(() => { setShowJoin(false); setJoinSuccess('') }, 1500)
     } catch (err) {
-      setJoinError(err?.response?.data?.message ?? 'Invalid or expired join code.')
+      setJoinError(getErrorMessage(err, 'Invalid or expired join code.'))
     }
   }
 
@@ -185,7 +186,7 @@ export default function EnrollmentsPage() {
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <h2 className="text-base font-semibold text-zinc-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors line-clamp-1 flex items-center gap-2">
                     {subject.name}
-                    {localUpdatedAts[String(subject.id)] !== subject.updatedAt && (
+                    {localUpdatedAts[getSubjectCacheKey('student', subject.id)] !== subject.updatedAt && (
                       <span className="relative flex h-2 w-2 shrink-0" title="Updates available">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>

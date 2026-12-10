@@ -5,12 +5,11 @@ import { useAuth } from '../../context/AuthContext'
 import { logout as logoutApi, logoutAll as logoutAllApi } from '../../api/auth'
 import { Card, SectionTitle, StatusBanner } from './ProfileUI'
 import { getErrorMessage } from './helpers'
-import { clearSubjectCache } from '../../hooks/useSubjects'
 import SettingRow from '../subject/SettingRow'
 
 export default function SessionSection() {
   const navigate = useNavigate()
-  const { refreshUser } = useAuth()
+  const { clearClientSession } = useAuth()
   const [loadingThis, setLoadingThis] = useState(false)
   const [loadingAll, setLoadingAll] = useState(false)
   const [error, setError] = useState('')
@@ -20,12 +19,10 @@ export default function SessionSection() {
     setError('')
     try {
       await logoutApi()
-      clearSubjectCache()
-      refreshUser(null)
-      navigate('/login', { replace: true })
     } catch {
-      clearSubjectCache()
-      refreshUser(null)
+      // proceed regardless
+    } finally {
+      clearClientSession()
       navigate('/login', { replace: true })
     }
   }
@@ -35,8 +32,7 @@ export default function SessionSection() {
     setError('')
     try {
       await logoutAllApi()
-      clearSubjectCache()
-      refreshUser(null)
+      clearClientSession()
       navigate('/login', { replace: true })
     } catch (err) {
       setError(getErrorMessage(err, 'Something went wrong.'))
